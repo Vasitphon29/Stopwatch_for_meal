@@ -182,7 +182,10 @@
       gap: 1.25rem;
       align-items: stretch;
     }
-
+    .dateForNow{
+      font-family: 'alarm clock';
+      font-size: 2.5rem;
+    }
     @media (orientation: landscape) and (min-width: 640px), (min-width: 820px) {
       .workspace-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -300,6 +303,7 @@
           <div id="digital-sub-header" class="text-xs text-sky-400/80 font-medium mb-1.5 tracking-wide text-center">
             เวลาที่ผ่านไป (EATING TIMER • 0–100 MIN)
           </div>
+          <div id="date-now" class="dateForNow"></div>
           <div id="digital-readout" class="digital-digits text-sky-300 select-none whitespace-nowrap">
             00:00
           </div>
@@ -388,6 +392,7 @@
         <div id="clock24-controls-box" class="hidden mt-4 flex flex-col gap-3 bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
             <label for="sim-slider" class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2">
+              
               <span>🎛️ โหมดจำลองเวลา (ทดลองเลื่อนดูช่วงเวลาต่างๆ)</span>
             </label>
             <button type="button" id="sim-toggle" onclick="toggleSimulator()"
@@ -890,6 +895,7 @@
       persistState();
       updateChewUI();
     }
+    
 
     function resetChewHelper() {
       state.chew.biteCount = 0;
@@ -1211,7 +1217,7 @@
       const btnStartIcon = document.getElementById('btn-start-icon');
       const btnStartLabel = document.getElementById('btn-start-label');
       const btnStartPause = document.getElementById('btn-start-pause');
-
+      const dateNow = document.getElementById('date-now');
       if (!digitalReadout) return;
 
       let activeZone;
@@ -1224,7 +1230,7 @@
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
         const decimalMins = ms / 60000;
-
+        dateNow.textContent = ` `;
         digitalSub.textContent = 'เวลาที่ผ่านไป (EATING TIMER • 0–100 MIN)';
         digitalReadout.textContent = `${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(Math.floor((ms % 1000) / 10)).padStart(2, '0')}`;
         digitalExtra.textContent = `${decimalMins.toFixed(1)} นาที / หน้าปัดสูงสุด 100 นาที`;
@@ -1246,7 +1252,7 @@
         const mins = Math.floor((totalSeconds % 3600) / 60);
         const secs = totalSeconds % 60;
         const decimalHrs = ms / 3600000;
-
+        dateNow.textContent = ` `;
         digitalSub.textContent = 'เวลาหลังกินข้าว (POST-MEAL • 0–12 HR)';
         digitalReadout.textContent = `${formatTwoDigits(hrs)}:${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${String(Math.floor((ms % 1000) / 10)).padStart(2, '0')}`;
         digitalExtra.textContent = `${decimalHrs.toFixed(2)} ชั่วโมง / หน้าปัดสูงสุด 12 ชั่วโมง`;
@@ -1262,13 +1268,15 @@
           : 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer';
 
       } else {
+        const now = new Date();
         const t = getMode3Time();
         const decimalHour = t.hours + t.minutes / 60 + t.seconds / 3600;
-
+        let date = now.toLocaleDateString('th', { day: '2-digit', month: '2-digit', year: 'numeric' });
         digitalSub.textContent = state.clock24.isSimulated
           ? 'เวลาจำลอง 24 ชั่วโมง (SIMULATED CLOCK)'
           : 'เวลาปัจจุบัน 24 ชั่วโมง (LIVE 24H CLOCK)';
-        digitalReadout.textContent = `${formatTwoDigits(t.hours)}:${formatTwoDigits(t.minutes)}:${formatTwoDigits(t.seconds)}.${formatTwoDigits(Math.floor((Date.now() % 1000) / 10)).padStart(2, '0')}`;
+        dateNow.textContent = `${date}`;
+        digitalReadout.textContent = `${formatTwoDigits(t.hours)}:${formatTwoDigits(t.minutes)}:${formatTwoDigits(t.seconds)}.${formatTwoDigits(Math.floor((Date.now() % 1000) / 10)).padStart(2, '0')} \n`;
         digitalExtra.textContent = state.clock24.isSimulated
           ? 'กำลังดูช่วงเวลาจำลอง (กดปุ่มด้านล่างเพื่อกลับสู่เวลาจริง)'
           : 'แสดงช่วงเวลาที่แนะนำในการรับประทานอาหารตลอด 24 ชั่วโมง';
