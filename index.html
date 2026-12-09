@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบจับเวลาการกินข้าวและการย่อยอาหาร (Meal & Digestion Timer)</title>
+  <title>นาฬิกาโภชนาการและการย่อยอาหาร (Automotive & Chronograph Edition)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Exo 2, Noto Sans Thai, Orbitron & Share Tech Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <!-- Digital-7 Mono Webfont CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Digital-7 / Alarm Clock Webfont -->
   <link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet">
 
   <style>
@@ -24,8 +23,8 @@
     }
 
     body {
-      font-family: 'Prompt','Exo 2','alarm clock', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      font-family: 'Prompt', 'Noto Sans Thai', 'Exo 2', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172033 0%, #090d16 55%, #02040a 100%);
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
@@ -33,32 +32,38 @@
 
     /* Digital Clock Display Box */
     .digital-screen {
-      background: linear-gradient(180deg, #040812 0%, #091224 100%);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: linear-gradient(180deg, #02050c 0%, #070e1c 100%);
+      border: 1px solid rgba(56, 189, 248, 0.24);
       box-shadow:
-        inset 0 2px 18px rgba(0, 0, 0, 0.9),
-        0 8px 28px rgba(2, 6, 23, 0.65);
+        inset 0 2px 20px rgba(0, 0, 0, 0.95),
+        0 8px 28px rgba(2, 6, 23, 0.7);
     }
 
-    /* Large & Slim alarm clock Readout */
+    /* Large Digital Readout */
     .digital-digits {
-      font-family: 'alarm clock', 'Share Tech Mono', 'Orbitron', monospace;
-      font-weight: 200;
+      font-family: 'alarm clock', 'Share Tech Mono', 'Orbitron', 'Race Sport Free', monospace;
+      font-weight: 400;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      font-size: clamp(2.85rem, 5.2vw, 4.4rem);
-      line-height: 1.02;
-      letter-spacing: 0.05em;
+      font-size: clamp(2.55rem, 4.8vw, 4.15rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
       font-variant-numeric: tabular-nums;
       transition: color 0.25s ease, text-shadow 0.25s ease;
     }
 
-    /* Analog Dial Numerals: Exo 2 (Large & Slightly Thicker for Clarity) */
+    .dateForNow {
+      font-family: 'alarm clock', 'Share Tech Mono', monospace;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    /* Analog Dial Numerals: Exo 2 */
     .exo-dial-text {
       font-family: 'Exo 2', sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       user-select: none;
@@ -66,28 +71,30 @@
 
     .exo-dial-subtext {
       font-family: 'Exo 2', sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.08em;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       user-select: none;
     }
 
-    /* Digital Chewing Helper Styling */
-    .chew-digital-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+    /* Classic Chronograph Numerals */
+    .chrono-dial-text {
+      font-family: 'Race Sport Free', 'Orbitron', 'Exo 2', sans-serif;
+      letter-spacing: 0.03em;
+      user-select: none;
     }
 
+    /* Chewing Helper Meters */
     .chew-meters {
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .chew-digital-num {
       font-family: 'alarm clock', 'Share Tech Mono', 'Orbitron', monospace;
-      font-weight: 200;
+      font-weight: 400;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
-      font-size: 1.95rem;
+      font-size: 1.85rem;
       line-height: 1;
       letter-spacing: 0.05em;
       font-variant-numeric: tabular-nums;
@@ -167,26 +174,34 @@
 
     @keyframes softPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      50% { opacity: 0.4; }
     }
 
     .pulse-dot {
-      animation: softPulse 1.6s infinite ease-in-out;
+      animation: softPulse 1.4s infinite ease-in-out;
     }
 
-    /* Main Responsive Workspace Grid:
-       Landscape / Wide Screens: Analog Left + Digital Right on same plane & equal size;
-       Recommendations card full-width below */
+    /* Custom Scrollbar for Lap Times */
+    .lap-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lap-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 8px;
+    }
+    .lap-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.5);
+      border-radius: 8px;
+    }
+
+    /* Main Responsive Workspace Grid */
     .workspace-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
       align-items: stretch;
     }
-    .dateForNow{
-      font-family: 'alarm clock';
-      font-size: 2.5rem;
-    }
+
     @media (orientation: landscape) and (min-width: 640px), (min-width: 820px) {
       .workspace-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -199,17 +214,17 @@
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
 
-    <!-- Top Header & Mode Switcher -->
-    <header class="bg-slate-900/80 backdrop-blur-md border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <!-- Top Header, Sound Controls & 5-Mode Navigation -->
+    <header class="bg-slate-900/85 backdrop-blur-md border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
         <div>
           <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9"></circle>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"></path>
               </svg>
             </span>
             <h1 class="text-lg sm:text-2xl font-semibold tracking-tight text-white">
@@ -217,79 +232,123 @@
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            จับเวลากินข้าว (0–100 นาที) • จับเวลาหลังกินข้าว (0–12 ชม.) • นาฬิกา 24 ชม. แนะนำมื้ออาหาร
+            มาตรวัดกินข้าว • มาตรวัดหลังกิน • นาฬิกา 24 ชม. • จับเวลาโครโนกราฟ • นับจำนวน • นับถอยหลัง
           </p>
         </div>
 
-        <!-- Background Sync Status Pill -->
-        <div id="persistence-pill" class="self-start md:self-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-xs text-slate-300">
-          <span id="persistence-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="persistence-text">พร้อมบันทึกเวลาเบื้องหลัง</span>
+        <!-- Global Sound Controls & Background Persistence Status -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Master Sound Toggle -->
+          <button type="button" id="btn-master-sound" onclick="toggleMasterSound()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer">
+            <span id="master-sound-icon">🔊</span>
+            <span id="master-sound-label">เสียง: เปิด</span>
+          </button>
+
+          <!-- 1-Second Tick Toggle -->
+          <button type="button" id="btn-tick-sound" onclick="toggleTickSound()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/35 hover:bg-sky-500/25 transition cursor-pointer"
+            title="เสียงติ๊กทุก 1 วินาทีเมื่อจับเวลา (ยกเว้นนาฬิกา 24 ชม.)">
+            <span id="tick-sound-icon">⏱️</span>
+            <span id="tick-sound-label">ติ๊ก 1 วิ: เปิด</span>
+          </button>
+
+          <!-- Alert Sound Toggle -->
+          <button type="button" id="btn-alert-sound" onclick="toggleAlertSound()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-400/35 hover:bg-amber-500/25 transition cursor-pointer"
+            title="เสียงแจ้งเตือนครบ 30 วินาที และทุก 10 นาที">
+            <span id="alert-sound-icon">🔔</span>
+            <span id="alert-sound-label">แจ้งเตือน: เปิด</span>
+          </button>
+
+          <!-- Background Sync Status Pill -->
+          <div id="persistence-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-xs text-slate-300">
+            <span id="persistence-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="persistence-text">พร้อมบันทึกเบื้องหลัง</span>
+          </div>
         </div>
       </div>
 
-      <!-- 3 Mode Navigation Tabs -->
-      <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4" aria-label="เลือกโหมดการทำงาน">
+      <!-- 6 Mode Navigation Tabs -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-4" aria-label="เลือกโหมดการทำงาน">
         <button type="button" id="tab-eating" onclick="switchMode('eating')"
-          class="mode-tab flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-medium text-sm sm:text-base transition-all border cursor-pointer">
-          <span class="text-lg">🍽️</span>
-          <span>1. จับเวลากินข้าว (0–100 นาที)</span>
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">🍽️</span>
+          <span>1. กินข้าว (0–100น.)</span>
         </button>
 
         <button type="button" id="tab-postmeal" onclick="switchMode('postmeal')"
-          class="mode-tab flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-medium text-sm sm:text-base transition-all border cursor-pointer">
-          <span class="text-lg">⏳</span>
-          <span>2. จับเวลาหลังกินข้าว (0–12 ชม.)</span>
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">⏳</span>
+          <span>2. หลังกิน (0–14ชม.)</span>
         </button>
 
         <button type="button" id="tab-clock24" onclick="switchMode('clock24')"
-          class="mode-tab flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-medium text-sm sm:text-base transition-all border cursor-pointer">
-          <span class="text-lg">🕒</span>
-          <span>3. นาฬิกาปกติ 24 ชั่วโมง</span>
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">🕒</span>
+          <span>3. นาฬิกา 24 ชม.</span>
+        </button>
+
+        <button type="button" id="tab-stopwatch" onclick="switchMode('stopwatch')"
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">⏱️</span>
+          <span>4. จับเวลาปกติ</span>
+        </button>
+
+        <button type="button" id="tab-counter" onclick="switchMode('counter')"
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">🔢</span>
+          <span>5. นับจำนวน</span>
+        </button>
+
+        <button type="button" id="tab-countdown" onclick="switchMode('countdown')"
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span class="text-base">⏲️</span>
+          <span>6. นับถอยหลัง</span>
         </button>
       </nav>
     </header>
 
-    <!-- Main Workspace: Equal Left (Analog Dial) & Right (Digital Display) on Landscape/Desktop + Recommendations Below -->
+    <!-- Main Workspace: Left (Analog Dial / Gauge) & Right (Digital Display & Controls) -->
     <main class="workspace-grid">
 
-      <!-- LEFT PANEL: Analog Dial Card -->
+      <!-- LEFT PANEL: Analog Gauge / Stopwatch / Counter Visual Dial Card -->
       <section class="w-full h-full bg-slate-900/85 backdrop-blur-md border border-slate-800/90 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
         <div class="w-full flex items-center justify-between border-b border-slate-800/80 pb-3 mb-3">
           <div>
             <h2 id="dial-title" class="text-base sm:text-lg font-semibold text-slate-100">
-              หน้าปัดจับเวลากินข้าว (0 – 100 นาที)
+              มาตรวัดจับเวลากินข้าว (0 – 100 นาที)
             </h2>
             <p id="dial-subtitle" class="text-xs text-slate-400">
-              เริ่มเลข 0 ที่ตำแหน่ง 6 นาฬิกา หมุนตามเข็ม 270° ถึงเลข 100 ที่ 3 นาฬิกา
+              หน้าปัดสไตล์มาตรวัดรถยนต์ เริ่มเลข 0 ที่ตำแหน่ง 6 นาฬิกา หมุนตามเข็ม 270°
             </p>
           </div>
           <span id="dial-geometry-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300 text-xs font-medium border border-slate-700/70 shrink-0 ml-2">
-            270° • 0–100 นาที
+            GAUGE • 270°
           </span>
         </div>
 
         <!-- SVG Analog Dial Container -->
-        <div class="w-full max-w-[520px] mx-auto aspect-square flex items-center justify-center my-auto py-1">
-          <svg id="analog-dial-svg" viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_12px_25px_rgba(0,0,0,0.65)]" role="img" aria-label="หน้าปัดนาฬิกาแบบเข็ม">
-            <!-- Rendered dynamically via JavaScript -->
+        <div class="w-full max-w-[500px] mx-auto aspect-square flex items-center justify-center my-auto py-1">
+          <svg id="analog-dial-svg" viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_14px_28px_rgba(0,0,0,0.8)]" role="img" aria-label="หน้าปัดเข็ม">
+            <!-- Static dial face rendered on mode switch; hands rotated smoothly via transform -->
           </svg>
         </div>
 
         <div class="w-full pt-3 mt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-          <span>หน้าปัดเข็ม (Analog Dial • Exo 2)</span>
-          <span class="text-slate-500">ซิงค์เวลาอัตโนมัติ</span>
+          <span id="dial-footer-left">สไตล์มาตรวัดรถยนต์ (Automotive Gauge)</span>
+          <span id="dial-footer-right" class="text-slate-500">เข็มเรืองแสงความละเอียดสูง</span>
         </div>
       </section>
 
-      <!-- RIGHT PANEL: Digital Clock Display & Controls Card -->
+      <!-- RIGHT PANEL: Digital Display & Mode Controls Card -->
       <section class="w-full h-full bg-slate-900/85 backdrop-blur-md border border-slate-800/90 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
         <div class="w-full flex items-center justify-between border-b border-slate-800/80 pb-3 mb-3">
           <div>
-            <h2 class="text-base sm:text-lg font-semibold text-slate-100">
-              หน้าปัดนาฬิกาดิจิตอล (Digital-7 Mono)
+            <h2 id="digital-panel-title" class="text-base sm:text-lg font-semibold text-slate-100">
+              หน้าปัดดิจิตอลและปุ่มควบคุม
             </h2>
-            <p class="text-xs text-slate-400">
+            <p id="digital-panel-subtitle" class="text-xs text-slate-400">
               แสดงตัวเลขเวลาขนาดใหญ่และปุ่มควบคุมการทำงาน
             </p>
           </div>
@@ -299,38 +358,39 @@
           </span>
         </div>
 
-        <!-- Digital 7-Segment Display Box -->
+        <!-- Digital Display Box -->
         <div class="digital-screen rounded-2xl px-4 py-4 sm:px-5 sm:py-5 flex-1 flex flex-col items-center justify-center relative overflow-hidden my-auto">
-          <div id="digital-sub-header" class="text-xs text-sky-400/80 font-medium mb-1.5 tracking-wide text-center">
+          <div id="digital-sub-header" class="text-xs text-sky-400/85 font-medium mb-1.5 tracking-wide text-center">
             เวลาที่ผ่านไป (EATING TIMER • 0–100 MIN)
           </div>
-          <div id="date-now" class="dateForNow"></div>
+
+          <div id="date-now" class="dateForNow hidden"></div>
+
           <div id="digital-readout" class="digital-digits text-sky-300 select-none whitespace-nowrap">
-            00:00
+            00:00.00
           </div>
+
           <div id="digital-extra-info" class="text-xs sm:text-sm text-slate-400 mt-1.5 font-medium text-center">
             0.0 นาที / หน้าปัดสูงสุด 100 นาที
           </div>
 
-          <!-- Compact Chewing Helper Display Directly Under Eating Digital Clock -->
+          <!-- Compact Chewing Helper Display (Shown ONLY in Eating Mode) -->
           <div id="chew-helper-box" class="w-full max-w-md mt-3 pt-3 border-t border-slate-800/80 flex flex-col gap-2">
             <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs">
-              <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer select-none">
-                <input type="checkbox" id="chk-sound-enabled" checked onchange="onSoundToggleChange(this.checked)"
-                  class="w-3.5 h-3.5 rounded accent-emerald-400 cursor-pointer" />
-                <span>🔊 เสียงเตือน 30 วิ &amp; ทุก 10 นาที</span>
-              </label>
+              <span class="text-slate-300 font-medium">
+                🦷 ตัวช่วยเคี้ยวช้า (30 วินาที / คำ)
+              </span>
 
-              <button type="button" onclick="playTimerSound('chew_done')"
-                class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 transition cursor-pointer">
-                🔔 ทดสอบเสียง
+              <button type="button" onclick="testAllSounds()"
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 transition cursor-pointer">
+                🔔 ทดสอบเสียงติ๊ก &amp; แจ้งเตือน
               </button>
             </div>
 
             <div class="chew-meters rounded-xl px-3 py-2 grid grid-cols-2 items-center gap-2">
               <div class="flex flex-col items-center justify-center border-r border-slate-800 pr-2">
-                <span class="text-[10px] text-slate-400 mb-0.5">เวลาเคี้ยว (30 วิ/คำ)</span>
-                <div id="chew-digital-countdown" class="chew-digital-num">30</div>
+                <span class="text-[10px] text-slate-400 mb-0.5">เวลาเคี้ยว (วิ/คำ)</span>
+                <div id="chew-digital-countdown" class="chew-digital-num">00</div>
               </div>
 
               <div class="flex flex-col items-center justify-center pl-2">
@@ -343,11 +403,50 @@
               กดปุ่มสีเขียวด้านล่างเมื่อตักอาหารเข้าปาก
             </div>
           </div>
+
+          <!-- Lap Times List Box (Shown ONLY in Standard Stopwatch Mode) -->
+          <div id="stopwatch-laps-box" class="hidden w-full mt-3 pt-3 border-t border-slate-800/80">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 px-1">
+              <span>รายการจับรอบ (Lap Times)</span>
+              <span id="lap-count-badge" class="text-sky-400 font-medium">0 รอบ</span>
+            </div>
+            <div id="lap-list-container" class="lap-scroll max-h-36 overflow-y-auto flex flex-col gap-1 pr-1 text-xs">
+              <div class="text-slate-500 text-center py-3">ยังไม่มีการบันทึกรอบเวลา กดปุ่ม "จับรอบ (Lap)" ขณะจับเวลา</div>
+            </div>
+          </div>
+
+          <!-- Countdown Custom Duration Setup Box (Shown ONLY in Countdown Mode) -->
+          <div id="countdown-setup-box" class="hidden w-full max-w-md mt-3 pt-3 border-t border-slate-800/80 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-300">
+              <span>⚙️ ตั้งเวลานับถอยหลัง (ชั่วโมง : นาที : วินาที)</span>
+              <span id="countdown-total-badge" class="text-sky-400 font-medium">ตั้งไว้: 05:00</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="cd-input-hours" class="block text-[10px] text-slate-400 mb-0.5 text-center">ชั่วโมง (ชม.)</label>
+                <input type="number" id="cd-input-hours" min="0" max="99" step="1" value="0"
+                  oninput="onCountdownInputChange()"
+                  class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label for="cd-input-minutes" class="block text-[10px] text-slate-400 mb-0.5 text-center">นาที (น.)</label>
+                <input type="number" id="cd-input-minutes" min="0" max="59" step="1" value="5"
+                  oninput="onCountdownInputChange()"
+                  class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label for="cd-input-seconds" class="block text-[10px] text-slate-400 mb-0.5 text-center">วินาที (วิ.)</label>
+                <input type="number" id="cd-input-seconds" min="0" max="59" step="1" value="0"
+                  oninput="onCountdownInputChange()"
+                  class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Controls for Timer Modes (Eating & Post-Meal) -->
+        <!-- Controls for Timer Modes (Eating, Post-Meal, Stopwatch, Countdown) -->
         <div id="timer-controls-box" class="mt-4 flex flex-col gap-2.5">
-          <!-- Primary Start/Pause & Reset Buttons -->
+          <!-- Primary Start/Pause & Secondary (Reset) Buttons -->
           <div class="grid grid-cols-2 gap-3">
             <button type="button" id="btn-start-pause" onclick="toggleTimer()"
               class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer">
@@ -357,29 +456,44 @@
 
             <button type="button" id="btn-reset" onclick="resetTimer()"
               class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-slate-200 border border-slate-700 transition cursor-pointer">
-              <span>↺</span>
-              <span>รีเซ็ต (0)</span>
+              <span id="btn-reset-icon">↺</span>
+              <span id="btn-reset-label">รีเซ็ต (0)</span>
             </button>
           </div>
 
-          <!-- Chewing Action Buttons in Main Button Section (Shown in Eating Mode) -->
+          <!-- Stopwatch Lap & Clear Laps Row (Shown in Stopwatch Mode) -->
+          <div id="stopwatch-actions-row" class="hidden grid grid-cols-2 gap-2.5">
+            <button type="button" id="btn-lap" onclick="recordStopwatchLap()"
+              class="py-2.5 px-3 rounded-xl font-semibold text-sm bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>🏁</span>
+              <span>จับรอบ (Lap)</span>
+            </button>
+
+            <button type="button" onclick="clearStopwatchLaps()"
+              class="py-2.5 px-3 rounded-xl font-medium text-sm bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>🗑️</span>
+              <span>ล้างรายการรอบ</span>
+            </button>
+          </div>
+
+          <!-- Chewing Action Buttons (Shown in Eating Mode) -->
           <div id="chew-buttons-row" class="grid grid-cols-3 gap-2">
             <button type="button" id="btn-chew-start" onclick="startChewBite()"
-              class="btn-chew-primary col-span-2 py-2.5 px-3 rounded-xl font-semibold text-sm sm:text-base transition cursor-pointer flex items-center justify-center gap-1.5">
-              <span>▶</span>
-              <span>เริ่มเคี้ยว 30 วิ</span>
-            </button>
-
-            <button type="button" id="btn-chew-reset" onclick="resetChewHelper()"
-              class="btn-chew-secondary col-span-1 py-2.5 px-3 rounded-xl font-medium text-sm transition cursor-pointer flex items-center justify-center gap-1">
-              <span>↺</span>
-              <span>รีเซ็ตคำ</span>
-            </button>
-          </div>
-
-          <!-- Quick Time Adjustment Buttons -->
+          <!-- Quick Time Adjustment Buttons (Shown in Eating, Post-Meal & Countdown Modes) -->
           <div id="quick-adjust-row" class="grid grid-cols-4 gap-2">
             <!-- Populated per timer mode -->
+          </div>
+
+          <!-- Countdown Quick Presets Row (Shown ONLY in Countdown Mode) -->
+          <div id="countdown-presets-row" class="hidden grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+            <button type="button" onclick="setCountdownPreset(60)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">1 น.</button>
+            <button type="button" onclick="setCountdownPreset(180)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">3 น.</button>
+            <button type="button" onclick="setCountdownPreset(300)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">5 น.</button>
+            <button type="button" onclick="setCountdownPreset(600)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">10 น.</button>
+            <button type="button" onclick="setCountdownPreset(900)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">15 น.</button>
+            <button type="button" onclick="setCountdownPreset(1800)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">30 น.</button>
+            <button type="button" onclick="setCountdownPreset(2700)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">45 น.</button>
+            <button type="button" onclick="setCountdownPreset(3600)" class="py-1.5 px-1 rounded-lg text-[11px] font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">60 น.</button>
           </div>
 
           <!-- One-click Transition Button (Shown in Eating Mode) -->
@@ -393,7 +507,6 @@
         <div id="clock24-controls-box" class="hidden mt-4 flex flex-col gap-3 bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2">
             <label for="sim-slider" class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2">
-              
               <span>🎛️ โหมดจำลองเวลา (ทดลองเลื่อนดูช่วงเวลาต่างๆ)</span>
             </label>
             <button type="button" id="sim-toggle" onclick="toggleSimulator()"
@@ -409,6 +522,43 @@
               <span>23:59 น.</span>
             </div>
             <input type="range" id="sim-slider" min="0" max="1439" value="720" oninput="onSimSliderInput(this.value)" class="sim-slider" />
+          </div>
+          <div class="text-[11px] text-slate-400">
+            * โหมดนาฬิกาปกติ 24 ชั่วโมงจะปิดเสียงติ๊กทุก 1 วินาทีอัตโนมัติเพื่อไม่ให้รบกวน
+          </div>
+        </div>
+
+        <!-- Controls for Counter Mode -->
+        <div id="counter-controls-box" class="hidden mt-4 flex flex-col gap-2.5">
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="adjustCounter(-1)"
+              class="py-3.5 px-3 rounded-xl font-bold text-xl bg-rose-500/20 hover:bg-rose-500/30 active:scale-[0.98] text-rose-300 border border-rose-500/40 transition cursor-pointer">
+              − 1
+            </button>
+
+            <button type="button" onclick="adjustCounter(1)"
+              class="col-span-2 py-3.5 px-4 rounded-xl font-bold text-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 shadow-lg shadow-emerald-500/25 transition cursor-pointer">
+              + 1 นับเพิ่ม
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="adjustCounter(-5)"
+              class="py-2 px-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">
+              − 5
+            </button>
+            <button type="button" onclick="adjustCounter(5)"
+              class="py-2 px-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+              + 5
+            </button>
+            <button type="button" onclick="adjustCounter(10)"
+              class="py-2 px-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+              + 10
+            </button>
+            <button type="button" onclick="resetCounter()"
+              class="py-2 px-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-rose-950/60 text-rose-300 border border-slate-700 transition cursor-pointer">
+              ↺ รีเซ็ต 0
+            </button>
           </div>
         </div>
       </section>
@@ -427,11 +577,11 @@
                 สีแดง • ห้าม / เร็วเกินไป
               </span>
               <span id="status-range" class="text-xs text-slate-400 font-medium">
-                ช่วง 0 – 10 นาที
+                ช่วง 0 – 15 นาที
               </span>
             </div>
             <h3 id="status-heading" class="text-lg sm:text-xl font-bold text-white mt-1">
-              เพิ่งเริ่มทานอาหาร เคี้ยวให้ช้าและละเอียด
+              กินเร็วเกินไป สมองยังไม่รับรู้ความอิ่ม
             </h3>
           </div>
           <div id="status-icon" class="text-3xl sm:text-4xl select-none shrink-0">
@@ -444,8 +594,8 @@
         </p>
 
         <!-- Zone Breakdown Reference List -->
-        <div class="mt-4 pt-4 border-t border-slate-800/90">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">
+        <div id="zone-breakdown-wrapper" class="mt-4 pt-4 border-t border-slate-800/90">
+          <div id="zone-breakdown-title" class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">
             เกณฑ์แบ่งระดับสีในโหมดนี้
           </div>
           <div id="zone-breakdown-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm">
@@ -461,7 +611,7 @@
     // =========================================================================
     // 1. SAFE STORAGE WRAPPER (Prevents crashes in sandboxed/private iframes)
     // =========================================================================
-    const STORAGE_KEY = 'meal_digestion_timer_v5';
+    const STORAGE_KEY = 'meal_digestion_timer_v6_automotive';
 
     function safeLoadState() {
       try {
@@ -487,7 +637,12 @@
       const txt = document.getElementById('persistence-text');
       if (!dot || !txt) return;
 
-      const isAnyRunning = Boolean(state.eating.isRunning || state.postmeal.isRunning);
+      const isAnyRunning = Boolean(
+        state.eating.isRunning ||
+        state.postmeal.isRunning ||
+        state.stopwatch.isRunning ||
+        state.countdown.isRunning
+      );
       if (isAnyRunning) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
         txt.textContent = canPersist
@@ -496,7 +651,7 @@
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-sky-400';
         txt.textContent = canPersist
-          ? 'พร้อมบันทึกเวลาเบื้องหลัง'
+          ? 'พร้อมบันทึกเบื้องหลัง'
           : 'โหมดหน่วยความจำชั่วคราว';
       }
     }
@@ -536,6 +691,14 @@
         badgeBorder: 'border-sky-500/40',
         cardBorder: 'border-sky-500/50',
         label: 'สีฟ้า'
+      },
+      indigo: {
+        hex: '#818cf8',
+        badgeBg: 'bg-indigo-500/20',
+        badgeText: 'text-indigo-300',
+        badgeBorder: 'border-indigo-500/40',
+        cardBorder: 'border-indigo-500/50',
+        label: 'โครโนกราฟ'
       }
     };
 
@@ -592,21 +755,21 @@
       }
     ];
 
-    // Mode 2: Post-Meal Digestion Timer (0 - 12 Hours)
+    // Mode 2: Post-Meal Digestion Timer (0 - 14 Hours)
     const POSTMEAL_ZONES = [
       {
         start: 0, end: 2, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม',
         rangeText: '0 – 2 ชั่วโมงหลังกิน',
         heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที',
-        description: 'เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ หากผ่านไป 1 ชั่วโมงแล้วสามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
+        description: 'เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ หากผ่านไป 1 ชั่วโมงแล้วสามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
         start: 2, end: 3, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • ไม่แนะนำ',
         rangeText: '2 – 3 ชั่วโมงหลังกิน',
         heading: 'ยังไม่แนะนำให้เข้านอนหรือทานมื้อใหม่',
-        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ ได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
+        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
         start: 3, end: 4, color: 'green', icon: '✅',
@@ -631,14 +794,14 @@
       },
       {
         start: 7, end: 10, color: 'yellow', icon: '⚠️',
-        statusText: 'สีเหลือง • เริ่มนานเกินไปแล้วนะ หาอาหารรองท้องด่วน!',
+        statusText: 'สีเหลือง • เริ่มนานเกินไป หาอาหารรองท้อง',
         rangeText: '7 – 10 ชั่วโมงหลังกิน',
-        heading: 'เริ่มเว้นมื้อนานเกินไป ระวังหิวจัดและกินเกิน ยกเว้นตอนนอนหลับกลางคืน',
+        heading: 'เริ่มเว้นมื้อนานเกินไป ระวังหิวจัดและกินเกิน (ยกเว้นตอนนอน)',
         description: 'ระดับน้ำตาลในเลือดเริ่มลดต่ำลง ทำให้เกิดความอยากอาหารสูง หากปล่อยไว้นานกว่านี้อาจทำให้ทานมื้อถัดไปในปริมาณมากเกินพอดี'
       },
       {
         start: 10, end: 14, color: 'red', icon: '🛑',
-        statusText: 'สีแดง • เห้ย! เว้นนานเกินไปโว้ยย!!',
+        statusText: 'สีแดง • เว้นมื้อนานเกินไป',
         rangeText: '10 – 14 ชั่วโมงหลังกิน',
         heading: 'ปล่อยท้องว่างนานเกินไป (ยกเว้นช่วงนอนหลับ)',
         description: 'น้ำย่อยในกระเพาะอาจระคายเคืองเยื่อบุกระเพาะอาหาร เสี่ยงโรคกระเพาะ อ่อนเพลีย หรือน้ำตาลในเลือดต่ำ (หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน)'
@@ -717,9 +880,15 @@
     // =========================================================================
     const CHEW_SECONDS = 30;
     const TEN_MIN_MS = 10 * 60 * 1000;
+    const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
 
     const defaultState = {
-      currentMode: 'eating', // 'eating' | 'postmeal' | 'clock24'
+      currentMode: 'eating',
+      sound: {
+        masterEnabled: true,
+        tickEnabled: true,
+        alertEnabled: true
+      },
       eating: {
         isRunning: false,
         startTimestamp: null,
@@ -731,56 +900,92 @@
         startTimestamp: null,
         accumulatedMs: 0
       },
+      stopwatch: {
+        isRunning: false,
+        startTimestamp: null,
+        accumulatedMs: 0,
+        laps: [] // array of totalMs numbers
+      },
+      countdown: {
+        isRunning: false,
+        endTimestamp: null,
+        durationMs: 5 * 60 * 1000, // default 5 minutes
+        remainingMs: 5 * 60 * 1000,
+        isCompleted: false
+      },
+      counter: {
+        count: 0,
+        goal: 0,
+        label: 'ตัวนับจำนวนทั่วไป'
+      },
       clock24: {
         isSimulated: false,
         simMinutes: 720
       },
       chew: {
-        soundEnabled: true,
         biteCount: 0,
         biteStartMs: null,
         biteCompleted: false
       }
     };
 
-    const state = {
-      currentMode: defaultState.currentMode,
-      eating: Object.assign({}, defaultState.eating),
-      postmeal: Object.assign({}, defaultState.postmeal),
-      clock24: Object.assign({}, defaultState.clock24),
-      chew: Object.assign({}, defaultState.chew)
-    };
+    const state = JSON.parse(JSON.stringify(defaultState));
 
+    // Hydrate from localStorage safely
     const saved = safeLoadState();
     if (saved && typeof saved === 'object') {
-      if (['eating', 'postmeal', 'clock24'].includes(saved.currentMode)) {
+      if (VALID_MODES.includes(saved.currentMode)) {
         state.currentMode = saved.currentMode;
       }
+      if (saved.sound && typeof saved.sound === 'object') {
+        state.sound.masterEnabled = saved.sound.masterEnabled !== false;
+        state.sound.tickEnabled = saved.sound.tickEnabled !== false;
+        state.sound.alertEnabled = saved.sound.alertEnabled !== false;
+      }
       if (saved.eating && typeof saved.eating === 'object') {
-        state.eating = Object.assign({}, defaultState.eating, saved.eating);
-        state.eating.isRunning = Boolean(state.eating.isRunning);
-        state.eating.accumulatedMs = Math.max(0, Number(state.eating.accumulatedMs) || 0);
-        state.eating.startTimestamp = typeof state.eating.startTimestamp === 'number' ? state.eating.startTimestamp : null;
-        state.eating.last10MinBlock = Math.max(0, Math.floor(Number(state.eating.last10MinBlock) || 0));
+        state.eating.isRunning = Boolean(saved.eating.isRunning);
+        state.eating.accumulatedMs = Math.max(0, Number(saved.eating.accumulatedMs) || 0);
+        state.eating.startTimestamp = typeof saved.eating.startTimestamp === 'number' ? saved.eating.startTimestamp : null;
+        state.eating.last10MinBlock = Math.max(0, Math.floor(Number(saved.eating.last10MinBlock) || 0));
       }
       if (saved.postmeal && typeof saved.postmeal === 'object') {
-        state.postmeal = Object.assign({}, defaultState.postmeal, saved.postmeal);
-        state.postmeal.isRunning = Boolean(state.postmeal.isRunning);
-        state.postmeal.accumulatedMs = Math.max(0, Number(state.postmeal.accumulatedMs) || 0);
-        state.postmeal.startTimestamp = typeof state.postmeal.startTimestamp === 'number' ? state.postmeal.startTimestamp : null;
+        state.postmeal.isRunning = Boolean(saved.postmeal.isRunning);
+        state.postmeal.accumulatedMs = Math.max(0, Number(saved.postmeal.accumulatedMs) || 0);
+        state.postmeal.startTimestamp = typeof saved.postmeal.startTimestamp === 'number' ? saved.postmeal.startTimestamp : null;
+      }
+      if (saved.stopwatch && typeof saved.stopwatch === 'object') {
+        state.stopwatch.isRunning = Boolean(saved.stopwatch.isRunning);
+        state.stopwatch.accumulatedMs = Math.max(0, Number(saved.stopwatch.accumulatedMs) || 0);
+        state.stopwatch.startTimestamp = typeof saved.stopwatch.startTimestamp === 'number' ? saved.stopwatch.startTimestamp : null;
+        state.stopwatch.laps = Array.isArray(saved.stopwatch.laps)
+          ? saved.stopwatch.laps.map(n => Math.max(0, Number(n) || 0))
+          : [];
+      }
+      if (saved.countdown && typeof saved.countdown === 'object') {
+        state.countdown.isRunning = Boolean(saved.countdown.isRunning);
+        const dur = Math.max(1000, Number(saved.countdown.durationMs) || 300000);
+        state.countdown.durationMs = dur;
+        const rem = Math.max(0, Math.min(dur, Number(saved.countdown.remainingMs) ?? dur));
+        state.countdown.remainingMs = rem;
+        state.countdown.endTimestamp = typeof saved.countdown.endTimestamp === 'number' ? saved.countdown.endTimestamp : null;
+        state.countdown.isCompleted = Boolean(saved.countdown.isCompleted);
+      }
+      if (saved.counter && typeof saved.counter === 'object') {
+        state.counter.count = Math.floor(Number(saved.counter.count) || 0);
+        state.counter.goal = Math.max(0, Math.floor(Number(saved.counter.goal) || 0));
+        state.counter.label = typeof saved.counter.label === 'string' && saved.counter.label.trim()
+          ? saved.counter.label.trim()
+          : 'ตัวนับจำนวนทั่วไป';
       }
       if (saved.clock24 && typeof saved.clock24 === 'object') {
-        state.clock24 = Object.assign({}, defaultState.clock24, saved.clock24);
         state.clock24.isSimulated = Boolean(state.clock24.isSimulated);
         const simM = Number(saved.clock24.simMinutes);
         state.clock24.simMinutes = Number.isFinite(simM) ? Math.max(0, Math.min(1439, Math.floor(simM))) : 720;
       }
       if (saved.chew && typeof saved.chew === 'object') {
-        state.chew = Object.assign({}, defaultState.chew, saved.chew);
-        state.chew.soundEnabled = saved.chew.soundEnabled !== false;
-        state.chew.biteCount = Math.max(0, Math.floor(Number(state.chew.biteCount) || 0));
-        state.chew.biteStartMs = typeof state.chew.biteStartMs === 'number' ? state.chew.biteStartMs : null;
-        state.chew.biteCompleted = Boolean(state.chew.biteCompleted);
+        state.chew.biteCount = Math.max(0, Math.floor(Number(saved.chew.biteCount) || 0));
+        state.chew.biteStartMs = typeof saved.chew.biteStartMs === 'number' ? state.chew.biteStartMs : null;
+        state.chew.biteCompleted = Boolean(saved.chew.biteCompleted);
       }
     }
 
@@ -798,10 +1003,35 @@
       return Math.max(0, base);
     }
 
+    function getCountdownRemainingMs() {
+      const cd = state.countdown;
+      if (!cd) return 0;
+      if (cd.isRunning && typeof cd.endTimestamp === 'number') {
+        return Math.max(0, cd.endTimestamp - Date.now());
+      }
+      return Math.max(0, Number(cd.remainingMs) || 0);
+    }
+
+    function getCountdownProgressPct() {
+      const dur = Math.max(1000, Number(state.countdown.durationMs) || 1000);
+      const rem = getCountdownRemainingMs();
+      const elapsed = Math.max(0, dur - rem);
+      return Math.max(0, Math.min(100, (elapsed / dur) * 100));
+    }
+
     // =========================================================================
-    // 4. WEB AUDIO API SOUND ENGINE (30s Bite Chime + Every 10-Min Eating Chime)
+    // 4. WEB AUDIO API ENGINE (1-Second Mechanical Tick + 30s, 10m & Countdown Alarms)
     // =========================================================================
     let sharedAudioCtx = null;
+
+    // Track last played second boundary for each running timer so tick fires cleanly once per second
+    const lastTickSeconds = {
+      eating: -1,
+      postmeal: -1,
+      stopwatch: -1,
+      countdown: -1,
+      chew: -1
+    };
 
     function getAudioContext() {
       try {
@@ -819,14 +1049,53 @@
       }
     }
 
-    function playTimerSound(type = 'chew_done') {
-      if (!state.chew.soundEnabled) return;
+    function playTimerSound(type = 'tick') {
+      if (!state.sound.masterEnabled) return;
+
+      if (type === 'tick' && !state.sound.tickEnabled) return;
+      if ((type === 'chew_done' || type === 'ten_min' || type === 'countdown_done' || type === 'click') && !state.sound.alertEnabled) return;
+
       const ctx = getAudioContext();
       if (!ctx) return;
 
       try {
         const now = ctx.currentTime;
-        if (type === 'chew_done') {
+
+        if (type === 'tick') {
+          // Crisp, pleasant mechanical watch / gauge 1-second tick
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1250, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.028);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+
+        } else if (type === 'click') {
+          // Subtle tactile click for counter / lap
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(440, now + 0.04);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+
+        } else if (type === 'chew_done') {
           // Soft single chime (E5) when 30s bite countdown finishes
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -834,15 +1103,16 @@
           osc.frequency.setValueAtTime(659.25, now);
 
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.55);
+
         } else if (type === 'ten_min') {
-          // Distinct two-tone chime (C5 -> G5 -> C6) every 10 minutes in eating mode
+          // Distinct three-note chime (C5 -> G5 -> C6) every 10 minutes in eating mode
           const notes = [523.25, 783.99, 1046.5];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.16;
@@ -860,18 +1130,195 @@
             osc.start(startAt);
             osc.stop(startAt + 0.48);
           });
+        } else if (type === 'countdown_done') {
+          // Joyful 4-note completion alarm (G5 -> B5 -> D6 -> G6) when countdown reaches 100%
+          const notes = [783.99, 987.77, 1174.66, 1567.98];
+          notes.forEach((freq, idx) => {
+            const startAt = now + idx * 0.14;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startAt);
+
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.26, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.55);
+          });
         }
       } catch (err) {
         // Ignore audio errors if blocked by browser autoplay policy
       }
     }
 
-    function onSoundToggleChange(checked) {
-      state.chew.soundEnabled = Boolean(checked);
-      if (state.chew.soundEnabled) {
+    function updateSoundButtonsUI() {
+      const btnMaster = document.getElementById('btn-master-sound');
+      const iconMaster = document.getElementById('master-sound-icon');
+      const labelMaster = document.getElementById('master-sound-label');
+
+      const btnTick = document.getElementById('btn-tick-sound');
+      const labelTick = document.getElementById('tick-sound-label');
+
+      const btnAlert = document.getElementById('btn-alert-sound');
+      const labelAlert = document.getElementById('alert-sound-label');
+
+      if (btnMaster && iconMaster && labelMaster) {
+        if (state.sound.masterEnabled) {
+          btnMaster.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer';
+          iconMaster.textContent = '🔊';
+          labelMaster.textContent = 'เสียง: เปิด';
+        } else {
+          btnMaster.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 transition cursor-pointer';
+          iconMaster.textContent = '🔇';
+          labelMaster.textContent = 'เสียง: ปิด';
+        }
+      }
+
+      if (btnTick && labelTick) {
+        const active = state.sound.masterEnabled && state.sound.tickEnabled;
+        btnTick.className = active
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/35 hover:bg-sky-500/25 transition cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 transition cursor-pointer';
+        labelTick.textContent = state.sound.tickEnabled ? 'ติ๊ก 1 วิ: เปิด' : 'ติ๊ก 1 วิ: ปิด';
+      }
+
+      if (btnAlert && labelAlert) {
+        const active = state.sound.masterEnabled && state.sound.alertEnabled;
+        btnAlert.className = active
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-400/35 hover:bg-amber-500/25 transition cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 transition cursor-pointer';
+        labelAlert.textContent = state.sound.alertEnabled ? 'แจ้งเตือน: เปิด' : 'แจ้งเตือน: ปิด';
+      }
+    }
+
+    function toggleMasterSound() {
+      state.sound.masterEnabled = !state.sound.masterEnabled;
+      if (state.sound.masterEnabled) {
         getAudioContext();
+        playTimerSound('click');
       }
       persistState();
+      updateSoundButtonsUI();
+    }
+
+    function toggleTickSound() {
+      state.sound.tickEnabled = !state.sound.tickEnabled;
+      if (state.sound.tickEnabled && state.sound.masterEnabled) {
+        getAudioContext();
+        playTimerSound('tick');
+      }
+      persistState();
+      updateSoundButtonsUI();
+    }
+
+    function toggleAlertSound() {
+      state.sound.alertEnabled = !state.sound.alertEnabled;
+      if (state.sound.alertEnabled && state.sound.masterEnabled) {
+        getAudioContext();
+        playTimerSound('click');
+      }
+      persistState();
+      updateSoundButtonsUI();
+    }
+
+    function testAllSounds() {
+      getAudioContext();
+      playTimerSound('tick');
+      setTimeout(() => playTimerSound('chew_done'), 260);
+    }
+
+    // Check 1-second ticks for active timers (NEVER for clock24)
+    function processSecondTicks() {
+      // 1. Eating timer
+      if (state.eating.isRunning) {
+        const sec = Math.floor(getElapsedMs('eating') / 1000);
+        if (lastTickSeconds.eating === -1) {
+          lastTickSeconds.eating = sec;
+        } else if (sec > lastTickSeconds.eating) {
+          lastTickSeconds.eating = sec;
+          if (state.currentMode === 'eating') {
+            playTimerSound('tick');
+          }
+        }
+      } else {
+        lastTickSeconds.eating = -1;
+      }
+
+      // 2. Post-meal timer
+      if (state.postmeal.isRunning) {
+        const sec = Math.floor(getElapsedMs('postmeal') / 1000);
+        if (lastTickSeconds.postmeal === -1) {
+          lastTickSeconds.postmeal = sec;
+        } else if (sec > lastTickSeconds.postmeal) {
+          lastTickSeconds.postmeal = sec;
+          if (state.currentMode === 'postmeal') {
+            playTimerSound('tick');
+          }
+        }
+      } else {
+        lastTickSeconds.postmeal = -1;
+      }
+
+      // 3. Standard Stopwatch timer
+      if (state.stopwatch.isRunning) {
+        const sec = Math.floor(getElapsedMs('stopwatch') / 1000);
+        if (lastTickSeconds.stopwatch === -1) {
+          lastTickSeconds.stopwatch = sec;
+        } else if (sec > lastTickSeconds.stopwatch) {
+          lastTickSeconds.stopwatch = sec;
+          if (state.currentMode === 'stopwatch') {
+            playTimerSound('tick');
+          }
+        }
+      } else {
+        lastTickSeconds.stopwatch = -1;
+      }
+
+      // 4. Countdown timer (tick every second while counting down, trigger alarm at 0ms / 100%)
+      if (state.countdown.isRunning) {
+        const remMs = getCountdownRemainingMs();
+        if (remMs <= 0) {
+          state.countdown.isRunning = false;
+          state.countdown.endTimestamp = null;
+          state.countdown.remainingMs = 0;
+          state.countdown.isCompleted = true;
+          lastTickSeconds.countdown = -1;
+          persistState();
+          updatePersistenceIndicator(true);
+          playTimerSound('countdown_done');
+        } else {
+          const remSecCeil = Math.ceil(remMs / 1000);
+          if (lastTickSeconds.countdown === -1) {
+            lastTickSeconds.countdown = remSecCeil;
+          } else if (remSecCeil < lastTickSeconds.countdown) {
+            lastTickSeconds.countdown = remSecCeil;
+            if (state.currentMode === 'countdown') {
+              playTimerSound('tick');
+            }
+          }
+        }
+      } else {
+        lastTickSeconds.countdown = -1;
+      }
+
+      // 5. Chewing 30s active countdown (only tick if eating main timer isn't already ticking on the same screen)
+      if (typeof state.chew.biteStartMs === 'number') {
+        const chewSec = Math.floor(Math.max(0, Date.now() - state.chew.biteStartMs) / 1000);
+        if (lastTickSeconds.chew === -1) {
+          lastTickSeconds.chew = chewSec;
+        } else if (chewSec > lastTickSeconds.chew && chewSec < CHEW_SECONDS) {
+          lastTickSeconds.chew = chewSec;
+          if (state.currentMode === 'eating' && !state.eating.isRunning) {
+            playTimerSound('tick');
+          }
+        }
+      } else {
+        lastTickSeconds.chew = -1;
+      }
     }
 
     function checkTenMinuteEatingAlert(eatingMs) {
@@ -886,66 +1333,42 @@
     }
 
     // =========================================================================
-    // 5. CHEWING HELPER LOGIC (Digital Countdown + Digital Bite Count)
+    // 5. CHEWING HELPER LOGIC
     // =========================================================================
     function startChewBite() {
       getAudioContext();
       state.chew.biteCount = Math.max(0, Number(state.chew.biteCount) || 0) + 1;
       state.chew.biteStartMs = Date.now();
       state.chew.biteCompleted = false;
+      lastTickSeconds.chew = 0;
       persistState();
       updateChewUI();
     }
-    
 
     function resetChewHelper() {
       state.chew.biteCount = 0;
       state.chew.biteStartMs = null;
       state.chew.biteCompleted = false;
+      lastTickSeconds.chew = -1;
       persistState();
       updateChewUI();
     }
 
     function updateChewUI() {
+      if (state.currentMode !== 'eating') return;
+
       const countdownEl = document.getElementById('chew-digital-countdown');
       const bitesEl = document.getElementById('chew-digital-bites');
       const statusEl = document.getElementById('chew-status-text');
       const btnStart = document.getElementById('btn-chew-start');
-      const chkSound = document.getElementById('chk-sound-enabled');
 
       if (!countdownEl || !bitesEl || !statusEl || !btnStart) return;
-
-      if (chkSound && chkSound.checked !== state.chew.soundEnabled) {
-        chkSound.checked = state.chew.soundEnabled;
-      }
 
       bitesEl.textContent = String(Math.max(0, state.chew.biteCount)).padStart(2, '0');
 
       if (typeof state.chew.biteStartMs === 'number') {
         const elapsedSec = Math.max(0, (Date.now() - state.chew.biteStartMs) / 1000);
-        const remainSecDigital = Math.max(0, Math.floor(elapsedSec));
-        const remainSec = Math.max(0, Math.ceil(CHEW_SECONDS - elapsedSec));
-        
-        countdownEl.textContent = String(remainSecDigital).padStart(2, '0');
-        countdownEl.classList.remove('done');
-        statusEl.textContent = `กำลังเคี้ยวคำที่ ${state.chew.biteCount}... เคี้ยวช้าๆ อีก ${remainSec} วิ`;
-        btnStart.innerHTML = '<span>▶</span><span>คำถัดไป (30 วิ)</span>';
-      } else if (state.chew.biteCompleted) {
-        countdownEl.textContent = '30';
-        countdownEl.classList.add('done');
-        statusEl.textContent = `คำที่ ${state.chew.biteCount} ครบ 30 วิแล้ว! กลืนและพักช้อนสักครู่`;
-        btnStart.innerHTML = '<span>▶</span><span>ตักคำถัดไป (30 วิ)</span>';
-      } else {
-        countdownEl.textContent = String(CHEW_SECONDS).padStart(2, '0');
-        countdownEl.classList.remove('done');
-        statusEl.textContent = 'กดปุ่มสีเขียวด้านล่างเมื่อตักอาหารเข้าปาก';
-        btnStart.innerHTML = '<span>▶</span><span>เริ่มเคี้ยว 30 วิ</span>';
-      }
-
-      // Check if active bite just reached 0
-      if (typeof state.chew.biteStartMs === 'number') {
-        const elapsedSec = (Date.now() - state.chew.biteStartMs) / 1000;
-        if (elapsedSec >= CHEW_SECONDS && !state.chew.biteCompleted) {
+        if (elapsedSec >= CHEW_SECONDS) {
           state.chew.biteStartMs = null;
           state.chew.biteCompleted = true;
           countdownEl.textContent = '30';
@@ -954,12 +1377,29 @@
           btnStart.innerHTML = '<span>▶</span><span>ตักคำถัดไป (30 วิ)</span>';
           persistState();
           playTimerSound('chew_done');
+        } else {
+          const elapsedDisplay = Math.min(CHEW_SECONDS, Math.floor(elapsedSec));
+          const remainSec = Math.max(1, Math.ceil(CHEW_SECONDS - elapsedSec));
+          countdownEl.textContent = String(elapsedDisplay).padStart(2, '0');
+          countdownEl.classList.remove('done');
+          statusEl.textContent = `กำลังเคี้ยวคำที่ ${state.chew.biteCount}... เคี้ยวช้าๆ อีก ${remainSec} วิ`;
+          btnStart.innerHTML = '<span>▶</span><span>คำถัดไป (30 วิ)</span>';
         }
+      } else if (state.chew.biteCompleted) {
+        countdownEl.textContent = '30';
+        countdownEl.classList.add('done');
+        statusEl.textContent = `คำที่ ${state.chew.biteCount} ครบ 30 วิแล้ว! กลืนและพักช้อนสักครู่`;
+        btnStart.innerHTML = '<span>▶</span><span>ตักคำถัดไป (30 วิ)</span>';
+      } else {
+        countdownEl.textContent = '00';
+        countdownEl.classList.remove('done');
+        statusEl.textContent = 'กดปุ่มสีเขียวด้านล่างเมื่อตักอาหารเข้าปาก';
+        btnStart.innerHTML = '<span>▶</span><span>เริ่มเคี้ยว 30 วิ</span>';
       }
     }
 
     // =========================================================================
-    // 6. SVG GEOMETRY HELPERS (Guaranteed NaN-free)
+    // 6. SVG GEOMETRY HELPERS
     // =========================================================================
     function polarToCartesian(cx, cy, radius, angleInDegrees) {
       const rad = (angleInDegrees * Math.PI) / 180.0;
@@ -978,6 +1418,23 @@
         'M', start.x.toFixed(2), start.y.toFixed(2),
         'A', radius, radius, 0, largeArcFlag, 1, end.x.toFixed(2), end.y.toFixed(2)
       ].join(' ');
+    }
+
+    // Helper to build a tapered racing Automotive Gauge Needle centered at (0,0) pointing RIGHT (0 deg)
+    // We then rotate it via transform="translate(cx,cy) rotate(deg)"
+    function createAutomotiveNeedleSVG(idPrefix, length, tailLength, baseHalfWidth, colorHex) {
+      return `
+        <g id="${idPrefix}" filter="url(#needleShadow)">
+          <!-- Counterweight tail -->
+          <polygon points="${-tailLength},-${baseHalfWidth * 0.85} 0,-${baseHalfWidth} 0,${baseHalfWidth} ${-tailLength},${baseHalfWidth * 0.85}"
+            fill="#1e293b" stroke="#475569" stroke-width="0.8" />
+          <!-- Illuminated Tapered Blade -->
+          <polygon id="${idPrefix}-blade" points="0,-${baseHalfWidth} ${length},-1.1 ${length},1.1 0,${baseHalfWidth}"
+            fill="${colorHex}" />
+          <!-- Center Spine Highlight -->
+          <line x1="2" y1="0" x2="${length - 4}" y2="0" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" stroke-linecap="round" />
+        </g>
+      `;
     }
 
     // =========================================================================
@@ -1021,65 +1478,107 @@
         const mins = Math.max(0, Math.min(1439, Number(state.clock24.simMinutes) || 0));
         const hours = Math.floor(mins / 60) % 24;
         const minutes = Math.floor(mins % 60);
-        return { hours, minutes, seconds: 0 };
+        return { hours, minutes, seconds: 0, millis: 0 };
       }
       const now = new Date();
       return {
         hours: now.getHours(),
         minutes: now.getMinutes(),
-        seconds: now.getSeconds()
+        seconds: now.getSeconds(),
+        millis: now.getMilliseconds()
       };
     }
 
     // =========================================================================
-    // 8. ANALOG DIAL SVG RENDERER (Exo 2 Numerals, No Tip Dot)
+    // 8. ANALOG DIAL STATIC FACE BUILDER & SMOOTH HAND UPDATER
     // =========================================================================
-    function renderDial() {
+    function buildDialStaticSVG() {
       const svg = document.getElementById('analog-dial-svg');
       if (!svg) return;
 
       const cx = 210;
       const cy = 210;
-      const outerR = 190;
-      const trackR = 170;
+      const outerR = 192;
+      const trackR = 168;
       const tickOuterR = 179;
 
+      // Common Defs for Automotive Metallic Bezel & Needle Drop Shadows
       let html = `
         <defs>
-          <radialGradient id="dialBezelGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="76%" stop-color="#0b1221" />
-            <stop offset="94%" stop-color="#162238" />
-            <stop offset="100%" stop-color="#060b16" />
+          <!-- Automotive Brushed Metal Outer Ring -->
+          <linearGradient id="autoChromeBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#64748b" />
+            <stop offset="25%" stop-color="#1e293b" />
+            <stop offset="50%" stop-color="#94a3b8" />
+            <stop offset="75%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#475569" />
+          </linearGradient>
+
+          <!-- Deep Instrument Cluster Black Face -->
+          <radialGradient id="autoClusterFace" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#111827" />
+            <stop offset="68%" stop-color="#060911" />
+            <stop offset="92%" stop-color="#020408" />
+            <stop offset="100%" stop-color="#0f172a" />
           </radialGradient>
-          <filter id="handGlow" x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.7" />
+
+          <!-- Center Hub Metallic Cap -->
+          <radialGradient id="autoCenterCap" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#64748b" />
+            <stop offset="45%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#020617" />
+          </radialGradient>
+
+          <!-- Classic Chronograph Silver-White/Dark-Slate Subdial -->
+          <radialGradient id="chronoFaceGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1e293b" />
+            <stop offset="85%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#020617" />
+          </radialGradient>
+
+          <filter id="needleShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.85" />
           </filter>
         </defs>
-
-        <!-- Outer Bezel -->
-        <circle cx="${cx}" cy="${cy}" r="${outerR + 8}" fill="#050a15" stroke="#1e293b" stroke-width="2" />
-        <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#dialBezelGrad)" stroke="rgba(148,163,184,0.18)" stroke-width="1.5" />
       `;
 
+      // -----------------------------------------------------------------------
+      // MODES 1 & 2: AUTOMOTIVE TACHOMETER / SPEEDOMETER GAUGE (270° SWEEP)
+      // -----------------------------------------------------------------------
       if (state.currentMode === 'eating' || state.currentMode === 'postmeal') {
         const isEating = state.currentMode === 'eating';
         const maxVal = isEating ? 100 : 14;
         const zones = isEating ? EATING_ZONES : POSTMEAL_ZONES;
+        const startDeg = 90;  // 6 o'clock
+        const sweepDeg = 270; // to 3 o'clock
 
-        // 270-degree sweep: Start 0 at 6 o'clock (90° SVG) -> End at 3 o'clock (360° SVG)
-        const startDeg = 90;
-        const sweepDeg = 270;
+        // Outer Metallic Bezel + Inner Recessed Ring
+        html += `
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 10}" fill="url(#autoChromeBezel)" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 2}" fill="#030712" stroke="#334155" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR - 3}" fill="url(#autoClusterFace)" />
+          <!-- Subtle inner automotive decorative rings -->
+          <circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="${cx}" cy="${cy}" r="56" fill="none" stroke="rgba(56,189,248,0.14)" stroke-width="1" />
+        `;
 
-        html += `<path d="${createArcPath(cx, cy, trackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="butt" />`;
+        // Base Gauge Track
+        html += `<path d="${createArcPath(cx, cy, trackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#111827" stroke-width="18" stroke-linecap="butt" />`;
 
+        // Color Zone Arcs
         zones.forEach(z => {
           const a1 = startDeg + (z.start / maxVal) * sweepDeg;
           const a2 = startDeg + (z.end / maxVal) * sweepDeg;
-          html += `<path d="${createArcPath(cx, cy, trackR, a1, a2)}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="20" stroke-opacity="0.9" />`;
+          html += `<path d="${createArcPath(cx, cy, trackR, a1, a2)}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="16" stroke-opacity="0.92" />`;
         });
 
-        html += `<path d="${createArcPath(cx, cy, tickOuterR + 3, startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" />`;
+        // Inner & Outer Metallic Rim Lines along the Gauge Arc
+        html += `
+          <path d="${createArcPath(cx, cy, trackR + 9, startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(226,232,240,0.22)" stroke-width="1.2" />
+          <path d="${createArcPath(cx, cy, trackR - 9, startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(15,23,42,0.9)" stroke-width="1.5" />
+        `;
 
+        // Fine Automotive Graduation Ticks & Sport Numerals
         const totalSteps = isEating ? 100 : 56;
         for (let i = 0; i <= totalSteps; i++) {
           const val = (i / totalSteps) * maxVal;
@@ -1087,9 +1586,9 @@
           const isMajor = isEating ? (i % 10 === 0) : (i % 4 === 0);
           const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 2 === 0 && !isMajor);
 
-          const tickLen = isMajor ? 14 : (isMid ? 10 : 5);
-          const tickColor = isMajor ? '#f8fafc' : (isMid ? '#cbd5e1' : '#64748b');
-          const tickWidth = isMajor ? 2.2 : (isMid ? 1.5 : 0.9);
+          const tickLen = isMajor ? 15 : (isMid ? 10 : 5.5);
+          const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
+          const tickWidth = isMajor ? 2.4 : (isMid ? 1.5 : 0.9);
           const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
           const p2 = polarToCartesian(cx, cy, tickOuterR - tickLen, deg);
 
@@ -1097,23 +1596,302 @@
 
           if (isMajor) {
             const labelNum = Math.round(val);
-            const pText = polarToCartesian(cx, cy, isEating ? 138 : 135, deg);
-            const majorSize = isEating ? 23 : 25;
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${labelNum}</text>`;
+            const pText = polarToCartesian(cx, cy, isEating ? 136 : 133, deg);
+            const majorSize = isEating ? 22 : 24;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="600" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${labelNum}</text>`;
           } else if (isEating && isMid) {
             const subNum = Math.round(val);
-            const pSub = polarToCartesian(cx, cy, 140, deg);
-            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="12" font-weight="300" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
+            const pSub = polarToCartesian(cx, cy, 139, deg);
+            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
+          }
+        }
+
+        // Automotive Cluster Labels (x1 MIN / x1 HOUR + START/END)
+        html += `
+          <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING GAUGE' : 'DIGESTION GAUGE'}</text>
+          <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'x1 MIN (0–100)' : 'x1 HOUR (0–14)'}</text>
+          <text x="284" y="280" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">0 START (6 น.)</text>
+          <text x="290" y="296" fill="#64748b" font-size="10.5" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${maxVal} MAX (3 น.)</text>
+        `;
+
+        // Automotive Illuminated Tapered Needle + Large Metallic Center Hub Cap
+        html += `
+          <g id="gauge-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
+            ${createAutomotiveNeedleSVG('auto-main-needle', tickOuterR - 4, 28, 4.5, '#ef4444')}
+          </g>
+          <!-- Automotive Center Hub Cap -->
+          <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="11" fill="#090d16" stroke="#334155" stroke-width="1" />
+          <circle id="gauge-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#ef4444" />
+        `;
+
+      // -----------------------------------------------------------------------
+      // MODE 3: 24-HOUR AUTOMOTIVE CLUSTER CLOCK (360° FULL CIRCLE)
+      // -----------------------------------------------------------------------
+      } else if (state.currentMode === 'clock24') {
+        const startBaseDeg = 270; // 0 at top (12 o'clock)
+        const numR24 = 128;
+
+        // Outer Metallic Bezel & Cluster Face
+        html += `
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 10}" fill="url(#autoChromeBezel)" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 2}" fill="#030712" stroke="#334155" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR - 3}" fill="url(#autoClusterFace)" />
+          <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="3 3" />
+        `;
+
+        // Meal Timing Color Zones Track
+        CLOCK24_ZONES.forEach(z => {
+          const a1 = startBaseDeg + (z.startHour / 24) * 360;
+          const a2 = startBaseDeg + (z.endHour / 24) * 360;
+          html += `<path d="${createArcPath(cx, cy, trackR, a1, a2)}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="16" stroke-opacity="0.9" />`;
+        });
+
+        html += `
+          <circle cx="${cx}" cy="${cy}" r="${trackR + 9}" fill="none" stroke="rgba(226,232,240,0.2)" stroke-width="1.2" />
+          <circle cx="${cx}" cy="${cy}" r="${trackR - 9}" fill="none" stroke="rgba(15,23,42,0.9)" stroke-width="1.5" />
+        `;
+
+        for (let h = 0; h < 24; h++) {
+          const deg = startBaseDeg + (h / 24) * 360;
+          const isMajor = h % 2 === 0;
+          const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
+          const p2 = polarToCartesian(cx, cy, tickOuterR - (isMajor ? 14 : 8.5), deg);
+
+          html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${isMajor ? '#ffffff' : '#94a3b8'}" stroke-width="${isMajor ? 2 : 1.1}" stroke-linecap="round" />`;
+
+          // 30-min sub-tick
+          const halfDeg = deg + 7.5;
+          const hp1 = polarToCartesian(cx, cy, tickOuterR, halfDeg);
+          const hp2 = polarToCartesian(cx, cy, tickOuterR - 4.5, halfDeg);
+          html += `<line x1="${hp1.x.toFixed(1)}" y1="${hp1.y.toFixed(1)}" x2="${hp2.x.toFixed(1)}" y2="${hp2.y.toFixed(1)}" stroke="#475569" stroke-width="1" />`;
+
+          const pText = polarToCartesian(cx, cy, numR24, deg);
+          const isCardinal = (h % 6 === 0);
+          const fontSize = isCardinal ? 22 : (isMajor ? 17.5 : 14);
+          const fontWeight = isCardinal ? 700 : (isMajor ? 500 : 400);
+          const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
+
+          html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${h}</text>`;
+        }
+
+        html += `
+          <text x="${cx}" y="${cy - 38}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
+          <text x="${cx}" y="${cy + 44}" fill="#64748b" font-size="10" font-weight="500" text-anchor="middle" class="exo-dial-subtext">SILENT MODE (NO 1S TICK)</text>
+        `;
+
+        // 3 Automotive Hands: Hour (wide illuminated racing needle), Minute (white tapered), Second (thin cyan sweep)
+        html += `
+          <g id="clock24-hour-group" transform="translate(${cx}, ${cy}) rotate(270)">
+            ${createAutomotiveNeedleSVG('clock24-hour-needle', numR24 - 16, 22, 5.2, '#22c55e')}
+          </g>
+          <g id="clock24-min-group" transform="translate(${cx}, ${cy}) rotate(270)">
+            ${createAutomotiveNeedleSVG('clock24-min-needle', tickOuterR - 6, 26, 3.2, '#f8fafc')}
+          </g>
+          <g id="clock24-sec-group" transform="translate(${cx}, ${cy}) rotate(270)" filter="url(#needleShadow)">
+            <line x1="-28" y1="0" x2="${tickOuterR - 2}" y2="0" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="-20" cy="0" r="3" fill="#38bdf8" />
+          </g>
+          <!-- Center Hub Cap -->
+          <circle cx="${cx}" cy="${cy}" r="16" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
+          <circle id="clock24-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#22c55e" />
+        `;
+
+      // -----------------------------------------------------------------------
+      // MODE 4: CLASSIC CHRONOGRAPH STOPWATCH DIAL (DISTINCT FROM CAR GAUGE)
+      // -----------------------------------------------------------------------
+      } else if (state.currentMode === 'stopwatch') {
+        const startBaseDeg = 270; // 60 / 0 at 12 o'clock
+
+        // Classic Polished Silver/Steel Stopwatch Bezel with Top Crown Plunger Visual
+        html += `
+          <!-- Top Stopwatch Plunger Crown -->
+          <rect x="${cx - 12}" y="2" width="24" height="12" rx="3" fill="#64748b" stroke="#94a3b8" stroke-width="1" />
+          <rect x="${cx - 6}" y="12" width="12" height="8" fill="#475569" />
+          <!-- Right Lap Pusher Visual -->
+          <g transform="translate(${cx}, ${cy}) rotate(35)">
+            <rect x="-7" y="-206" width="14" height="10" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1" />
+          </g>
+
+          <!-- Outer Steel Case -->
+          <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR - 6}" fill="url(#chronoFaceGrad)" stroke="#475569" stroke-width="1.5" />
+          <!-- Classic Tachymeter / Railroad Minute Track Ring -->
+          <circle cx="${cx}" cy="${cy}" r="175" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+          <circle cx="${cx}" cy="${cy}" r="164" fill="none" stroke="#475569" stroke-width="0.9" />
+        `;
+
+        // 300 Ticks around 360° (every 0.2 seconds!) for authentic mechanical stopwatch look
+        for (let i = 0; i < 300; i++) {
+          const deg = startBaseDeg + (i / 300) * 360;
+          const isFiveSec = (i % 25 === 0); // 5, 10, 15 ... 60
+          const isOneSec = (i % 5 === 0 && !isFiveSec);
+
+          const rOuter = 175;
+          const rInner = isFiveSec ? 158 : (isOneSec ? 163 : 169);
+          const strokeCol = isFiveSec ? '#f8fafc' : (isOneSec ? '#cbd5e1' : '#475569');
+          const strokeW = isFiveSec ? 2.2 : (isOneSec ? 1.2 : 0.7);
+
+          const p1 = polarToCartesian(cx, cy, rOuter, deg);
+          const p2 = polarToCartesian(cx, cy, rInner, deg);
+          html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${strokeCol}" stroke-width="${strokeW}" />`;
+
+          if (isFiveSec) {
+            const secNum = i === 0 ? 60 : Math.round(i / 5);
+            const pText = polarToCartesian(cx, cy, 141, deg);
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${secNum === 60 ? '#fb7185' : '#f8fafc'}" font-size="16" font-weight="600" text-anchor="middle" dominant-baseline="central" class="chrono-dial-text">${secNum}</text>`;
+          }
+        }
+
+        // Upper Sub-dial (30-Minute Totalizer centered at cx, cy - 58)
+        const subCy = cy - 58;
+        const subR = 44;
+        html += `
+          <circle cx="${cx}" cy="${subCy}" r="${subR}" fill="#090f1d" stroke="#64748b" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${subCy}" r="${subR - 3}" fill="none" stroke="#334155" stroke-width="0.8" />
+        `;
+        for (let m = 0; m < 30; m++) {
+          const mDeg = 270 + (m / 30) * 360;
+          const isMajM = (m % 5 === 0);
+          const mp1 = polarToCartesian(cx, subCy, subR - 3, mDeg);
+          const mp2 = polarToCartesian(cx, subCy, subR - (isMajM ? 9 : 6), mDeg);
+          html += `<line x1="${mp1.x.toFixed(1)}" y1="${mp1.y.toFixed(1)}" x2="${mp2.x.toFixed(1)}" y2="${mp2.y.toFixed(1)}" stroke="${isMajM ? '#f8fafc' : '#64748b'}" stroke-width="${isMajM ? 1.4 : 0.8}" />`;
+
+          if (m % 10 === 0) {
+            const mLabel = m === 0 ? '30' : String(m);
+            const mpT = polarToCartesian(cx, subCy, subR - 16, mDeg);
+            html += `<text x="${mpT.x.toFixed(1)}" y="${mpT.y.toFixed(1)}" fill="#cbd5e1" font-size="9.5" font-weight="600" text-anchor="middle" dominant-baseline="central" class="chrono-dial-text">${mLabel}</text>`;
+          }
+        }
+        html += `
+          <text x="${cx}" y="${subCy + 14}" fill="#64748b" font-size="7.5" font-weight="600" text-anchor="middle" class="chrono-dial-text">MIN</text>
+          <!-- Sub-dial Minute Hand -->
+          <g id="chrono-min-hand" transform="translate(${cx}, ${subCy}) rotate(270)">
+            <line x1="-8" y1="0" x2="${subR - 7}" y2="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="3.5" fill="#f8fafc" />
+          </g>
+        `;
+
+        // Brand / Chronograph Title Text in Lower Half
+        html += `
+          <text x="${cx}" y="${cy + 46}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="chrono-dial-text">CHRONOGRAPH</text>
+          <text x="${cx}" y="${cy + 61}" fill="#94a3b8" font-size="9" text-anchor="middle" class="chrono-dial-text">1/100 SEC • 60s SWEEP</text>
+        `;
+
+        // Classic Sweep Second Hand with Counterweight Loop
+        html += `
+          <g id="chrono-sec-hand" transform="translate(${cx}, ${cy}) rotate(270)" filter="url(#needleShadow)">
+            <!-- Tail counterweight bar & ring -->
+            <line x1="-36" y1="0" x2="0" y2="0" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="-26" cy="0" r="5" fill="#0f172a" stroke="#fb7185" stroke-width="2.2" />
+            <!-- Long thin sweep pointer -->
+            <polygon points="0,-1.8 168,-0.6 168,0.6 0,1.8" fill="#fb7185" />
+          </g>
+          <!-- Classic Center Pin -->
+          <circle cx="${cx}" cy="${cy}" r="8" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="3" fill="#0f172a" />
+        `;
+
+      // -----------------------------------------------------------------------
+      // MODE 5: COUNTER VISUAL PROGRESS GAUGE
+      // -----------------------------------------------------------------------
+      } else if (state.currentMode === 'counter') {
+        html += `
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 6}" fill="#0f172a" stroke="#334155" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR - 4}" fill="url(#autoClusterFace)" />
+          <!-- Background Ring -->
+          <circle cx="${cx}" cy="${cy}" r="154" fill="none" stroke="#1e293b" stroke-width="18" />
+          <!-- Dynamic Progress Arc (circumference of r=154 is 2*pi*154 = 967.61) -->
+          <circle id="counter-arc-progress" cx="${cx}" cy="${cy}" r="154" fill="none"
+            stroke="#22c55e" stroke-width="18" stroke-linecap="round"
+            stroke-dasharray="967.61" stroke-dashoffset="967.61"
+            transform="rotate(-90 ${cx} ${cy})" />
+          <circle cx="${cx}" cy="${cy}" r="134" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1" />
+
+          <text id="counter-dial-title" x="${cx}" y="${cy - 54}" fill="#94a3b8" font-size="13" font-weight="500" text-anchor="middle" class="exo-dial-text">ตัวนับจำนวนทั่วไป</text>
+          <text id="counter-dial-value" x="${cx}" y="${cy + 8}" fill="#f8fafc" font-size="68" font-weight="700" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">0</text>
+          <text id="counter-dial-goal-text" x="${cx}" y="${cy + 66}" fill="#38bdf8" font-size="13" font-weight="500" text-anchor="middle" class="exo-dial-subtext">ไม่จำกัดเป้าหมาย</text>
+        `;
+
+      // -----------------------------------------------------------------------
+      // MODE 6: COUNTDOWN PROGRESS DIAL (0% AT START -> 100% WHEN TIME'S UP)
+      // -----------------------------------------------------------------------
+      } else if (state.currentMode === 'countdown') {
+        const startDeg = 90;  // 0% at 6 o'clock
+        const sweepDeg = 270; // 100% at 3 o'clock
+        const cdTrackR = 166;
+        const cdTickOuterR = 179;
+
+        html += `
+          <!-- Outer Metallic Bezel & Dark Cluster Face -->
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 10}" fill="url(#autoChromeBezel)" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR + 2}" fill="#030712" stroke="#334155" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${cy}" r="${outerR - 3}" fill="url(#autoClusterFace)" />
+          <circle cx="${cx}" cy="${cy}" r="108" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="4 4" />
+
+          <!-- Background 270° Track -->
+          <path d="${createArcPath(cx, cy, cdTrackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
+
+          <!-- Subtle Zone Reference Rim (0-50% Cyan, 50-80% Green, 80-90% Yellow, 90-100% Red) -->
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55" />
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" />
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.80 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" />
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" />
+
+          <!-- Dynamic Progress Fill Arc (0% -> 100%) -->
+          <path id="countdown-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
+        `;
+
+        // 0% to 100% Scale Ticks (100 steps = 1% per tick, major every 10%, mid every 5%)
+        for (let pct = 0; pct <= 100; pct++) {
+          const deg = startDeg + (pct / 100) * sweepDeg;
+          const isMajor = (pct % 10 === 0);
+          const isMid = (pct % 5 === 0 && !isMajor);
+
+          const tickLen = isMajor ? 15 : (isMid ? 10 : 5);
+          const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
+          const tickWidth = isMajor ? 2.3 : (isMid ? 1.4 : 0.85);
+          const p1 = polarToCartesian(cx, cy, cdTickOuterR, deg);
+          const p2 = polarToCartesian(cx, cy, cdTickOuterR - tickLen, deg);
+
+          html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${tickColor}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
+
+          if (isMajor) {
+            const pText = polarToCartesian(cx, cy, 134, deg);
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct === 100 ? '#fca5a5' : '#f8fafc'}" font-size="19" font-weight="600" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
           }
         }
 
         html += `
-          <text x="284" y="282" fill="#64748b" font-size="11" text-anchor="middle" class="exo-dial-subtext">START 0 (6 น.)</text>
-          <text x="290" y="298" fill="#64748b" font-size="11" text-anchor="middle" class="exo-dial-subtext">END ${maxVal} (3 น.)</text>
-          <text x="${cx}" y="${cy - 34}" fill="#94a3b8" font-size="11.5" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'MINUTES (0–100)' : 'HOURS (0–14)'}</text>
-        `;
+          <text x="${cx}" y="${cy - 54}" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTDOWN PROGRESS</text>
+          <text id="countdown-dial-pct-text" x="${cx}" y="${cy - 32}" fill="#38bdf8" font-size="22" font-weight="700" text-anchor="middle" class="exo-dial-text">0.0%</text>
+          <text x="284" y="280" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">0% START</text>
+          <text x="290" y="296" fill="#f87171" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">100% END</text>
 
-        // Clock Hand (No circular dot at tip)
+          <!-- Countdown Progress Needle -->
+          <g id="countdown-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
+            ${createAutomotiveNeedleSVG('countdown-main-needle', cdTickOuterR - 4, 28, 4.5, '#38bdf8')}
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="11" fill="#090d16" stroke="#334155" stroke-width="1" />
+          <circle id="countdown-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#38bdf8" />
+        `;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    // Fast per-frame update of needle angles & counter ring (NO innerHTML rebuild!)
+    function updateDialHandsOnly() {
+      const cx = 210;
+      const cy = 210;
+
+      if (state.currentMode === 'eating' || state.currentMode === 'postmeal') {
+        const isEating = state.currentMode === 'eating';
+        const maxVal = isEating ? 100 : 14;
+        const startDeg = 90;
+        const sweepDeg = 270;
+
         const elapsedMs = getElapsedMs(state.currentMode);
         const currentVal = isEating ? (elapsedMs / 60000) : (elapsedMs / 3600000);
         const clampedVal = Math.max(0, Math.min(maxVal, currentVal));
@@ -1122,85 +1900,132 @@
         const activeZone = isEating ? getActiveEatingZone(currentVal) : getActivePostMealZone(currentVal);
         const handHex = COLORS[activeZone.color].hex;
 
-        const HAND_TIP_R = tickOuterR - 3;
-        const tip = polarToCartesian(cx, cy, HAND_TIP_R, handDeg);
-        const tail = polarToCartesian(cx, cy, 24, handDeg + 180);
+        const needleGroup = document.getElementById('gauge-needle-group');
+        const needleBlade = document.getElementById('auto-main-needle-blade');
+        const hubLed = document.getElementById('gauge-hub-led');
 
-        html += `
-          <g filter="url(#handGlow)">
-            <line x1="${tail.x.toFixed(1)}" y1="${tail.y.toFixed(1)}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}" stroke="${handHex}" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="${cx}" cy="${cy}" r="10" fill="#0f172a" stroke="${handHex}" stroke-width="3" />
-            <circle cx="${cx}" cy="${cy}" r="3.5" fill="#f8fafc" />
-          </g>
-        `;
-
-      } else {
-        // MODE 3: 24-Hour Full Circle Analog Clock (0 at top 270° SVG, NO leading zeros)
-        const startBaseDeg = 270;
-        const numR24 = 130;
-
-        CLOCK24_ZONES.forEach(z => {
-          const a1 = startBaseDeg + (z.startHour / 24) * 360;
-          const a2 = startBaseDeg + (z.endHour / 24) * 360;
-          html += `<path d="${createArcPath(cx, cy, trackR, a1, a2)}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="20" stroke-opacity="0.88" />`;
-        });
-
-        html += `<circle cx="${cx}" cy="${cy}" r="${tickOuterR + 3}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" />`;
-
-        for (let h = 0; h < 24; h++) {
-          const deg = startBaseDeg + (h / 24) * 360;
-          const isMajor = h % 2 === 0;
-          const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
-          const p2 = polarToCartesian(cx, cy, tickOuterR - (isMajor ? 13 : 8), deg);
-
-          html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${isMajor ? '#f8fafc' : '#94a3b8'}" stroke-width="${isMajor ? 1.8 : 1.1}" stroke-linecap="round" />`;
-
-          const halfDeg = deg + 7.5;
-          const hp1 = polarToCartesian(cx, cy, tickOuterR, halfDeg);
-          const hp2 = polarToCartesian(cx, cy, tickOuterR - 4, halfDeg);
-          html += `<line x1="${hp1.x.toFixed(1)}" y1="${hp1.y.toFixed(1)}" x2="${hp2.x.toFixed(1)}" y2="${hp2.y.toFixed(1)}" stroke="#475569" stroke-width="1" />`;
-
-          const pText = polarToCartesian(cx, cy, numR24, deg);
-          const isCardinal = (h % 6 === 0);
-          const fontSize = isCardinal ? 23 : (isMajor ? 18 : 15);
-          const fontWeight = isCardinal ? 500 : (isMajor ? 400 : 300);
-          const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
-          const hourLabel = String(h);
-
-          html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${hourLabel}</text>`;
+        if (needleGroup) {
+          needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
+        }
+        if (needleBlade) {
+          needleBlade.setAttribute('fill', handHex);
+        }
+        if (hubLed) {
+          hubLed.setAttribute('fill', handHex);
         }
 
-        html += `<text x="${cx}" y="${cy - 30}" fill="#94a3b8" font-size="11" text-anchor="middle" class="exo-dial-subtext">24-HOUR CLOCK</text>`;
-
-        const timeObj = getMode3Time();
-        const decimalHour = timeObj.hours + timeObj.minutes / 60 + timeObj.seconds / 3600;
+      } else if (state.currentMode === 'clock24') {
+        const startBaseDeg = 270;
+        const t = getMode3Time();
+        const decimalHour = t.hours + t.minutes / 60 + (t.seconds + t.millis / 1000) / 3600;
         const activeZone = getActiveClock24Zone(decimalHour);
         const zoneHex = COLORS[activeZone.color].hex;
 
         const hourDeg = startBaseDeg + (decimalHour / 24) * 360;
-        const hTip = polarToCartesian(cx, cy, numR24 - 14, hourDeg);
-        const hTail = polarToCartesian(cx, cy, 20, hourDeg + 180);
+        const minDeg = startBaseDeg + ((t.minutes + t.seconds / 60) / 60) * 360;
+        const secDeg = startBaseDeg + ((t.seconds + t.millis / 1000) / 60) * 360;
 
-        const minDeg = startBaseDeg + ((timeObj.minutes + timeObj.seconds / 60) / 60) * 360;
-        const mTip = polarToCartesian(cx, cy, tickOuterR - 4, minDeg);
-        const mTail = polarToCartesian(cx, cy, 24, minDeg + 180);
+        const hGroup = document.getElementById('clock24-hour-group');
+        const hBlade = document.getElementById('clock24-hour-needle-blade');
+        const mGroup = document.getElementById('clock24-min-group');
+        const sGroup = document.getElementById('clock24-sec-group');
+        const hubLed = document.getElementById('clock24-hub-led');
 
-        const secDeg = startBaseDeg + (timeObj.seconds / 60) * 360;
-        const sTip = polarToCartesian(cx, cy, tickOuterR - 1, secDeg);
-        const sTail = polarToCartesian(cx, cy, 28, secDeg + 180);
+        if (hGroup) hGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${hourDeg.toFixed(2)})`);
+        if (hBlade) hBlade.setAttribute('fill', zoneHex);
+        if (mGroup) mGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${minDeg.toFixed(2)})`);
+        if (sGroup) sGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${secDeg.toFixed(2)})`);
+        if (hubLed) hubLed.setAttribute('fill', zoneHex);
 
-        html += `
-          <g filter="url(#handGlow)">
-            <line x1="${hTail.x.toFixed(1)}" y1="${hTail.y.toFixed(1)}" x2="${hTip.x.toFixed(1)}" y2="${hTip.y.toFixed(1)}" stroke="${zoneHex}" stroke-width="4.5" stroke-linecap="round" />
-            <line x1="${mTail.x.toFixed(1)}" y1="${mTail.y.toFixed(1)}" x2="${mTip.x.toFixed(1)}" y2="${mTip.y.toFixed(1)}" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
-            <line x1="${sTail.x.toFixed(1)}" y1="${sTail.y.toFixed(1)}" x2="${sTip.x.toFixed(1)}" y2="${sTip.y.toFixed(1)}" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round" />
-            <circle cx="${cx}" cy="${cy}" r="9" fill="#0f172a" stroke="${zoneHex}" stroke-width="2.8" />
-            <circle cx="${cx}" cy="${cy}" r="3" fill="#f8fafc" />
-          </g>
-        `;
+      } else if (state.currentMode === 'stopwatch') {
+        const ms = getElapsedMs('stopwatch');
+        const totalSeconds = ms / 1000;
+        const secInMinute = totalSeconds % 60;
+        const minIn30 = (totalSeconds / 60) % 30;
+
+        const secDeg = 270 + (secInMinute / 60) * 360;
+        const minDeg = 270 + (minIn30 / 30) * 360;
+
+        const secHand = document.getElementById('chrono-sec-hand');
+        const minHand = document.getElementById('chrono-min-hand');
+
+        if (secHand) secHand.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${secDeg.toFixed(2)})`);
+        if (minHand) minHand.setAttribute('transform', `translate(${cx}, ${cy - 58}) rotate(${minDeg.toFixed(2)})`);
+
+      } else if (state.currentMode === 'counter') {
+        const arc = document.getElementById('counter-arc-progress');
+        const valText = document.getElementById('counter-dial-value');
+        const titleText = document.getElementById('counter-dial-title');
+        const goalText = document.getElementById('counter-dial-goal-text');
+
+        const count = state.counter.count;
+        const goal = state.counter.goal;
+        const circumference = 967.61;
+
+        if (valText) valText.textContent = String(count);
+        if (titleText) titleText.textContent = state.counter.label || 'ตัวนับจำนวนทั่วไป';
+
+        if (arc && goalText) {
+          if (goal > 0) {
+            const ratio = Math.max(0, Math.min(1, count / goal));
+            const offset = circumference * (1 - ratio);
+            arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+            arc.setAttribute('stroke', count >= goal ? '#38bdf8' : '#22c55e');
+            goalText.textContent = `เป้าหมาย: ${count} / ${goal} (${Math.round((count / goal) * 100)}%)`;
+          } else {
+            // Subtle cyclical ring fill every 100 counts when no goal is set
+            const modRatio = ((Math.abs(count) % 100) / 100);
+            const offset = circumference * (1 - modRatio);
+            arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+            arc.setAttribute('stroke', '#38bdf8');
+            goalText.textContent = 'ไม่จำกัดเป้าหมาย';
+          }
+        }
+
+      } else if (state.currentMode === 'countdown') {
+        const pct = getCountdownProgressPct();
+        const startDeg = 90;
+        const sweepDeg = 270;
+        const handDeg = startDeg + (pct / 100) * sweepDeg;
+
+        let activeHex = '#38bdf8'; // 0-50% sky
+        if (pct >= 90 || state.countdown.isCompleted) {
+          activeHex = '#ef4444'; // 90-100% red
+        } else if (pct >= 80) {
+          activeHex = '#eab308'; // 80-90% yellow
+        } else if (pct >= 50) {
+          activeHex = '#22c55e'; // 50-80% green
+        }
+
+        const needleGroup = document.getElementById('countdown-needle-group');
+        const needleBlade = document.getElementById('countdown-main-needle-blade');
+        const hubLed = document.getElementById('countdown-hub-led');
+        const progArc = document.getElementById('countdown-progress-arc');
+        const pctText = document.getElementById('countdown-dial-pct-text');
+
+        if (needleGroup) {
+          needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
+        }
+        if (needleBlade) {
+          needleBlade.setAttribute('fill', activeHex);
+        }
+        if (hubLed) {
+          hubLed.setAttribute('fill', activeHex);
+        }
+        if (pctText) {
+          pctText.textContent = `${pct.toFixed(1)}%`;
+          pctText.setAttribute('fill', activeHex);
+        }
+        if (progArc) {
+          if (pct <= 0.05) {
+            progArc.setAttribute('d', '');
+          } else {
+            const endDeg = startDeg + (Math.min(100, pct) / 100) * sweepDeg;
+            progArc.setAttribute('d', createArcPath(cx, cy, 166, startDeg, endDeg));
+            progArc.setAttribute('stroke', activeHex);
+          }
+        }
       }
-
-      svg.innerHTML = html;
     }
 
     // =========================================================================
@@ -1208,6 +2033,19 @@
     // =========================================================================
     function formatTwoDigits(num) {
       return String(Math.max(0, Math.floor(Number(num) || 0))).padStart(2, '0');
+    }
+
+    function formatStopwatchMs(ms) {
+      const safeMs = Math.max(0, Number(ms) || 0);
+      const totalSeconds = Math.floor(safeMs / 1000);
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      const centis = Math.floor((safeMs % 1000) / 10);
+      if (hrs > 0) {
+        return `${formatTwoDigits(hrs)}:${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(centis)}`;
+      }
+      return `${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(centis)}`;
     }
 
     function updateDigitalAndStatus() {
@@ -1219,9 +2057,10 @@
       const btnStartLabel = document.getElementById('btn-start-label');
       const btnStartPause = document.getElementById('btn-start-pause');
       const dateNow = document.getElementById('date-now');
+
       if (!digitalReadout) return;
 
-      let activeZone;
+      let activeZone = null;
 
       if (state.currentMode === 'eating') {
         const ms = getElapsedMs('eating');
@@ -1230,10 +2069,12 @@
         const totalSeconds = Math.floor(ms / 1000);
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
+        const centis = Math.floor((ms % 1000) / 10);
         const decimalMins = ms / 60000;
-        dateNow.textContent = ` `;
+
+        if (dateNow) dateNow.classList.add('hidden');
         digitalSub.textContent = 'เวลาที่ผ่านไป (EATING TIMER • 0–100 MIN)';
-        digitalReadout.textContent = `${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(Math.floor((ms % 1000) / 10)).padStart(2, '0')}`;
+        digitalReadout.textContent = `${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(centis)}`;
         digitalExtra.textContent = `${decimalMins.toFixed(1)} นาที / หน้าปัดสูงสุด 100 นาที`;
 
         activeZone = getActiveEatingZone(decimalMins);
@@ -1252,10 +2093,12 @@
         const hrs = Math.floor(totalSeconds / 3600);
         const mins = Math.floor((totalSeconds % 3600) / 60);
         const secs = totalSeconds % 60;
+        const centis = Math.floor((ms % 1000) / 10);
         const decimalHrs = ms / 3600000;
-        dateNow.textContent = ` `;
+
+        if (dateNow) dateNow.classList.add('hidden');
         digitalSub.textContent = 'เวลาหลังกินข้าว (POST-MEAL • 0–14 HR)';
-        digitalReadout.textContent = `${formatTwoDigits(hrs)}:${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${String(Math.floor((ms % 1000) / 10)).padStart(2, '0')}`;
+        digitalReadout.textContent = `${formatTwoDigits(hrs)}:${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(centis)}`;
         digitalExtra.textContent = `${decimalHrs.toFixed(2)} ชั่วโมง / หน้าปัดสูงสุด 14 ชั่วโมง`;
 
         activeZone = getActivePostMealZone(decimalHrs);
@@ -1268,27 +2111,152 @@
           ? 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-lg shadow-amber-500/20 transition cursor-pointer'
           : 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer';
 
-      } else {
+      } else if (state.currentMode === 'clock24') {
         const now = new Date();
         const t = getMode3Time();
         const decimalHour = t.hours + t.minutes / 60 + t.seconds / 3600;
-        let date = now.toLocaleDateString('th', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const dateStr = now.toLocaleDateString('th-TH', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+        if (dateNow) {
+          dateNow.classList.remove('hidden');
+          dateNow.textContent = dateStr;
+        }
         digitalSub.textContent = state.clock24.isSimulated
           ? 'เวลาจำลอง 24 ชั่วโมง (SIMULATED CLOCK)'
           : 'เวลาปัจจุบัน 24 ชั่วโมง (LIVE 24H CLOCK)';
-        dateNow.textContent = `${date}`;
-        digitalReadout.textContent = `${formatTwoDigits(t.hours)}:${formatTwoDigits(t.minutes)}:${formatTwoDigits(t.seconds)}.${formatTwoDigits(Math.floor((Date.now() % 1000) / 10)).padStart(2, '0')} \n`;
+        digitalReadout.textContent = `${formatTwoDigits(t.hours)}:${formatTwoDigits(t.minutes)}:${formatTwoDigits(t.seconds)}`;
         digitalExtra.textContent = state.clock24.isSimulated
           ? 'กำลังดูช่วงเวลาจำลอง (กดปุ่มด้านล่างเพื่อกลับสู่เวลาจริง)'
           : 'แสดงช่วงเวลาที่แนะนำในการรับประทานอาหารตลอด 24 ชั่วโมง';
 
         runningBadge.classList.add('hidden');
         activeZone = getActiveClock24Zone(decimalHour);
+
+      } else if (state.currentMode === 'stopwatch') {
+        const ms = getElapsedMs('stopwatch');
+        if (dateNow) dateNow.classList.add('hidden');
+        digitalSub.textContent = 'นาฬิกาจับเวลาโครโนกราฟ (STANDARD STOPWATCH)';
+        digitalReadout.textContent = formatStopwatchMs(ms);
+        digitalExtra.textContent = `บันทึกรอบแล้ว ${state.stopwatch.laps.length} รอบ • เสียงติ๊กทุก 1 วินาทีเมื่อทำงาน`;
+
+        const isRunning = Boolean(state.stopwatch.isRunning);
+        runningBadge.classList.toggle('hidden', !isRunning);
+        btnStartIcon.textContent = isRunning ? '⏸' : '▶';
+        btnStartLabel.textContent = isRunning ? 'หยุดชั่วคราว' : (ms > 0 ? 'จับเวลาต่อ' : 'เริ่มจับเวลา');
+        btnStartPause.className = isRunning
+          ? 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-lg shadow-amber-500/20 transition cursor-pointer'
+          : 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-indigo-500 hover:bg-indigo-400 active:scale-[0.99] text-white shadow-lg shadow-indigo-500/25 transition cursor-pointer';
+
+        activeZone = {
+          color: 'indigo',
+          icon: '⏱️',
+          statusText: isRunning ? 'กำลังจับเวลา • มีเสียงติ๊กทุก 1 วินาที' : 'พร้อมจับเวลาทั่วไป',
+          rangeText: 'ความละเอียด 1/100 วินาที',
+          heading: 'โหมดนาฬิกาจับเวลาอเนกประสงค์ (Chronograph Stopwatch)',
+          description: 'เหมาะสำหรับจับเวลาออกกำลังกาย อ่านหนังสือ ทำงาน หรือจับรอบกิจกรรมต่างๆ สามารถกดปุ่ม "จับรอบ (Lap)" เพื่อบันทึกเวลาแต่ละช่วงได้ทันที'
+        };
+
+      } else if (state.currentMode === 'counter') {
+        const count = state.counter.count;
+        const goal = state.counter.goal;
+
+        if (dateNow) dateNow.classList.add('hidden');
+        digitalSub.textContent = `ตัวนับจำนวน • ${(state.counter.label || 'ตัวนับจำนวนทั่วไป').toUpperCase()}`;
+        digitalReadout.textContent = String(count);
+        digitalExtra.textContent = goal > 0
+          ? `เป้าหมายที่ตั้งไว้: ${count} / ${goal} (${Math.round((count / goal) * 100)}%)`
+          : 'กดปุ่ม +1, +5, +10 เพื่อเพิ่มจำนวน หรือตั้งเป้าหมายด้านล่าง';
+
+        runningBadge.classList.add('hidden');
+
+        // Update progress bar
+        const progWrap = document.getElementById('counter-progress-wrap');
+        const progPct = document.getElementById('counter-progress-pct');
+        const progBar = document.getElementById('counter-progress-bar');
+        if (progWrap && progPct && progBar) {
+          if (goal > 0) {
+            progWrap.classList.remove('hidden');
+            const pct = Math.round((count / goal) * 100);
+            const barWidth = Math.max(0, Math.min(100, pct));
+            progPct.textContent = `${pct}%`;
+            progBar.style.width = `${barWidth}%`;
+          } else {
+            progWrap.classList.add('hidden');
+          }
+        }
+
+        const reachedGoal = goal > 0 && count >= goal;
+        activeZone = {
+          color: reachedGoal ? 'blue' : 'green',
+          icon: reachedGoal ? '🏆' : '🔢',
+          statusText: reachedGoal ? 'บรรลุเป้าหมายแล้ว!' : 'โหมดตัวนับจำนวน (Counter)',
+          rangeText: goal > 0 ? `เป้าหมาย ${goal}` : 'นับต่อเนื่องไม่จำกัด',
+          heading: `${state.counter.label || 'ตัวนับจำนวนทั่วไป'}: ปัจจุบัน ${count}`,
+          description: 'สามารถใช้นับจำนวนแก้วน้ำ จำนวนครั้งการออกกำลังกาย จำนวนคำอาหาร หรือนับจำนวนสิ่งของต่างๆ ข้อมูลจะถูกบันทึกอัตโนมัติแม้ปิดหน้าจอ'
+        };
+
+      } else if (state.currentMode === 'countdown') {
+        const remMs = getCountdownRemainingMs();
+        const durMs = Math.max(1000, Number(state.countdown.durationMs) || 1000);
+        const pct = getCountdownProgressPct();
+        const isDone = state.countdown.isCompleted || remMs <= 0;
+
+        if (dateNow) dateNow.classList.add('hidden');
+        digitalSub.textContent = isDone
+          ? 'หมดเวลาแล้ว! (COUNTDOWN COMPLETED • 100%)'
+          : 'เวลาคงเหลือ (COUNTDOWN TIMER • 0% → 100%)';
+        digitalReadout.textContent = formatStopwatchMs(remMs);
+        digitalExtra.textContent = `ความคืบหน้า: ${pct.toFixed(1)}% • ตั้งเวลาไว้ ${formatDurationLabel(durMs)}`;
+
+        const isRunning = Boolean(state.countdown.isRunning);
+        runningBadge.classList.toggle('hidden', !isRunning);
+        btnStartIcon.textContent = isRunning ? '⏸' : '▶';
+        btnStartLabel.textContent = isRunning
+          ? 'หยุดชั่วคราว'
+          : (isDone ? 'เริ่มนับใหม่' : (remMs < durMs ? 'นับถอยหลังต่อ' : 'เริ่มนับถอยหลัง'));
+        btnStartPause.className = isRunning
+          ? 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-lg shadow-amber-500/20 transition cursor-pointer'
+          : 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer';
+
+        let zoneColor = 'blue';
+        let zoneIcon = '⏲️';
+        let zoneStatus = `กำลังดำเนินการ • ${pct.toFixed(0)}%`;
+        let zoneHeading = 'กำลังจับเวลานับถอยหลัง (0% → 100%)';
+        let zoneDesc = 'เข็มบนหน้าปัดจะกวาดจาก 0% (เวลาเต็มที่ตั้งไว้) ไปจนถึง 100% (หมดเวลา) พร้อมเสียงติ๊กทุก 1 วินาทีและเสียงกระดิ่งแจ้งเตือนเมื่อครบ 100%';
+
+        if (isDone) {
+          zoneColor = 'red';
+          zoneIcon = '🔔';
+          zoneStatus = 'หมดเวลาแล้ว! • ครบ 100%';
+          zoneHeading = 'ครบกำหนดเวลาที่ตั้งไว้แล้ว (100%)';
+          zoneDesc = 'การนับถอยหลังเสร็จสมบูรณ์ที่ 100% กดปุ่ม "รีเซ็ต (0)" หรือ "เริ่มนับใหม่" เพื่อเริ่มต้นรอบถัดไป';
+        } else if (pct >= 80) {
+          zoneColor = 'yellow';
+          zoneIcon = '⚠️';
+          zoneStatus = `ใกล้หมดเวลา • ${pct.toFixed(0)}%`;
+          zoneHeading = 'เข้าสู่ช่วง 20% สุดท้าย เตรียมตัวให้พร้อม';
+          zoneDesc = 'เวลาคงเหลือน้อยกว่า 20% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
+        } else if (pct >= 50) {
+          zoneColor = 'green';
+          zoneIcon = '✅';
+          zoneStatus = `ผ่านครึ่งทางแล้ว • ${pct.toFixed(0)}%`;
+          zoneHeading = 'ผ่านครึ่งหนึ่งของเวลาที่ตั้งไว้แล้ว';
+          zoneDesc = 'ความคืบหน้าเกิน 50% กำลังนับถอยหลังอย่างต่อเนื่องสู่ 100%';
+        }
+
+        activeZone = {
+          color: zoneColor,
+          icon: zoneIcon,
+          statusText: zoneStatus,
+          rangeText: `ความคืบหน้า ${pct.toFixed(1)}% / 100%`,
+          heading: zoneHeading,
+          description: zoneDesc
+        };
       }
 
       const c = COLORS[activeZone.color] || COLORS.red;
       digitalReadout.style.color = c.hex;
-      digitalReadout.style.textShadow = `0 0 10px ${c.hex}55`;
+      digitalReadout.style.textShadow = `0 0 14px ${c.hex}55`;
 
       const statusCard = document.getElementById('status-card');
       const statusBadge = document.getElementById('status-badge');
@@ -1313,34 +2281,93 @@
     // =========================================================================
     // 10. MODE SWITCHING & STATIC UI BUILDERS
     // =========================================================================
+    function renderStopwatchLaps() {
+      const container = document.getElementById('lap-list-container');
+      const badge = document.getElementById('lap-count-badge');
+      if (!container || !badge) return;
+
+      const laps = state.stopwatch.laps;
+      badge.textContent = `${laps.length} รอบ`;
+
+      if (laps.length === 0) {
+        container.innerHTML = '<div class="text-slate-500 text-center py-3">ยังไม่มีการบันทึกรอบเวลา กดปุ่ม "จับรอบ (Lap)" ขณะจับเวลา</div>';
+        return;
+      }
+
+      // Render newest lap at top
+      let rowsHtml = '';
+      for (let i = laps.length - 1; i >= 0; i--) {
+        const totalLapMs = laps[i];
+        const prevLapMs = i > 0 ? laps[i - 1] : 0;
+        const splitMs = Math.max(0, totalLapMs - prevLapMs);
+        rowsHtml += `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800">
+            <span class="font-semibold text-indigo-300">รอบที่ ${i + 1}</span>
+            <span class="text-slate-400">+${formatStopwatchMs(splitMs)}</span>
+            <span class="font-mono font-semibold text-slate-100">${formatStopwatchMs(totalLapMs)}</span>
+          </div>
+        `;
+      }
+      container.innerHTML = rowsHtml;
+    }
+
     function renderModeStaticUI() {
-      const modes = ['eating', 'postmeal', 'clock24'];
-      modes.forEach(m => {
+      VALID_MODES.forEach(m => {
         const tab = document.getElementById(`tab-${m}`);
         if (!tab) return;
         if (m === state.currentMode) {
-          tab.className = 'mode-tab flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm sm:text-base transition-all border bg-sky-500/20 border-sky-400 text-white shadow-lg shadow-sky-500/10 cursor-pointer';
+          tab.className = 'mode-tab flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all border bg-sky-500/20 border-sky-400 text-white shadow-lg shadow-sky-500/10 cursor-pointer';
         } else {
-          tab.className = 'mode-tab flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-medium text-sm sm:text-base transition-all border bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 cursor-pointer';
+          tab.className = 'mode-tab flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 cursor-pointer';
         }
       });
 
       const dialTitle = document.getElementById('dial-title');
       const dialSub = document.getElementById('dial-subtitle');
       const dialBadge = document.getElementById('dial-geometry-badge');
+      const dialFooterLeft = document.getElementById('dial-footer-left');
+      const dialFooterRight = document.getElementById('dial-footer-right');
       const dialLegend = document.getElementById('dial-legend');
+
       const timerControls = document.getElementById('timer-controls-box');
       const clock24Controls = document.getElementById('clock24-controls-box');
+      const counterControls = document.getElementById('counter-controls-box');
+
       const quickAdjustRow = document.getElementById('quick-adjust-row');
       const chewHelperBox = document.getElementById('chew-helper-box');
       const chewButtonsRow = document.getElementById('chew-buttons-row');
       const btnFinishEating = document.getElementById('btn-finish-eating');
+
+      const stopwatchLapsBox = document.getElementById('stopwatch-laps-box');
+      const stopwatchActionsRow = document.getElementById('stopwatch-actions-row');
+      const counterMetaBox = document.getElementById('counter-meta-box');
+      const countdownSetupBox = document.getElementById('countdown-setup-box');
+      const countdownPresetsRow = document.getElementById('countdown-presets-row');
+
+      const breakdownWrapper = document.getElementById('zone-breakdown-wrapper');
       const breakdownList = document.getElementById('zone-breakdown-list');
 
+      // Hide optional sub-panels by default, then show per mode
+      if (timerControls) timerControls.classList.add('hidden');
+      if (clock24Controls) clock24Controls.classList.add('hidden');
+      if (counterControls) counterControls.classList.add('hidden');
+      if (chewHelperBox) chewHelperBox.classList.add('hidden');
+      if (chewButtonsRow) chewButtonsRow.classList.add('hidden');
+      if (btnFinishEating) btnFinishEating.classList.add('hidden');
+      if (quickAdjustRow) quickAdjustRow.classList.add('hidden');
+      if (stopwatchLapsBox) stopwatchLapsBox.classList.add('hidden');
+      if (stopwatchActionsRow) stopwatchActionsRow.classList.add('hidden');
+      if (counterMetaBox) counterMetaBox.classList.add('hidden');
+      if (countdownSetupBox) countdownSetupBox.classList.add('hidden');
+      if (countdownPresetsRow) countdownPresetsRow.classList.add('hidden');
+      if (breakdownWrapper) breakdownWrapper.classList.remove('hidden');
+
       if (state.currentMode === 'eating') {
-        if (dialTitle) dialTitle.textContent = 'หน้าปัดจับเวลากินข้าว (0 – 100 นาที)';
-        if (dialSub) dialSub.textContent = 'เริ่มเลข 0 ที่ตำแหน่ง 6 นาฬิกา หมุนตามเข็ม 270° ถึงเลข 100 ที่ 3 นาฬิกา';
-        if (dialBadge) dialBadge.textContent = '270° • 0–100 นาที';
+        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลากินข้าว (0 – 100 นาที)';
+        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 100 ที่ 3 นาฬิกา';
+        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–100m';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
+        if (dialFooterRight) dialFooterRight.textContent = 'เสียงติ๊กทุก 1 วิ + เตือนทุก 10 นาที';
 
         if (dialLegend) {
           dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
@@ -1353,12 +2380,11 @@
         }
 
         if (timerControls) timerControls.classList.remove('hidden');
-        if (clock24Controls) clock24Controls.classList.add('hidden');
         if (chewHelperBox) chewHelperBox.classList.remove('hidden');
         if (chewButtonsRow) chewButtonsRow.classList.remove('hidden');
         if (btnFinishEating) btnFinishEating.classList.remove('hidden');
-
         if (quickAdjustRow) {
+          quickAdjustRow.classList.remove('hidden');
           quickAdjustRow.innerHTML = `
             <button type="button" onclick="adjustElapsedMs('eating', -300000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-5 นาที</button>
             <button type="button" onclick="adjustElapsedMs('eating', -60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-1 นาที</button>
@@ -1383,9 +2409,11 @@
         }
 
       } else if (state.currentMode === 'postmeal') {
-        if (dialTitle) dialTitle.textContent = 'หน้าปัดจับเวลาหลังกินข้าว (0 – 14 ชั่วโมง)';
-        if (dialSub) dialSub.textContent = 'เริ่มเลข 0 ที่ตำแหน่ง 6 นาฬิกา หมุนตามเข็ม 270° ถึงเลข 14 ที่ 3 นาฬิกา';
-        if (dialBadge) dialBadge.textContent = '270° • 0–14 ชม.';
+        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลาหลังกินข้าว (0 – 14 ชั่วโมง)';
+        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 14 ที่ 3 นาฬิกา';
+        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–14h';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
+        if (dialFooterRight) dialFooterRight.textContent = 'เสียงติ๊กทุก 1 วิเมื่อกำลังนับเวลา';
 
         if (dialLegend) {
           dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
@@ -1398,12 +2426,8 @@
         }
 
         if (timerControls) timerControls.classList.remove('hidden');
-        if (clock24Controls) clock24Controls.classList.add('hidden');
-        if (chewHelperBox) chewHelperBox.classList.add('hidden');
-        if (chewButtonsRow) chewButtonsRow.classList.add('hidden');
-        if (btnFinishEating) btnFinishEating.classList.add('hidden');
-
         if (quickAdjustRow) {
+          quickAdjustRow.classList.remove('hidden');
           quickAdjustRow.innerHTML = `
             <button type="button" onclick="adjustElapsedMs('postmeal', -1800000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-30 นาที</button>
             <button type="button" onclick="adjustElapsedMs('postmeal', -600000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-10 นาที</button>
@@ -1427,10 +2451,12 @@
           }).join('');
         }
 
-      } else {
-        if (dialTitle) dialTitle.textContent = 'หน้าปัดนาฬิกาปกติ 24 ชั่วโมง (ช่วงเวลามื้ออาหาร)';
-        if (dialSub) dialSub.textContent = 'แสดงเข็มหน้าปัด 24 ชั่วโมงเต็มวง (0–23) พร้อมแถบสีแนะนำช่วงมื้ออาหาร';
-        if (dialBadge) dialBadge.textContent = '360° • 24 ชม.';
+      } else if (state.currentMode === 'clock24') {
+        if (dialTitle) dialTitle.textContent = 'มาตรวัดนาฬิกาปกติ 24 ชั่วโมง (ช่วงมื้ออาหาร)';
+        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 360° แสดงเวลา 24 ชั่วโมงและแถบสีแนะนำการกิน';
+        if (dialBadge) dialBadge.textContent = 'GAUGE • 24H';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive 24H Cluster)';
+        if (dialFooterRight) dialFooterRight.textContent = 'ปิดเสียงติ๊ก 1 วินาทีอัตโนมัติ';
 
         if (dialLegend) {
           dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
@@ -1441,10 +2467,7 @@
           `;
         }
 
-        if (timerControls) timerControls.classList.add('hidden');
         if (clock24Controls) clock24Controls.classList.remove('hidden');
-        if (chewHelperBox) chewHelperBox.classList.add('hidden');
-        if (chewButtonsRow) chewButtonsRow.classList.add('hidden');
         syncSimulatorUI();
 
         if (breakdownList) {
@@ -1461,64 +2484,279 @@
             `;
           }).join('');
         }
+
+      } else if (state.currentMode === 'stopwatch') {
+        if (dialTitle) dialTitle.textContent = 'นาฬิกาจับเวลาปกติ (Classic Chronograph Stopwatch)';
+        if (dialSub) dialSub.textContent = 'หน้าปัดโครโนกราฟ 60 วินาที พร้อมหน้าปัดย่อยนับนาที 0–30 นาที';
+        if (dialBadge) dialBadge.textContent = 'CHRONO • 60s';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'หน้าปัดโครโนกราฟคลาสสิก (Classic Stopwatch)';
+        if (dialFooterRight) dialFooterRight.textContent = 'เสียงติ๊กทุก 1 วินาทีเมื่อกำลังจับเวลา';
+
+        if (dialLegend) {
+          dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
+          dialLegend.innerHTML = `
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span><span>เข็มหลัก: วินาที (0–60s)</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>หน้าปัดย่อยบน: นาที (0–30m)</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-indigo-400 shrink-0"></span><span>ปุ่ม Lap: บันทึกรอบเวลา</span></div>
+          `;
+        }
+
+        if (timerControls) timerControls.classList.remove('hidden');
+        if (stopwatchLapsBox) stopwatchLapsBox.classList.remove('hidden');
+        if (stopwatchActionsRow) stopwatchActionsRow.classList.remove('hidden');
+        if (breakdownWrapper) breakdownWrapper.classList.add('hidden');
+        renderStopwatchLaps();
+
+      } else if (state.currentMode === 'counter') {
+        if (dialTitle) dialTitle.textContent = 'ตัวนับจำนวนอเนกประสงค์ (Digital & Ring Counter)';
+        if (dialSub) dialSub.textContent = 'นับจำนวนครั้ง ตั้งเป้าหมาย และติดตามความคืบหน้าแบบเรียลไทม์';
+        if (dialBadge) dialBadge.textContent = 'COUNTER';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'เกจแสดงความคืบหน้าเป้าหมาย';
+        if (dialFooterRight) dialFooterRight.textContent = 'บันทึกค่าอัตโนมัติในเครื่อง';
+
+        if (dialLegend) {
+          dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
+          dialLegend.innerHTML = `
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-400 shrink-0"></span><span>ปุ่ม +1 / +5 / +10: นับเพิ่ม</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span><span>ปุ่ม −1 / −5: ลดจำนวน</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>ตั้งเป้าหมายเพื่อดูแถบ %</span></div>
+          `;
+        }
+
+        if (counterControls) counterControls.classList.remove('hidden');
+        if (counterMetaBox) counterMetaBox.classList.remove('hidden');
+        if (breakdownWrapper) breakdownWrapper.classList.add('hidden');
+
+        const labelInput = document.getElementById('counter-label-input');
+        const goalInput = document.getElementById('counter-goal-input');
+        if (labelInput) labelInput.value = state.counter.label || '';
+        if (goalInput) goalInput.value = state.counter.goal > 0 ? String(state.counter.goal) : '';
+
+      } else if (state.currentMode === 'countdown') {
+        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลานับถอยหลัง (0% – 100%)';
+        if (dialSub) dialSub.textContent = 'เริ่ม 0% (เวลาเต็มที่ตั้งไว้) กวาดเข็มตามความคืบหน้าถึง 100% (หมดเวลา)';
+        if (dialBadge) dialBadge.textContent = 'PROGRESS • 0–100%';
+        if (dialFooterLeft) dialFooterLeft.textContent = 'เกจความคืบหน้าการนับถอยหลัง (0% → 100%)';
+        if (dialFooterRight) dialFooterRight.textContent = 'เสียงติ๊กทุก 1 วิ + กระดิ่งเมื่อครบ 100%';
+
+        if (dialLegend) {
+          dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
+          dialLegend.innerHTML = `
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>0% – 50%: ช่วงแรก</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>50% – 80%: ครึ่งทาง</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>80% – 95%: ใกล้หมดเวลา</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>95% – 100%: หมดเวลา</span></div>
+          `;
+        }
+
+        if (timerControls) timerControls.classList.remove('hidden');
+        if (countdownSetupBox) countdownSetupBox.classList.remove('hidden');
+        if (countdownPresetsRow) countdownPresetsRow.classList.remove('hidden');
+        if (breakdownWrapper) breakdownWrapper.classList.add('hidden');
+
+        if (quickAdjustRow) {
+          quickAdjustRow.classList.remove('hidden');
+          quickAdjustRow.innerHTML = `
+            <button type="button" onclick="adjustCountdownDurationMs(-60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-1 นาที</button>
+            <button type="button" onclick="adjustCountdownDurationMs(-10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-10 วิ</button>
+            <button type="button" onclick="adjustCountdownDurationMs(10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+10 วิ</button>
+            <button type="button" onclick="adjustCountdownDurationMs(60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+1 นาที</button>
+          `;
+        }
+
+        syncCountdownInputsFromState();
       }
 
+      // Build static SVG face once when switching mode
+      buildDialStaticSVG();
+      updateDialHandsOnly();
       updateChewUI();
+      updateSoundButtonsUI();
       updatePersistenceIndicator(true);
     }
 
     function switchMode(mode) {
-      if (!['eating', 'postmeal', 'clock24'].includes(mode)) return;
+      if (!VALID_MODES.includes(mode)) return;
       state.currentMode = mode;
       persistState();
       renderModeStaticUI();
-      renderDial();
       updateDigitalAndStatus();
     }
 
     // =========================================================================
-    // 11. TIMER ACTIONS & 24H SIMULATOR CONTROLS
+    // 11. TIMER, STOPWATCH, COUNTDOWN, COUNTER & 24H SIMULATOR ACTIONS
     // =========================================================================
+    function formatDurationLabel(ms) {
+      const totalSec = Math.max(0, Math.round(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) {
+        return `${formatTwoDigits(h)}:${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
+      }
+      return `${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
+    }
+
+    function syncCountdownInputsFromState() {
+      const durMs = Math.max(1000, Number(state.countdown.durationMs) || 300000);
+      const totalSec = Math.round(durMs / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      const inH = document.getElementById('cd-input-hours');
+      const inM = document.getElementById('cd-input-minutes');
+      const inS = document.getElementById('cd-input-seconds');
+      const badge = document.getElementById('countdown-total-badge');
+
+      if (inH) inH.value = String(h);
+      if (inM) inM.value = String(m);
+      if (inS) inS.value = String(s);
+      if (badge) badge.textContent = `ตั้งไว้: ${formatDurationLabel(durMs)}`;
+    }
+
+    function applyNewCountdownDuration(newDurationMs) {
+      const clampedMs = Math.max(1000, Math.min(99 * 3600000 + 59 * 60000 + 59000, Math.round(newDurationMs)));
+      state.countdown.isRunning = false;
+      state.countdown.endTimestamp = null;
+      state.countdown.durationMs = clampedMs;
+      state.countdown.remainingMs = clampedMs;
+      state.countdown.isCompleted = false;
+      lastTickSeconds.countdown = -1;
+      persistState();
+      syncCountdownInputsFromState();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+      updatePersistenceIndicator(true);
+    }
+
+    function onCountdownInputChange() {
+      const inH = document.getElementById('cd-input-hours');
+      const inM = document.getElementById('cd-input-minutes');
+      const inS = document.getElementById('cd-input-seconds');
+      const h = Math.max(0, Math.min(99, parseInt(inH && inH.value, 10) || 0));
+      const m = Math.max(0, Math.min(59, parseInt(inM && inM.value, 10) || 0));
+      const s = Math.max(0, Math.min(59, parseInt(inS && inS.value, 10) || 0));
+      const totalMs = Math.max(1000, (h * 3600 + m * 60 + s) * 1000);
+      applyNewCountdownDuration(totalMs);
+    }
+
+    function setCountdownPreset(seconds) {
+      getAudioContext();
+      playTimerSound('click');
+      applyNewCountdownDuration(Math.max(1, Number(seconds) || 60) * 1000);
+    }
+
+    function adjustCountdownDurationMs(deltaMs) {
+      getAudioContext();
+      playTimerSound('click');
+      if (state.countdown.isRunning) {
+        // Adjust remaining & total duration live without stopping
+        const rem = getCountdownRemainingMs();
+        const nextRem = Math.max(1000, rem + deltaMs);
+        const nextDur = Math.max(nextRem, state.countdown.durationMs + deltaMs);
+        state.countdown.durationMs = nextDur;
+        state.countdown.endTimestamp = Date.now() + nextRem;
+        state.countdown.remainingMs = nextRem;
+        lastTickSeconds.countdown = Math.ceil(nextRem / 1000);
+        persistState();
+        syncCountdownInputsFromState();
+        updateDialHandsOnly();
+        updateDigitalAndStatus();
+      } else {
+        const nextDur = Math.max(1000, state.countdown.durationMs + deltaMs);
+        applyNewCountdownDuration(nextDur);
+      }
+    }
+
     function toggleTimer() {
       const key = state.currentMode;
-      if (key !== 'eating' && key !== 'postmeal') return;
+      if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
 
       getAudioContext();
-      const t = state[key];
       const now = Date.now();
+
+      if (key === 'countdown') {
+        const cd = state.countdown;
+        if (cd.isRunning) {
+          cd.remainingMs = getCountdownRemainingMs();
+          cd.endTimestamp = null;
+          cd.isRunning = false;
+          lastTickSeconds.countdown = -1;
+        } else {
+          let startRem = getCountdownRemainingMs();
+          if (cd.isCompleted || startRem <= 0) {
+            startRem = Math.max(1000, Number(cd.durationMs) || 300000);
+            cd.isCompleted = false;
+          }
+          cd.remainingMs = startRem;
+          cd.endTimestamp = now + startRem;
+          cd.isRunning = true;
+          lastTickSeconds.countdown = Math.ceil(startRem / 1000);
+        }
+        persistState();
+        updateDialHandsOnly();
+        updateDigitalAndStatus();
+        updatePersistenceIndicator(true);
+        return;
+      }
+
+      const t = state[key];
 
       if (t.isRunning) {
         t.accumulatedMs = Math.max(0, (Number(t.accumulatedMs) || 0) + (now - (Number(t.startTimestamp) || now)));
         t.startTimestamp = null;
         t.isRunning = false;
+        lastTickSeconds[key] = -1;
       } else {
+        const currentMs = Math.max(0, Number(t.accumulatedMs) || 0);
         if (key === 'eating') {
-          const currentMs = Math.max(0, Number(t.accumulatedMs) || 0);
           t.last10MinBlock = Math.floor(currentMs / TEN_MIN_MS);
         }
+        lastTickSeconds[key] = Math.floor(currentMs / 1000);
         t.startTimestamp = now;
         t.isRunning = true;
       }
 
       persistState();
-      renderDial();
+      updateDialHandsOnly();
       updateDigitalAndStatus();
+      updatePersistenceIndicator(true);
     }
 
     function resetTimer() {
       const key = state.currentMode;
-      if (key !== 'eating' && key !== 'postmeal') return;
+      if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+
+      if (key === 'countdown') {
+        state.countdown.isRunning = false;
+        state.countdown.endTimestamp = null;
+        state.countdown.remainingMs = Math.max(1000, Number(state.countdown.durationMs) || 300000);
+        state.countdown.isCompleted = false;
+        lastTickSeconds.countdown = -1;
+        persistState();
+        updateDialHandsOnly();
+        updateDigitalAndStatus();
+        updatePersistenceIndicator(true);
+        return;
+      }
 
       state[key].isRunning = false;
       state[key].startTimestamp = null;
       state[key].accumulatedMs = 0;
+      lastTickSeconds[key] = -1;
+
       if (key === 'eating') {
         state.eating.last10MinBlock = 0;
+      } else if (key === 'stopwatch') {
+        state.stopwatch.laps = [];
+        renderStopwatchLaps();
       }
 
       persistState();
-      renderDial();
+      updateDialHandsOnly();
       updateDigitalAndStatus();
+      updatePersistenceIndicator(true);
     }
 
     function adjustElapsedMs(key, deltaMs) {
@@ -1530,13 +2768,33 @@
       state[key].accumulatedMs = nextMs;
       if (state[key].isRunning) {
         state[key].startTimestamp = Date.now();
+        lastTickSeconds[key] = Math.floor(nextMs / 1000);
       }
       if (key === 'eating') {
         state.eating.last10MinBlock = Math.floor(nextMs / TEN_MIN_MS);
       }
 
       persistState();
-      renderDial();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+    }
+
+    function recordStopwatchLap() {
+      if (state.currentMode !== 'stopwatch') return;
+      const ms = getElapsedMs('stopwatch');
+      if (ms <= 0 && !state.stopwatch.isRunning) return;
+      getAudioContext();
+      playTimerSound('click');
+      state.stopwatch.laps.push(ms);
+      persistState();
+      renderStopwatchLaps();
+      updateDigitalAndStatus();
+    }
+
+    function clearStopwatchLaps() {
+      state.stopwatch.laps = [];
+      persistState();
+      renderStopwatchLaps();
       updateDigitalAndStatus();
     }
 
@@ -1546,18 +2804,55 @@
       }
       state.eating.isRunning = false;
       state.eating.startTimestamp = null;
+      lastTickSeconds.eating = -1;
 
       state.postmeal.accumulatedMs = 0;
       state.postmeal.startTimestamp = Date.now();
       state.postmeal.isRunning = true;
+      lastTickSeconds.postmeal = 0;
       state.currentMode = 'postmeal';
 
       persistState();
       renderModeStaticUI();
-      renderDial();
+      updateDialHandsOnly();
       updateDigitalAndStatus();
     }
 
+    // Counter Actions
+    function adjustCounter(delta) {
+      getAudioContext();
+      playTimerSound('click');
+      state.counter.count = Math.floor(Number(state.counter.count) || 0) + Math.floor(Number(delta) || 0);
+      persistState();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+    }
+
+    function resetCounter() {
+      getAudioContext();
+      playTimerSound('click');
+      state.counter.count = 0;
+      persistState();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+    }
+
+    function onCounterLabelChange(val) {
+      state.counter.label = String(val || '').trim() || 'ตัวนับจำนวนทั่วไป';
+      persistState();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+    }
+
+    function onCounterGoalChange(val) {
+      const parsed = Math.max(0, Math.floor(Number(val) || 0));
+      state.counter.goal = parsed;
+      persistState();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
+    }
+
+    // 24h Simulator Controls
     function syncSimulatorUI() {
       const btn = document.getElementById('sim-toggle');
       const wrap = document.getElementById('sim-slider-wrapper');
@@ -1592,7 +2887,7 @@
       }
       persistState();
       syncSimulatorUI();
-      renderDial();
+      updateDialHandsOnly();
       updateDigitalAndStatus();
     }
 
@@ -1602,44 +2897,55 @@
       state.clock24.isSimulated = true;
       persistState();
       syncSimulatorUI();
-      renderDial();
+      updateDialHandsOnly();
       updateDigitalAndStatus();
     }
 
     // =========================================================================
-    // 12. REAL-TIME LOOP & BACKGROUND APP-SWITCH SYNC
+    // 12. SMOOTH ANIMATION LOOP (requestAnimationFrame + Background Sync)
     // =========================================================================
-    function tick() {
+    function animationLoop() {
       try {
-        renderDial();
+        processSecondTicks();
+        updateDialHandsOnly();
         updateDigitalAndStatus();
         updateChewUI();
       } catch (err) {
         // Keep loop resilient
       }
+      window.requestAnimationFrame(animationLoop);
     }
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
+        // Sync tick baselines cleanly so returning from background doesn't burst-play missed ticks
+        if (state.eating.isRunning) lastTickSeconds.eating = Math.floor(getElapsedMs('eating') / 1000);
+        if (state.postmeal.isRunning) lastTickSeconds.postmeal = Math.floor(getElapsedMs('postmeal') / 1000);
+        if (state.stopwatch.isRunning) lastTickSeconds.stopwatch = Math.floor(getElapsedMs('stopwatch') / 1000);
+        if (state.countdown.isRunning) lastTickSeconds.countdown = Math.ceil(getCountdownRemainingMs() / 1000);
         persistState();
-        tick();
+        updateDialHandsOnly();
+        updateDigitalAndStatus();
+        updateChewUI();
       } else {
         persistState();
       }
     });
 
     window.addEventListener('focus', () => {
-      tick();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
     });
 
     window.addEventListener('pageshow', () => {
-      tick();
+      updateDialHandsOnly();
+      updateDigitalAndStatus();
     });
 
     function initApp() {
       renderModeStaticUI();
-      tick();
-      window.setInterval(tick, 10);
+      updateDigitalAndStatus();
+      window.requestAnimationFrame(animationLoop);
     }
 
     if (document.readyState === 'loading') {
