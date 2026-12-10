@@ -1623,9 +1623,9 @@
           const mp2 = polarToCartesian(cx, subCy, subR - (isMajM ? 9 : 6), mDeg);
           html += `<line x1="${mp1.x.toFixed(1)}" y1="${mp1.y.toFixed(1)}" x2="${mp2.x.toFixed(1)}" y2="${mp2.y.toFixed(1)}" stroke="${isMajM ? '#f8fafc' : '#64748b'}" stroke-width="${isMajM ? 1.4 : 0.8}" />`;
 
-          if (m % 10 === 0) {
+          if (m % 5 === 0) {
             const mLabel = m === 0 ? '30' : String(m);
-            const mpT = polarToCartesian(cx, subCy, subR - 15, mDeg);
+            const mpT = polarToCartesian(cx, subCy, subR - 18, mDeg);
             html += `<text x="${mpT.x.toFixed(1)}" y="${mpT.y.toFixed(1)}" fill="#cbd5e1" font-size="9" font-weight="600" text-anchor="middle" dominant-baseline="central" class="chrono-dial-text">${mLabel}</text>`;
           }
         }
@@ -1633,7 +1633,7 @@
           <text x="${cx}" y="${subCy + 13}" fill="#64748b" font-size="7.5" font-weight="600" text-anchor="middle" class="chrono-dial-text">MIN</text>
           <g id="chrono-min-hand" transform="translate(${cx}, ${subCy}) rotate(270)">
             <line x1="-8" y1="0" x2="${subR - 7}" y2="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-            <circle cx="0" cy="0" r="3.5" fill="#f8fafc" />
+            <circle cx="0" cy="0" r="4.5" fill="#f8fafc" />
           </g>
         `;
 
@@ -1642,7 +1642,7 @@
           <g id="chrono-sec-hand" transform="translate(${cx}, ${cy}) rotate(270)" filter="url(#needleShadow)">
             <line x1="-32" y1="0" x2="0" y2="0" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
             <circle cx="-22" cy="0" r="4.5" fill="#0f172a" stroke="#fb7185" stroke-width="2" />
-            <polygon points="0,-1.7 154,-0.6 154,0.6 0,1.7" fill="#fb7185" />
+            <polygon points="0,-1.7 177,-0.6 154,0.6 0,1.7" fill="#fb7185" />
           </g>
           <circle cx="${cx}" cy="${cy}" r="7.5" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
           <circle cx="${cx}" cy="${cy}" r="2.8" fill="#0f172a" />
