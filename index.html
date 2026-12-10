@@ -609,6 +609,14 @@
         cardBorder: 'border-red-500/50',
         label: 'สีแดง'
       },
+      orange: {
+        hex: '#f97316',
+        badgeBg: 'bg-orange-500/20',
+        badgeText: 'text-orange-300',
+        badgeBorder: 'border-orange-500/40',
+        cardBorder: 'border-orange-500/50',
+        label: 'สีส้ม'
+      },
       yellow: {
         hex: '#eab308',
         badgeBg: 'bg-yellow-500/20',
@@ -697,11 +705,18 @@
 
     const POSTMEAL_ZONES = [
       {
-        start: 0, end: 2, color: 'red', icon: '🛑',
+        start: 0, end: 1, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม',
-        rangeText: '0 – 2 ชั่วโมงหลังกิน',
+        rangeText: '0 – 1 ชั่วโมงหลังกิน',
         heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที',
         description: 'เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ หากผ่านไป 1 ชั่วโมงแล้วสามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
+      },
+      {
+        start: 1, end: 2, color: 'orange', icon: '🟠',
+        statusText: 'สีส้ม • ระวัง',
+        rangeText: '1 – 2 ชั่วโมงหลังกิน',
+        heading: 'อาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน',
+        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 70–90% สามารถนั่งพักผ่อนหรือเดินช้าๆ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
         start: 2, end: 3, color: 'yellow', icon: '⚠️',
@@ -735,14 +750,21 @@
         start: 7, end: 10, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • เริ่มนานเกินไป หาอาหารรองท้อง',
         rangeText: '7 – 10 ชั่วโมงหลังกิน',
-        heading: 'เริ่มเว้นมื้อนานเกินไป ระวังหิวจัดและกินเกิน (ยกเว้นตอนนอน)',
+        heading: 'เริ่มเว้นมื้อนานเกินไป ระวังหิวจัดและกินเกิน (ยกเว้นช่วงนอนหลับ)',
         description: 'ระดับน้ำตาลในเลือดเริ่มลดต่ำลง ทำให้เกิดความอยากอาหารสูง หากปล่อยไว้นานกว่านี้อาจทำให้ทานมื้อถัดไปในปริมาณมากเกินพอดี'
       },
       {
-        start: 10, end: 16, color: 'red', icon: '🛑',
+        start: 10, end: 12, color: 'orange', icon: '🟠',
+        statusText: 'สีส้ม • ระวัง',
+        rangeText: '10 – 12 ชั่วโมงหลังกิน',
+        heading: 'ให้หาอาหารรองท้องที่ย่อยง่ายและมีโปรตีน (ยกเว้นช่วงนอนหลับ)',
+        description: 'ร่างกายเริ่มเข้าสู่ภาวะอดอาหาร (Fasting) หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน ควรหาอาหารรองท้องที่ย่อยง่ายและมีโปรตีนเพื่อป้องกันน้ำตาลในเลือดต่ำ'
+      },
+      {
+        start: 12, end: 16, color: 'red', icon: '🛑',
         statusText: 'สีแดง • เว้นมื้อนานเกินไป',
-        rangeText: '10 – 16++ ชั่วโมงหลังกิน',
-        heading: 'ปล่อยท้องว่างนานเกินไป (ยกเว้นช่วงนอนหลับ)',
+        rangeText: '12 – 16++ ชั่วโมงหลังกิน',
+        heading: 'ปล่อยท้องว่างนานเกินไป และ อยู่ภาวะอดอาหาร (ยกเว้นช่วงนอนหลับ)',
         description: 'น้ำย่อยในกระเพาะอาจระคายเคืองเยื่อบุกระเพาะอาหาร เสี่ยงโรคกระเพาะ อ่อนเพลีย หรือน้ำตาลในเลือดต่ำ (หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน)'
       }
     ];
@@ -1087,7 +1109,8 @@
             osc.stop(startAt + 0.48);
           });
 
-        } else if (type === 'countdown_done') {
+        } 
+        else if (type === 'countdown_done') {
           const notes = [783.99, 987.77, 1174.66, 1567.98];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.14;
@@ -1273,6 +1296,8 @@
       }
     }
 
+   
+
     // =========================================================================
     // 5. CHEWING HELPER
     // =========================================================================
@@ -1368,7 +1393,7 @@
     }
 
     function getActivePostMealZone(hours) {
-      const clamped = Math.max(0, Math.min(14, Number(hours) || 0));
+      const clamped = Math.max(0, Math.min(16, Number(hours) || 0));
       for (let i = 0; i < POSTMEAL_ZONES.length; i++) {
         const z = POSTMEAL_ZONES[i];
         if (clamped >= z.start && (clamped < z.end || (i === POSTMEAL_ZONES.length - 1 && clamped <= z.end))) {
@@ -1766,8 +1791,6 @@
 
       if (state.currentMode === 'eating') {
         const ms = getElapsedMs('eating');
-        checkTenMinuteEatingAlert(ms);
-
         const totalSeconds = Math.floor(ms / 1000);
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
@@ -1793,6 +1816,8 @@
 
       } else if (state.currentMode === 'postmeal') {
         const ms = getElapsedMs('postmeal');
+        checkTenMinuteEatingAlert(ms);
+
         const totalSeconds = Math.floor(ms / 1000);
         const hrs = Math.floor(totalSeconds / 3600);
         const mins = Math.floor((totalSeconds % 3600) / 60);
@@ -2271,6 +2296,7 @@
           dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
           dialLegend.innerHTML = `
             <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
+            <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
             <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
             <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
             <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
