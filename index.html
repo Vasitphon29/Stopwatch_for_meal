@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -71,7 +71,7 @@
     .exo-dial-text,
     .exo-dial-subtext,
     .chrono-dial-text {
-      font-family: 'Exo 2', sans-serif;
+      font-family: "Russo One",'Exo 2', sans-serif;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       user-select: none;
@@ -1492,23 +1492,23 @@
 
           if (isMajor) {
             const labelNum = Math.round(val);
-            const pText = polarToCartesian(cx, cy, isEating ? 136 : 134, deg);
-            const majorSize = isEating ? 21 : 23;
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="500" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${labelNum}</text>`;
+            const pText = polarToCartesian(cx, cy, isEating ? 134 : 133, deg);
+            const majorSize = isEating ? 23 : 25;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${labelNum}</text>`;
           } else if (isEating && isMid) {
             const subNum = Math.round(val);
-            const pSub = polarToCartesian(cx, cy, 139, deg);
-            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="11.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
+            const pSub = polarToCartesian(cx, cy, 136, deg);
+            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
           }
         }
 
         html += `
-          <text x="284" y="282" fill="#64748b" font-size="11" font-weight="500" text-anchor="middle" class="exo-dial-subtext">START 0 (6 น.)</text>
-          <text x="290" y="298" fill="#64748b" font-size="11" font-weight="500" text-anchor="middle" class="exo-dial-subtext">END ${maxVal} (3 น.)</text>
-          <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING GAUGE' : 'DIGESTION GAUGE'}</text>
-          <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'x1 MIN (0–100)' : 'x1 HOUR (0–14)'}</text>
+          <text x="284" y="282" fill="#64748b" font-size="11" font-weight="400" text-anchor="middle" class="exo-dial-subtext">START 0 (6 น.)</text>
+          <text x="290" y="298" fill="#64748b" font-size="11" font-weight="400" text-anchor="middle" class="exo-dial-subtext">END ${maxVal} (3 น.)</text>
+          <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING GAUGE' : 'DIGESTION GAUGE'}</text>
+          <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'x1 MIN (0–100)' : 'x1 HOUR (0–14)'}</text>
           <g id="gauge-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
-            ${createAutomotiveNeedleSVG('auto-main-needle', 155, 26, 4.4, '#ef4444')}
+            ${createAutomotiveNeedleSVG('auto-main-needle', 175, 26, 4.4, '#ef4444')}
           </g>
           <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
           <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
@@ -1549,18 +1549,18 @@
 
           const pText = polarToCartesian(cx, cy, numR24, deg);
           const isCardinal = (h % 6 === 0);
-          const fontSize = isCardinal ? 22 : (isMajor ? 17.5 : 14.5);
-          const fontWeight = isCardinal ? 600 : (isMajor ? 500 : 400);
+          const fontSize = isCardinal ? 22 : (isMajor ? 20.5 : 16.5);
+          const fontWeight = isCardinal ? 500 : (isMajor ? 400 : 300);
           const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
 
           html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${h}</text>`;
         }
 
         html += `
-          <text x="${cx}" y="${cy - 42}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
-          <text id="clock24-date-svg" x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext"></text>
+          <text x="${cx}" y="${cy - 42}" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
+          <text id="clock24-date-svg" x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext"></text>
           <g id="clock24-hour-group" transform="translate(${cx}, ${cy}) rotate(270)">
-            ${createAutomotiveNeedleSVG('clock24-hour-needle', 102, 20, 4.8, '#22c55e')}
+            ${createAutomotiveNeedleSVG('clock24-hour-needle', 175, 20, 4.8, '#22c55e')}
           </g>
           <g id="clock24-min-group" transform="translate(${cx}, ${cy}) rotate(270)">
             ${createAutomotiveNeedleSVG('clock24-min-needle', 150, 24, 3.0, '#f8fafc')}
@@ -1605,8 +1605,8 @@
 
           if (isFiveSec) {
             const secNum = i === 0 ? 60 : Math.round(i / 5);
-            const pText = polarToCartesian(cx, cy, 141, deg);
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${secNum === 60 ? '#fb7185' : '#f8fafc'}" font-size="16" font-weight="600" text-anchor="middle" dominant-baseline="central" class="chrono-dial-text">${secNum}</text>`;
+            const pText = polarToCartesian(cx, cy, 131, deg);
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${secNum === 60 ? '#fb7185' : '#f8fafc'}" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central" class="chrono-dial-text">${secNum}</text>`;
           }
         }
 
@@ -1679,7 +1679,7 @@
 
           if (isMajor) {
             const pText = polarToCartesian(cx, cy, 134, deg);
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct === 100 ? '#38bdf8' : '#f8fafc'}" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct === 100 ? '#38bdf8' : '#f8fafc'}" font-size="25.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
           }
         }
 
@@ -1689,7 +1689,7 @@
           <text id="counter-dial-title" x="${cx}" y="${cy - 48}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTER GAUGE</text>
           <text id="counter-dial-goal-text" x="${cx}" y="${cy - 30}" fill="#38bdf8" font-size="11" font-weight="500" text-anchor="middle" class="exo-dial-subtext">GOAL: 100</text>
           <g id="counter-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
-            ${createAutomotiveNeedleSVG('counter-main-needle', 155, 26, 4.4, '#22c55e')}
+            ${createAutomotiveNeedleSVG('counter-main-needle', 180, 26, 4.4, '#22c55e')}
           </g>
           <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
           <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
@@ -1712,8 +1712,8 @@
 
           <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55" />
           <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" />
-          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.80 * sweepDeg, startDeg + 0.95 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" />
-          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.95 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" />
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.80 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" />
+          <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" />
 
           <path id="countdown-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
         `;
@@ -1733,7 +1733,7 @@
 
           if (isMajor) {
             const pText = polarToCartesian(cx, cy, 134, deg);
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct === 100 ? '#fca5a5' : '#f8fafc'}" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct >= 90 ? '#fb4348' : '#f8fafc'}" font-size="25.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
           }
         }
 
@@ -1743,7 +1743,7 @@
           <text x="${cx}" y="${cy - 54}" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTDOWN PROGRESS</text>
           <text id="countdown-dial-pct-text" x="${cx}" y="${cy - 32}" fill="#38bdf8" font-size="21" font-weight="700" text-anchor="middle" class="exo-dial-text">0.0%</text>
           <g id="countdown-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
-            ${createAutomotiveNeedleSVG('countdown-main-needle', 155, 26, 4.4, '#38bdf8')}
+            ${createAutomotiveNeedleSVG('countdown-main-needle', 180, 26, 4.4, '#38bdf8')}
           </g>
           <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
           <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
@@ -1941,7 +1941,15 @@
           zoneStatus = 'หมดเวลาแล้ว! • ครบ 100%';
           zoneHeading = 'ครบกำหนดเวลาที่ตั้งไว้แล้ว (100%)';
           zoneDesc = 'การนับถอยหลังเสร็จสมบูรณ์ที่ 100% กดปุ่ม "รีเซ็ต" หรือ "เริ่มนับใหม่" เพื่อเริ่มต้นรอบถัดไป';
-        } else if (pct >= 80) {
+        } else if (pct >= 90) {
+          activeHex = '#ef4444';
+          zoneColor = 'red';
+          zoneIcon = '🔴';
+          zoneStatus = `เหลือเวลาน้อยมาก • ${pct.toFixed(0)}%`;
+          zoneHeading = 'เข้าสู่ช่วง 10% สุดท้าย เตรียมตัวให้พร้อม';
+          zoneDesc = 'เวลาคงเหลือน้อยกว่า 10% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
+        }
+        else if (pct >= 80) {
           activeHex = '#eab308';
           zoneColor = 'yellow';
           zoneIcon = '⚠️';
