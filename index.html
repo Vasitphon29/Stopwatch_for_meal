@@ -737,9 +737,9 @@
         description: 'ระดับน้ำตาลในเลือดเริ่มลดต่ำลง ทำให้เกิดความอยากอาหารสูง หากปล่อยไว้นานกว่านี้อาจทำให้ทานมื้อถัดไปในปริมาณมากเกินพอดี'
       },
       {
-        start: 10, end: 14, color: 'red', icon: '🛑',
+        start: 10, end: 16, color: 'red', icon: '🛑',
         statusText: 'สีแดง • เว้นมื้อนานเกินไป',
-        rangeText: '10 – 14 ชั่วโมงหลังกิน',
+        rangeText: '10 – 16++ ชั่วโมงหลังกิน',
         heading: 'ปล่อยท้องว่างนานเกินไป (ยกเว้นช่วงนอนหลับ)',
         description: 'น้ำย่อยในกระเพาะอาจระคายเคืองเยื่อบุกระเพาะอาหาร เสี่ยงโรคกระเพาะ อ่อนเพลีย หรือน้ำตาลในเลือดต่ำ (หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน)'
       }
@@ -1453,7 +1453,7 @@
 
       if (state.currentMode === 'eating' || state.currentMode === 'postmeal') {
         const isEating = state.currentMode === 'eating';
-        const maxVal = isEating ? 100 : 14;
+        const maxVal = isEating ? 100 : 16;
         const zones = isEating ? EATING_ZONES : POSTMEAL_ZONES;
         const startDeg = 90;
         const sweepDeg = 270;
@@ -1475,7 +1475,7 @@
 
         html += `<path d="${createArcPath(cx, cy, tickOuterR + 3, startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" />`;
 
-        const totalSteps = isEating ? 100 : 56;
+        const totalSteps = isEating ? 100 : 64;
         for (let i = 0; i <= totalSteps; i++) {
           const val = (i / totalSteps) * maxVal;
           const deg = startDeg + (i / totalSteps) * sweepDeg;
@@ -1797,8 +1797,8 @@
         const secs = totalSeconds % 60;
         const centis = Math.floor((ms % 1000) / 10);
         const decimalHrs = ms / 3600000;
-        const clampedVal = Math.max(0, Math.min(14, decimalHrs));
-        const handDeg = 90 + (clampedVal / 14) * 270;
+        const clampedVal = Math.max(0, Math.min(16, decimalHrs));
+        const handDeg = 90 + (clampedVal / 16) * 270;
 
         activeZone = getActivePostMealZone(decimalHrs);
         const handHex = COLORS[activeZone.color].hex;
@@ -2258,9 +2258,9 @@
         }
 
       } else if (state.currentMode === 'postmeal') {
-        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลาหลังกินข้าว (0 – 14 ชั่วโมง)';
-        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 14 ที่ 3 นาฬิกา';
-        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–14h';
+        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลาหลังกินข้าว (0 – 16 ชั่วโมง)';
+        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 16 ที่ 3 นาฬิกา';
+        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–16h';
         if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
         if (dialFooterRight) dialFooterRight.textContent = 'จอดิจิตอลอยู่ใต้หน้าปัดเข็ม';
         if (controlsSub) controlsSub.textContent = 'ปุ่มเริ่ม/หยุด รีเซ็ต และปรับเวลาหลังกินข้าว';
@@ -2607,7 +2607,7 @@
 
     function adjustElapsedMs(key, deltaMs) {
       if (key !== 'eating' && key !== 'postmeal') return;
-      const maxMs = key === 'eating' ? 100 * 60000 : 14 * 3600000;
+      const maxMs = key === 'eating' ? 100 * 60000 : 16 * 3600000;
       const currentMs = getElapsedMs(key);
       const nextMs = Math.max(0, Math.min(maxMs, currentMs + Number(deltaMs || 0)));
 
