@@ -465,32 +465,7 @@
 
           <!-- Counter Mode Controls (Mode 5) -->
           <div id="counter-controls-box" class="hidden flex flex-col gap-3">
-            <div class="w-full bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 flex flex-col gap-2.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="counter-label-input" class="block text-[11px] text-slate-400 mb-1">ชื่อรายการที่นับ</label>
-                  <input type="text" id="counter-label-input" maxlength="32" placeholder="เช่น ดื่มน้ำ (แก้ว)"
-                    oninput="onCounterLabelChange(this.value)"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label for="counter-goal-input" class="block text-[11px] text-slate-400 mb-1">เป้าหมายหน้าปัด (ค่าเริ่มต้น 100)</label>
-                  <input type="number" id="counter-goal-input" min="1" max="999999" step="1" placeholder="100"
-                    oninput="onCounterGoalChange(this.value)"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
-                </div>
-              </div>
-
-              <div id="counter-progress-wrap">
-                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>ความคืบหน้าเป้าหมาย</span>
-                  <span id="counter-progress-pct" class="text-emerald-400 font-semibold">0%</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                  <div id="counter-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-200" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
+            
 
             <div class="grid grid-cols-3 gap-2.5">
               <button type="button" onclick="adjustCounter(-1)"
@@ -521,6 +496,33 @@
                 class="col-span-2 py-2.5 px-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-950/60 text-rose-300 border border-slate-700 transition cursor-pointer">
                 ↺ รีเซ็ต 0
               </button>
+            </div>
+
+            <div class="w-full bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 flex flex-col gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="counter-label-input" class="block text-[11px] text-slate-400 mb-1">ชื่อรายการที่นับ</label>
+                  <input type="text" id="counter-label-input" maxlength="32" placeholder="เช่น ดื่มน้ำ (แก้ว)"
+                    oninput="onCounterLabelChange(this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+                </div>
+                <div>
+                  <label for="counter-goal-input" class="block text-[11px] text-slate-400 mb-1">เป้าหมายหน้าปัด (ค่าเริ่มต้น 100)</label>
+                  <input type="number" id="counter-goal-input" min="1" max="999999" step="1" placeholder="100"
+                    oninput="onCounterGoalChange(this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+                </div>
+              </div>
+
+              <div id="counter-progress-wrap">
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>ความคืบหน้าเป้าหมาย</span>
+                  <span id="counter-progress-pct" class="text-emerald-400 font-semibold">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="counter-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
             </div>
           </div>
 
