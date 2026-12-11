@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
   <style>
     * {
       box-sizing: border-box;
@@ -49,34 +51,42 @@
     }
 
     .pure-digital-digits {
-      font-family: 'alarm clock', 'Share Tech Mono', 'Orbitron', monospace;
-      font-weight: 300;
+      font-family: 'DSEG7-Classic','alarm clock', 'Share Tech Mono', 'Orbitron', monospace;
+      font-weight: 400;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      font-size: clamp(4.05rem, 8.5vw, 4.95rem);
+      font-size: clamp(3.05rem, 4.5vw, 4.95rem);
       line-height: 1.25;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.12em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       text-align: center;
+      font-style: italic;
       transition: color 0.2s ease, text-shadow 0.2s ease;
     }
 
     .pure-digital-digits.wide-digits {
-      font-size: clamp(3.70rem, 4.4vw, 3.2rem);
-      letter-spacing: 0.03em;
+      font-size: clamp(2.90rem, 4.4vw, 3.2rem);
+      font-style: italic;
+      letter-spacing: 0.12em;
     }
 
     .exo-dial-text,
     .exo-dial-subtext,
     .chrono-dial-text {
-      font-family: "Russo One",'Exo 2', sans-serif;
+      font-family: "Titillium Web", "Exo 2", "Prompt", sans-serif;
+      font-weight: 600;
+      font-style: normal;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
-
+    .digital-progress{
+      font-family: "DSEG7-Classic","alarm clock","Titillium Web", "Exo 2", "Prompt", sans-serif;
+      font-style: italic;
+      letter-spacing: 0.12em;
+    }
     .btn-chew-primary {
       background: linear-gradient(135deg, #4ade80, #22c55e);
       color: #052e16;
@@ -352,19 +362,19 @@
                   <label for="cd-input-hours" class="block text-[10px] text-slate-400 mb-1 text-center">ชั่วโมง</label>
                   <input type="number" id="cd-input-hours" min="0" max="99" step="1" value="0"
                     oninput="onCountdownInputChange()"
-                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-center text-white focus:outline-none focus:border-sky-400" style="font-family: 'alarm clock'; font-size: 28px;" />
                 </div>
                 <div>
                   <label for="cd-input-minutes" class="block text-[10px] text-slate-400 mb-1 text-center">นาที</label>
                   <input type="number" id="cd-input-minutes" min="0" max="59" step="1" value="5"
                     oninput="onCountdownInputChange()"
-                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-center text-white focus:outline-none focus:border-sky-400" style="font-family: 'alarm clock'; font-size: 28px;" />
                 </div>
                 <div>
                   <label for="cd-input-seconds" class="block text-[10px] text-slate-400 mb-1 text-center">วินาที</label>
                   <input type="number" id="cd-input-seconds" min="0" max="59" step="1" value="0"
                     oninput="onCountdownInputChange()"
-                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-center text-white focus:outline-none focus:border-sky-400" />
+                    class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-center text-white focus:outline-none focus:border-sky-400" style="font-family: 'alarm clock'; font-size: 28px;" />
                 </div>
                 
               </div>
@@ -372,14 +382,30 @@
 
             <!-- Countdown Quick Presets (Mode 6) -->
             <div id="countdown-presets-row" class="hidden grid grid-cols-4 gap-2">
-              <button type="button" onclick="setCountdownPreset(60)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">1 นาที</button>
-              <button type="button" onclick="setCountdownPreset(180)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">3 นาที</button>
-              <button type="button" onclick="setCountdownPreset(300)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">5 นาที</button>
-              <button type="button" onclick="setCountdownPreset(600)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">10 นาที</button>
-              <button type="button" onclick="setCountdownPreset(900)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">15 นาที</button>
-              <button type="button" onclick="setCountdownPreset(1800)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">30 นาที</button>
-              <button type="button" onclick="setCountdownPreset(2700)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">45 นาที</button>
-              <button type="button" onclick="setCountdownPreset(3600)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer">60 นาที</button>
+              <button type="button" onclick="setCountdownPreset(5)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">5 S.</button>
+              <button type="button" onclick="setCountdownPreset(10)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">10 S.</button>
+              <button type="button" onclick="setCountdownPreset(20)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">20 S.</button>
+              <button type="button" onclick="setCountdownPreset(30)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">30 S.</button>
+              <button type="button" onclick="setCountdownPreset(60)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">1 M.</button>
+              <button type="button" onclick="setCountdownPreset(120)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">2 M.</button>
+              <button type="button" onclick="setCountdownPreset(180)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">3 M.</button>
+              <button type="button" onclick="setCountdownPreset(240)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">4 M.</button>
+              <button type="button" onclick="setCountdownPreset(300)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">5 M.</button>
+              <button type="button" onclick="setCountdownPreset(600)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">10 M.</button>
+              <button type="button" onclick="setCountdownPreset(900)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">15 M.</button>
+              <button type="button" onclick="setCountdownPreset(1200)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">20 M.</button>
+              <button type="button" onclick="setCountdownPreset(1500)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">25 M.</button>
+              <button type="button" onclick="setCountdownPreset(1800)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">30 M.</button>
+              <button type="button" onclick="setCountdownPreset(2100)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">35 M.</button>
+              <button type="button" onclick="setCountdownPreset(2400)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">40 M.</button>
+              <button type="button" onclick="setCountdownPreset(2700)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">45 M.</button>
+              <button type="button" onclick="setCountdownPreset(3000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">50 M.</button>
+              <button type="button" onclick="setCountdownPreset(3300)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">55 M.</button>
+              <button type="button" onclick="setCountdownPreset(3600)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">1 H.</button>
+              <button type="button" onclick="setCountdownPreset(7200)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">2 H.</button>
+              <button type="button" onclick="setCountdownPreset(10800)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">3 H.</button>
+              <button type="button" onclick="setCountdownPreset(14400)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">4 H.</button>
+              <button type="button" onclick="setCountdownPreset(18000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">5 H.</button>
             </div>
 
             <!-- Stopwatch Lap & Clear Row (Mode 4) -->
@@ -578,7 +604,8 @@
     // 1. SAFE STORAGE WRAPPER
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_v9_clean';
-
+    const MAX_EATING_TIME = 120; // 120 minutes in seconds
+    const MAX_POSTMEAL_TIME_HOURS = 18; // 16 hours in seconds
     function safeLoadState() {
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -696,9 +723,9 @@
         description: 'การทานต่อเนื่องนานเกิน 65 นาที ทำให้ร่างกายหลั่งอินซูลินอย่างต่อเนื่องและเผลอทานอาหารส่วนเกินโดยไม่รู้ตัว'
       },
       {
-        start: 85, end: 100, color: 'red', icon: '🛑',
+        start: 85, end: MAX_EATING_TIME, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม / นานเกินไป',
-        rangeText: '85 – 100 นาที',
+        rangeText: `${85} – ${MAX_EATING_TIME} นาที`,
         heading: 'นานเกินเกณฑ์ เสี่ยงกรดไหลย้อนและระบบย่อยล้า',
         description: 'กระเพาะอาหารต้องหลั่งกรดและบีบตัวตลอดเวลาโดยไม่มีช่วงพัก ควรหยุดทานทันทีและดื่มน้ำเปล่าเล็กน้อย'
       }
@@ -762,9 +789,9 @@
         description: 'ร่างกายเริ่มเข้าสู่ภาวะอดอาหาร (Fasting) หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน ควรหาอาหารรองท้องที่ย่อยง่ายและมีโปรตีนเพื่อป้องกันน้ำตาลในเลือดต่ำ'
       },
       {
-        start: 12, end: 16, color: 'red', icon: '🛑',
+        start: 12, end: MAX_POSTMEAL_TIME_HOURS, color: 'red', icon: '🛑',
         statusText: 'สีแดง • เว้นมื้อนานเกินไป',
-        rangeText: '12 – 16++ ชั่วโมงหลังกิน',
+        rangeText: `${12} – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมงหลังกิน`,
         heading: 'ปล่อยท้องว่างนานเกินไป และ อยู่ภาวะอดอาหาร (ยกเว้นช่วงนอนหลับ)',
         description: 'น้ำย่อยในกระเพาะอาจระคายเคืองเยื่อบุกระเพาะอาหาร เสี่ยงโรคกระเพาะ อ่อนเพลีย หรือน้ำตาลในเลือดต่ำ (หากไม่ได้อยู่ในช่วงนอนหลับกลางคืน)'
       }
@@ -1383,7 +1410,7 @@
     // 7. ZONE LOOKUP HELPERS
     // =========================================================================
     function getActiveEatingZone(minutes) {
-      const clamped = Math.max(0, Math.min(100, Number(minutes) || 0));
+      const clamped = Math.max(0, Math.min(MAX_EATING_TIME, Number(minutes) || 0));
       for (let i = 0; i < EATING_ZONES.length; i++) {
         const z = EATING_ZONES[i];
         if (clamped >= z.start && (clamped < z.end || (i === EATING_ZONES.length - 1 && clamped <= z.end))) {
@@ -1394,7 +1421,7 @@
     }
 
     function getActivePostMealZone(hours) {
-      const clamped = Math.max(0, Math.min(16, Number(hours) || 0));
+      const clamped = Math.max(0, Math.min(MAX_POSTMEAL_TIME_HOURS, Number(hours) || 0));
       for (let i = 0; i < POSTMEAL_ZONES.length; i++) {
         const z = POSTMEAL_ZONES[i];
         if (clamped >= z.start && (clamped < z.end || (i === POSTMEAL_ZONES.length - 1 && clamped <= z.end))) {
@@ -1481,7 +1508,7 @@
 
       if (state.currentMode === 'eating' || state.currentMode === 'postmeal') {
         const isEating = state.currentMode === 'eating';
-        const maxVal = isEating ? 100 : 16;
+        const maxVal = isEating ? MAX_EATING_TIME : MAX_POSTMEAL_TIME_HOURS;
         const zones = isEating ? EATING_ZONES : POSTMEAL_ZONES;
         const startDeg = 90;
         const sweepDeg = 270;
@@ -1503,13 +1530,13 @@
 
         html += `<path d="${createArcPath(cx, cy, tickOuterR + 3, startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" />`;
 
-        const totalSteps = isEating ? 100 : 64;
+        const totalSteps = isEating ? MAX_EATING_TIME : MAX_POSTMEAL_TIME_HOURS * 4; // Assuming 4 steps per hour
         for (let i = 0; i <= totalSteps; i++) {
           const val = (i / totalSteps) * maxVal;
           const deg = startDeg + (i / totalSteps) * sweepDeg;
-          const isMajor = isEating ? (i % 10 === 0) : (i % 4 === 0);
-          const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 2 === 0 && !isMajor);
-
+          const isMajor = isEating ? (i % 10 === 0) : (i % 8 === 0);
+          const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 4 === 0 && !isMajor);
+          
           const tickLen = isMajor ? 15 : (isMid ? 10 : 5);
           const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
           const tickWidth = isMajor ? 2.4 : (isMid ? 1.5 : 0.9);
@@ -1520,13 +1547,18 @@
 
           if (isMajor) {
             const labelNum = Math.round(val);
-            const pText = polarToCartesian(cx, cy, isEating ? 134 : 133, deg);
+            const pText = polarToCartesian(cx, cy, isEating ? 137 : 133, deg);
             const majorSize = isEating ? 23 : 25;
             html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${labelNum}</text>`;
           } else if (isEating && isMid) {
             const subNum = Math.round(val);
-            const pSub = polarToCartesian(cx, cy, 136, deg);
-            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="14.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
+            const pSub = polarToCartesian(cx, cy, 137, deg);
+            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="11.0" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
+          }
+          else if (!isEating && isMid) {
+            const subNum = Math.round(val);
+            const pSub = polarToCartesian(cx, cy, 133, deg);
+            html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="18.0" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${subNum}</text>`;
           }
         }
 
@@ -1534,7 +1566,7 @@
           <text x="284" y="282" fill="#64748b" font-size="11" font-weight="400" text-anchor="middle" class="exo-dial-subtext">START 0 (6 น.)</text>
           <text x="290" y="298" fill="#64748b" font-size="11" font-weight="400" text-anchor="middle" class="exo-dial-subtext">END ${maxVal} (3 น.)</text>
           <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING GAUGE' : 'DIGESTION GAUGE'}</text>
-          <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'x1 MIN (0–100)' : 'x1 HOUR (0–16)'}</text>
+          <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? `x1 MIN (0–${MAX_EATING_TIME})` : `x1 HOUR (0–${MAX_POSTMEAL_TIME_HOURS})`}</text>
           <g id="gauge-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
             ${createAutomotiveNeedleSVG('auto-main-needle', 180, 26, 4.4, '#ef4444')}
           </g>
@@ -1545,7 +1577,7 @@
 
       } else if (state.currentMode === 'clock24') {
         const startBaseDeg = 270;
-        const numR24 = 128;
+        const numR24 = 135;
 
         html += `
           <circle cx="${cx}" cy="${cy}" r="${outerR + 10}" fill="url(#autoChromeBezel)" />
@@ -1577,7 +1609,7 @@
 
           const pText = polarToCartesian(cx, cy, numR24, deg);
           const isCardinal = (h % 6 === 0);
-          const fontSize = isCardinal ? 22 : (isMajor ? 20.5 : 16.5);
+          const fontSize = isCardinal ? 25 : (isMajor ? 23.5 : 18.5);
           const fontWeight = isCardinal ? 500 : (isMajor ? 400 : 300);
           const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
 
@@ -1586,7 +1618,7 @@
 
         html += `
           <text x="${cx}" y="${cy - 42}" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
-          <text id="clock24-date-svg" x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext"></text>
+          <text id="clock24-date-svg" x="${cx}" y="${cy + 58}" fill="#38bdf8" font-size="18.5" font-weight="400" text-anchor="middle" class="digital-progress"></text>
           <g id="clock24-hour-group" transform="translate(${cx}, ${cy}) rotate(270)">
             ${createAutomotiveNeedleSVG('clock24-hour-needle', 140, 20, 4.8, '#22c55e')}
           </g>
@@ -1706,7 +1738,7 @@
           html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${tickColor}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
           if (isMajor) {
-            const pText = polarToCartesian(cx, cy, 134, deg);
+            const pText = polarToCartesian(cx, cy, 135, deg);
             html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct === 100 ? '#38bdf8' : '#f8fafc'}" font-size="25.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
           }
         }
@@ -1760,7 +1792,7 @@
           html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${pct >= 90 ? '#fb4348' : pct >= 80 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
           if (isMajor) {
-            const pText = polarToCartesian(cx, cy, 134, deg);
+            const pText = polarToCartesian(cx, cy, 135, deg);
             html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct >= 90 ? '#fb4348' : pct >= 80 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#ffffff'}" font-size="25.5" font-weight="400" text-anchor="middle" dominant-baseline="central" class="exo-dial-text">${pct}</text>`;
           }
         }
@@ -1768,8 +1800,8 @@
         html += `
           <text x="284" y="282" fill="#64748b" font-size="11" font-weight="500" text-anchor="middle" class="exo-dial-subtext">START 0%</text>
           <text x="290" y="298" fill="#64748b" font-size="11" font-weight="500" text-anchor="middle" class="exo-dial-subtext">END 100%</text>
-          <text x="${cx}" y="${cy - 54}" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTDOWN PROGRESS</text>
-          <text id="countdown-dial-pct-text" x="${cx}" y="${cy - 32}" fill="#38bdf8" font-size="21" font-weight="700" text-anchor="middle" class="exo-dial-text">0.0%</text>
+          <text x="${cx}" y="${cy - 80}" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTDOWN PROGRESS</text>
+          <text id="countdown-dial-pct-text" x="${cx}" y="${cy - 32}"fill="#38bdf8" font-size="35" font-weight="400" text-anchor="middle" class="digital-progress">0.0%</text>
           <g id="countdown-needle-group" transform="translate(${cx}, ${cy}) rotate(${startDeg})">
             ${createAutomotiveNeedleSVG('countdown-main-needle', 180, 26, 4.4, '#38bdf8')}
           </g>
@@ -1797,8 +1829,8 @@
         const secs = totalSeconds % 60;
         const centis = Math.floor((ms % 1000) / 10);
         const decimalMins = ms / 60000;
-        const clampedVal = Math.max(0, Math.min(100, decimalMins));
-        const handDeg = 90 + (clampedVal / 100) * 270;
+        const clampedVal = Math.max(0, Math.min(MAX_EATING_TIME, decimalMins));
+        const handDeg = 90 + (clampedVal / MAX_EATING_TIME) * 270;
 
         activeZone = getActiveEatingZone(decimalMins);
         const handHex = COLORS[activeZone.color].hex;
@@ -1811,7 +1843,7 @@
         if (hubLed) hubLed.setAttribute('fill', handHex);
 
         if (digReadout) {
-          digReadout.classList.toggle('wide-digits', mins >= 100);
+          digReadout.classList.toggle('wide-digits', false);
           digReadout.textContent = `${formatTwoDigits(mins)}:${formatTwoDigits(secs)}.${formatTwoDigits(centis)}`;
         }
 
@@ -1825,8 +1857,8 @@
         const secs = totalSeconds % 60;
         const centis = Math.floor((ms % 1000) / 10);
         const decimalHrs = ms / 3600000;
-        const clampedVal = Math.max(0, Math.min(16, decimalHrs));
-        const handDeg = 90 + (clampedVal / 16) * 270;
+        const clampedVal = Math.max(0, Math.min(MAX_POSTMEAL_TIME_HOURS, decimalHrs));
+        const handDeg = 90 + (clampedVal / MAX_POSTMEAL_TIME_HOURS) * 270;
 
         activeZone = getActivePostMealZone(decimalHrs);
         const handHex = COLORS[activeZone.color].hex;
@@ -2239,9 +2271,9 @@
       if (breakdownWrapper) breakdownWrapper.classList.remove('hidden');
 
       if (state.currentMode === 'eating') {
-        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลากินข้าว (0 – 100 นาที)';
-        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 100 ที่ 3 นาฬิกา';
-        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–100m';
+        if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
+        if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_EATING_TIME} ที่ 3 นาฬิกา`;
+        if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
         if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
         if (dialFooterRight) dialFooterRight.textContent = 'จอดิจิตอลอยู่ใต้หน้าปัดเข็ม';
         if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลา การเคี้ยว 30 วิ และปรับเวลา';
@@ -2263,10 +2295,10 @@
         if (quickAdjustRow) {
           quickAdjustRow.classList.remove('hidden');
           quickAdjustRow.innerHTML = `
-            <button type="button" onclick="adjustElapsedMs('eating', -300000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-5 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('eating', -60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-1 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('eating', 60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+1 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('eating', 300000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+5 นาที</button>
+            <button type="button" onclick="adjustElapsedMs('eating', -300000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-5 M.</button>
+            <button type="button" onclick="adjustElapsedMs('eating', -60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-1 M.</button>
+            <button type="button" onclick="adjustElapsedMs('eating', 60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+1 M.</button>
+            <button type="button" onclick="adjustElapsedMs('eating', 300000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+5 M.</button>
           `;
         }
 
@@ -2286,9 +2318,9 @@
         }
 
       } else if (state.currentMode === 'postmeal') {
-        if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลาหลังกินข้าว (0 – 16 ชั่วโมง)';
-        if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 16 ที่ 3 นาฬิกา';
-        if (dialBadge) dialBadge.textContent = 'GAUGE • 0–16h';
+        if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
+        if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_POSTMEAL_TIME_HOURS} ที่ 3 นาฬิกา`;
+        if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
         if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
         if (dialFooterRight) dialFooterRight.textContent = 'จอดิจิตอลอยู่ใต้หน้าปัดเข็ม';
         if (controlsSub) controlsSub.textContent = 'ปุ่มเริ่ม/หยุด รีเซ็ต และปรับเวลาหลังกินข้าว';
@@ -2308,10 +2340,11 @@
         if (quickAdjustRow) {
           quickAdjustRow.classList.remove('hidden');
           quickAdjustRow.innerHTML = `
-            <button type="button" onclick="adjustElapsedMs('postmeal', -1800000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-30 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('postmeal', -600000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-10 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('postmeal', 600000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+10 นาที</button>
-            <button type="button" onclick="adjustElapsedMs('postmeal', 1800000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+30 นาที</button>
+            <button type="button" onclick="adjustElapsedMs('postmeal', -1800000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-30 M.</button>
+            <button type="button" onclick="adjustElapsedMs('postmeal', -600000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-10 M.</button>
+            <button type="button" onclick="adjustElapsedMs('postmeal', 600000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+10 M.</button>
+            <button type="button" onclick="adjustElapsedMs('postmeal', 1800000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+30 M.</button>
+            
           `;
         }
 
@@ -2331,7 +2364,7 @@
         }
 
       } else if (state.currentMode === 'clock24') {
-        if (dialTitle) dialTitle.textContent = 'มาตรวัดนาฬิกาปกติ 24 ชั่วโมง (ช่วงมื้ออาหาร)';
+        if (dialTitle) dialTitle.textContent = `มาตรวัดนาฬิกาปกติ 24 ชั่วโมง (ช่วงมื้ออาหาร)`;
         if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 360° แสดงเวลา 24 ชั่วโมงและแถบสีแนะนำการกิน';
         if (dialBadge) dialBadge.textContent = 'GAUGE • 24H';
         if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive 24H Cluster)';
@@ -2440,10 +2473,10 @@
         if (quickAdjustRow) {
           quickAdjustRow.classList.remove('hidden');
           quickAdjustRow.innerHTML = `
-            <button type="button" onclick="adjustCountdownDurationMs(-60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-1 นาที</button>
-            <button type="button" onclick="adjustCountdownDurationMs(-10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">-10 วิ</button>
-            <button type="button" onclick="adjustCountdownDurationMs(10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+10 วิ</button>
-            <button type="button" onclick="adjustCountdownDurationMs(60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer">+1 นาที</button>
+            <button type="button" onclick="adjustCountdownDurationMs(-60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-1 M.</button>
+            <button type="button" onclick="adjustCountdownDurationMs(-10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">-10 S.</button>
+            <button type="button" onclick="adjustCountdownDurationMs(10000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+10 S.</button>
+            <button type="button" onclick="adjustCountdownDurationMs(60000)" class="py-2 px-2 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'alarm clock'; font-size: 24px;">+1 M.</button>
           `;
         }
 
@@ -2472,6 +2505,8 @@
       const h = Math.floor(totalSec / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
+      // set number digital fonts to alarm clock fonts
+
       if (h > 0) {
         return `${formatTwoDigits(h)}:${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
       }
@@ -2636,7 +2671,7 @@
 
     function adjustElapsedMs(key, deltaMs) {
       if (key !== 'eating' && key !== 'postmeal') return;
-      const maxMs = key === 'eating' ? 100 * 60000 : 16 * 3600000;
+      const maxMs = key === 'eating' ? MAX_EATING_TIME * 60000 : MAX_POSTMEAL_TIME_HOURS * 3600000;
       const currentMs = getElapsedMs(key);
       const nextMs = Math.max(0, Math.min(maxMs, currentMs + Number(deltaMs || 0)));
 
