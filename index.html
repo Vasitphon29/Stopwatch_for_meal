@@ -738,7 +738,7 @@
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
     const MAX_EATING_TIME = 120; // 60 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
-
+    const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
@@ -1931,7 +1931,7 @@
       `;
     }
 
-    function buildSegmentedArcHTML(cx, cy, radius, startDeg, sweepDeg, totalSegments = 72) {
+    function buildSegmentedArcHTML(cx, cy, radius, startDeg, sweepDeg, totalSegments = MAX_POWER_SCALE_SEGMENTS) {
       let segs = '';
       const stepDeg = sweepDeg / totalSegments;
       const gapDeg = Math.min(1.4, stepDeg * 0.28);
@@ -2001,7 +2001,7 @@
     // =========================================================================
     // 9. ANALOG DIAL BUILDER & REAL-TIME UPDATER
     // =========================================================================
-    const BAR_TOTAL_SEGMENTS = 72;
+    const BAR_TOTAL_SEGMENTS = MAX_POWER_SCALE_SEGMENTS;
 
     function buildDialStaticSVG() {
       try {
@@ -2207,7 +2207,7 @@
                 html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="3.5" stroke-opacity="0.85" stroke-linecap="butt" />`;
               }
             });
-            html += buildSegmentedArcHTML(cx, cy, trackR - 2, startBaseDeg, 360, 72);
+            html += buildSegmentedArcHTML(cx, cy, trackR - 2, startBaseDeg, 360, MAX_POWER_SCALE_SEGMENTS);
           } else {
             CLOCK24_ZONES.forEach(z => {
               const a1 = startBaseDeg + (z.startHour / 24) * 360;
