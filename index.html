@@ -65,8 +65,8 @@
     /* Digital Clock Display Box directly underneath the Analog Dial */
     .dial-digital-box {
       width: 100%;
-      max-width: 460px;
-      height: clamp(4.75rem, 11vw, 6.25rem);
+      max-width: 100%;
+      height: clamp(4.75rem, 6vw, 8.25rem);
       margin: 0.75rem auto 0 auto;
       display: flex;
       align-items: center;
@@ -105,21 +105,21 @@
     .font-seg-digital7-mono {
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace !important;
       font-style: normal !important;
-      font-size: 55px !important;
+      font-size: 58px !important;
       letter-spacing: 0.02em;
       padding-right: 0px;
     }
     .font-seg-digit {
       font-family: 'Digit', 'alarm clock','Digital-7 Mono', monospace !important;
       font-style: normal !important;
-      font-size: 55px !important;
+      font-size: 53px !important;
       letter-spacing: 0.05em;
       padding-right: 12px;
     }
     .font-seg-alarm {
       font-family: 'alarm clock', 'Digital-7 Mono Custom', 'DSEG7-Classic', monospace !important;
       font-style: normal !important;
-      font-size: 55px !important;
+      font-size: 57px !important;
       letter-spacing: 0.02em;
       padding-right: 0px;
     }
@@ -157,14 +157,14 @@
     .font-seg-register {
       font-family: 'Register', 'Russo One', 'Rajdhani', 'Titillium Web', sans-serif !important;
       font-style: normal !important;
-      font-size: 50px !important;
+      font-size: 45px !important;
       letter-spacing: -0.02em;
       padding-right: 0px;
     }
     .font-seg-taxi-meter {
       font-family: 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
       font-style: normal !important;
-      font-size: 65px !important;
+      font-size: 67px !important;
       letter-spacing: 0.015em;
       padding-right: 0px;
     }
@@ -729,7 +729,7 @@
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
     const MAX_EATING_TIME = 120; // 60 minutes
-    const MAX_POSTMEAL_TIME_HOURS = 16; // 16 hours
+    const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
 
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
@@ -884,7 +884,7 @@
       },
       race: {
         family: "'Race Sport Free Custom', 'Race Sport Free', 'Russo One', 'Orbitron', sans-serif",
-        scale: 0.91,
+        scale: 0.95,
         weight: '400'
       },
       exo: {
@@ -1847,7 +1847,7 @@
           <g id="${idPrefix}" filter="url(#needleShadow)">
             <line x1="${-tailLength}" y1="0" x2="${length}" y2="0" stroke="${colorHex}" stroke-width="2.5" stroke-linecap="round" />
             <polygon id="${idPrefix}-blade" points="0,-${baseHalfWidth * 0.9} ${length},0 0,${baseHalfWidth * 0.9}" fill="${colorHex}" fill-opacity="0.85" />
-            <circle cx="${length - 12}" cy="0" r="2.5" fill="#ffffff" />
+           
           </g>
         `;
       }
@@ -1923,7 +1923,7 @@
       `;
     }
 
-    function buildSegmentedArcHTML(cx, cy, radius, startDeg, sweepDeg, totalSegments = 48) {
+    function buildSegmentedArcHTML(cx, cy, radius, startDeg, sweepDeg, totalSegments = 72) {
       let segs = '';
       const stepDeg = sweepDeg / totalSegments;
       const gapDeg = Math.min(1.4, stepDeg * 0.28);
@@ -1993,7 +1993,7 @@
     // =========================================================================
     // 9. ANALOG DIAL BUILDER & REAL-TIME UPDATER
     // =========================================================================
-    const BAR_TOTAL_SEGMENTS = 48;
+    const BAR_TOTAL_SEGMENTS = 72;
 
     function buildDialStaticSVG() {
       try {
@@ -2120,7 +2120,7 @@
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
-            const isMajor = isEating ? (i % 10 === 0) : (i % 8 === 0);
+            const isMajor = isEating ? (i % 10 === 0) : (i % 4 === 0);
             const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 4 === 0 && !isMajor);
 
             if (style === 'minimal' && !isMajor && !isMid) continue;
