@@ -2207,7 +2207,7 @@
                 html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="3.5" stroke-opacity="0.85" stroke-linecap="butt" />`;
               }
             });
-            html += buildSegmentedArcHTML(cx, cy, trackR - 2, startBaseDeg, 360, 48);
+            html += buildSegmentedArcHTML(cx, cy, trackR - 2, startBaseDeg, 360, 72);
           } else {
             CLOCK24_ZONES.forEach(z => {
               const a1 = startBaseDeg + (z.startHour / 24) * 360;
