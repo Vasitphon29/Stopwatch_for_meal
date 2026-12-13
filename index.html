@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=WDXL+Lubrifont+SC&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/gill-sans-2" />
   <style>
     * {
       box-sizing: border-box;
@@ -67,7 +68,7 @@
     }
 
     .pure-digital-digits.wide-digits {
-      font-size: clamp(3.15rem, 6.0vw, 5.95rem);
+      font-size: clamp(3.15rem, 5.8vw, 5.95rem);
       font-style: normal;
       letter-spacing: 0.02em;
     }
@@ -75,8 +76,8 @@
     .exo-dial-text,
     .exo-dial-subtext,
     .chrono-dial-text {
-      font-family: "Titillium Web", "Exo 2", "Prompt", sans-serif;
-      font-weight: 600;
+      font-family: "Gill Sans","Titillium Web", "Exo 2", "Prompt", sans-serif;
+      font-weight: 500;
       font-style: normal;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
@@ -1618,7 +1619,7 @@
 
         html += `
           <text x="${cx}" y="${cy - 42}" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
-          <text id="clock24-date-svg" x="${cx}" y="${cy + 58}" fill="#38bdf8" font-size="18.5" font-weight="400" text-anchor="middle" class="digital-progress"></text>
+          <text id="clock24-date-svg" x="${cx}" y="${cy + 58}" fill="#38bdf8" font-size="25.5" font-weight="400" text-anchor="middle" class="digital-progress"></text>
           <g id="clock24-hour-group" transform="translate(${cx}, ${cy}) rotate(270)">
             ${createAutomotiveNeedleSVG('clock24-hour-needle', 140, 20, 4.8, '#22c55e')}
           </g>
