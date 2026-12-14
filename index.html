@@ -758,7 +758,7 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 60; // 60 minutes
+    const MAX_EATING_TIME = 90; // 90 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
@@ -2244,7 +2244,7 @@
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
-            const isMajor = isEating ? (i % 5 === 0) : (i % 4 === 0);
+            const isMajor = isEating ? (i % 10 === 0) : (i % 4 === 0);
             const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 4 === 0 && !isMajor);
 
             if (style === 'minimal' && !isMajor && !isMid) continue;
