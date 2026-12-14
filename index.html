@@ -23,6 +23,8 @@
   <link href="https://fonts.cdnfonts.com/css/register" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/dseg14-classic" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/taxi-meter" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap" rel="stylesheet">
   <style>
     /* Explicit @font-face declarations with safe multi-source fallbacks */
     @font-face {
@@ -60,7 +62,7 @@
     }
 
     body {
-      font-family: 'Prompt', 'Noto Sans Thai', 'Exo 2', sans-serif;
+      font-family: "Kanit",'Prompt', 'Noto Sans Thai', 'Exo 2', sans-serif;
       background-color: #000000;
       color: #f8fafc;
       min-height: 100vh;
@@ -176,6 +178,21 @@
       letter-spacing: 0.015em;
       padding-right: 0px;
     }
+    .font-seg-kanit {
+      font-family: 'Kanit','Digital-7 Mono', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
+      font-style: normal !important;
+      font-size: 55px !important;
+      letter-spacing: 0.015em;
+      padding-right: 0px;
+    }
+    .font-seg-cascadia-code {
+      font-family: 'Cascadia Code','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
+      font-style: normal !important;
+      font-size: 55px !important;
+      letter-spacing: 0.015em;
+      padding-right: 0px;
+    }
+
 
     .exo-dial-text,
     .exo-dial-subtext,
@@ -420,6 +437,9 @@
               <option value="sharetech">8. Share Tech Mono</option>
               <option value="register">9. Register</option>
               <option value="taxi_meter">10. Taxi Meter</option>
+              <option value="kanit">11. Kanit</option>
+              <option value="cascadia_code">12. Cascadia Code</option>
+
             </select>
           </div>
 
@@ -437,6 +457,8 @@
               <option value="chakra">6. Chakra Petch</option>
               <option value="rajdhani">7. Rajdhani</option>
               <option value="prompt">8. Prompt</option>
+              <option value="kanit">9. Kanit</option>
+              <option value="cascadia_code">10. Cascadia Code</option>
             </select>
           </div>
         </div>
@@ -813,7 +835,22 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72
-      }
+      },
+      kanit: {
+        className: 'font-seg-kanit',
+        svgFamily: "'Kanit','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
+      },
+      cascadia_code: {
+        className: 'font-seg-cascadia-code',
+        svgFamily: "'Cascadia Code','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
+      },
+
     };
     
     //Date fonts
@@ -880,6 +917,20 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72
+      },
+      kanit: {
+        className: 'font-seg-kanit',
+        svgFamily: "Kanit",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
+      },
+      cascadia_code: {
+        className: 'font-seg-cascadia-code',
+        svgFamily: "Cascadia-Code",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
       }
     };
 
@@ -924,7 +975,19 @@
         family: "'Prompt', 'Noto Sans Thai', sans-serif",
         scale: 0.95,
         weight: '500'
+      },
+      kanit: {
+        family: "'Kanit', sans-serif",
+        scale: 1.15,
+        weight: '400'
+      },
+      cascadia_code: {
+        family: "'Cascadia Code','Kanit', sans-serif",
+        scale: 1.05,
+        weight: '400'
       }
+      
+
     };
     
 
@@ -2216,8 +2279,8 @@
                 ${createAutomotiveNeedleSVG('auto-main-needle', 180, 26, 4.4, '#ef4444', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
-              <circle id="gauge-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#ef4444" />
+              <circle cx="${cx}" cy="${cy}" r="5.5" fill="#090d16" stroke="#334155" stroke-width="1" />
+              <circle id="gauge-hub-led" cx="${cx}" cy="${cy}" r="0" fill="#ef4444" />
             `;
           }
 
