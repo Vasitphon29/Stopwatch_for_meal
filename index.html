@@ -758,7 +758,7 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 100; // 90 minutes
+    const MAX_EATING_TIME = 120; // 120 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
@@ -847,8 +847,8 @@
         className: 'font-seg-cascadia-code',
         svgFamily: "'Cascadia Code','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
-        widthFactor: 0.55,
-        svgHudScale: 0.57
+        widthFactor: 0.70,
+        svgHudScale: 0.72
       },
 
     };
@@ -929,8 +929,8 @@
         className: 'font-seg-cascadia-code',
         svgFamily: "Cascadia-Code",
         svgStyle: 'normal',
-        widthFactor: 0.70,
-        svgHudScale: 0.72
+        widthFactor: 0.50,
+        svgHudScale: 0.52
       }
     };
 
@@ -2260,13 +2260,13 @@
             if (isMajor) {
               const labelNum = Math.round(val);
               const pText = polarToCartesian(cx, cy, isEating ? 136 : 133, deg);
-              const majorSize = fSize(isEating ? 21.5 : 23.5);
+              const majorSize = fSize(isEating ? 22.5 : 23.5);
               
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
             } else if (isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(15)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(11.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             } else if (!isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
