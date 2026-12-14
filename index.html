@@ -758,7 +758,7 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 120; // 60 minutes
+    const MAX_EATING_TIME = 120; // 120 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
@@ -1059,45 +1059,69 @@
         badgeBorder: 'border-sky-500/40',
         cardBorder: 'border-sky-500/50',
         label: 'สีฟ้า'
-      },
-      indigo: {
-        hex: '#818cf8',
-        badgeBg: 'bg-indigo-500/20',
-        badgeText: 'text-indigo-300',
-        badgeBorder: 'border-indigo-500/40',
-        cardBorder: 'border-indigo-500/50',
-        label: 'โครโนกราฟ'
+      }
+      ,
+      darkblue: {
+        hex: '#0201f8',
+        badgeBg: 'bg-blue-500/20',
+        badgeText: 'text-blue-300',
+        badgeBorder: 'border-blue-500/40',
+        cardBorder: 'border-blue-500/50',
+        label: 'สีน้ำเงิน'
+      }
+      ,
+      purple: {
+        hex: '#e437f8',
+        badgeBg: 'bg-purple-500/20',
+        badgeText: 'text-purple-300',
+        badgeBorder: 'border-purple-500/40',
+        cardBorder: 'border-purple-500/50',
+        label: 'สีม่วง'
       }
     };
 
     const EATING_ZONES = [
       {
-        start: 0, end: 15, color: 'red', icon: '🛑',
-        statusText: 'สีแดง • ห้าม / เร็วเกินไป',
-        rangeText: '0 – 15 นาที',
+        start: 0, end: 10, color: 'red', icon: '🛑',
+        statusText: 'สีแดง • กินเร็วเกินไป',
+        rangeText: '0 – 10 นาที',
         heading: 'กินเร็วเกินไป สมองยังไม่รับรู้ความอิ่ม',
         description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดี'
       },
       {
-        start: 15, end: 20, color: 'yellow', icon: '⚠️',
-        statusText: 'สีเหลือง • ไม่แนะนำ',
-        rangeText: '15 – 20 นาที',
+        start: 10, end: 15, color: 'yellow', icon: '⚠️',
+        statusText: 'สีเหลือง • ยังถือว่ากินเร็วอยู่',
+        rangeText: '10 –15 นาที',
         heading: 'ค่อนข้างเร็ว ควรชะลอจังหวะการเคี้ยว',
         description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิด'
       },
       {
-        start: 20, end: 30, color: 'green', icon: '✅',
-        statusText: 'สีเขียว • แนะนำ',
-        rangeText: '20 – 30 นาที',
+        start: 15, end: 20, color: 'green', icon: '✅',
+        statusText: 'สีเขียว • แนะนำสำหรับกรณีรีบ',
+        rangeText: '15 – 20 นาที',
         heading: 'ระยะเวลาที่ดี ร่างกายเริ่มส่งสัญญาณอิ่ม',
-        description: 'เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดี'
+        description: 'เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดี เหมาะสำหรับกรณีที่ต้องรีบ'
       },
       {
-        start: 30, end: MAX_EATING_TIME, color: 'blue', icon: '💎',
-        statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: `30 - ${MAX_EATING_TIME} นาที`,
+        start: 20, end: 30, color: 'blue', icon: '💎',
+        statusText: 'สีฟ้า • ดีที่สุดสำหรับมื้อปกติ',
+        rangeText: `20 - 30 นาที`,
         heading: 'เวลาทองของการกิน (Optimal Eating Window)',
         description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
+      },
+      {
+        start: 30, end: 60, color: 'darkblue', icon: '👌',
+        statusText: 'สีน้ำเงิน • ยังโอเค',
+        rangeText: `30 - 60 นาที`,
+        heading: 'ยังโอเคสำหรับมื้อกินเลี้ยงฉลองต่างๆ หรือ มื้อที่มีปริมาณอาหารเยอะ',
+        description: 'ยังกินต่อได้กรณีกินเลี้ยงฉลอง หรือ ปริมาณอาหารเยอะ หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
+      },
+      {
+        start: 60, end: MAX_EATING_TIME, color: 'purple', icon: '✋',
+        statusText: 'สีม่วง • อิ่มแล้วนานเกิน',
+        rangeText: `60 – ${MAX_EATING_TIME} นาที`,
+        heading: 'ร่างกายเริ่มอิ่มแล้ว ยกเว้นกรณีเหมาะสำหรับกินเป็นบุฟเฟต์',
+        description: 'หากร่างกายบอกว่าอิ่มแล้ว แนะนำว่าให้หยุดกิน เก็บจาน และพักกระเพาะอาหาร ยกเว้นกรณีกินที่เป็นบุฟเฟต์และยังไม่อิ่ม'
       },
     ];
 
@@ -3158,6 +3182,8 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span><span>สีน้ำเงิน: ยังโอเค</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง: นานเกิน เหมาะสำหรับบุฟเฟต์</span></div>
             `;
           }
 
