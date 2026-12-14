@@ -2260,7 +2260,7 @@
             if (isMajor) {
               const labelNum = Math.round(val);
               const pText = polarToCartesian(cx, cy, isEating ? 136 : 133, deg);
-              const majorSize = fSize(isEating ? 22.5 : 23.5);
+              const majorSize = fSize(isEating ? 20.5 : 24.5);
               
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
             } else if (isEating && isMid && style !== 'minimal') {
