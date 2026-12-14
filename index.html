@@ -758,7 +758,7 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 90; // 90 minutes
+    const MAX_EATING_TIME = 100; // 100 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
@@ -2265,7 +2265,7 @@
             } else if (isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(11)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(15)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             } else if (!isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
