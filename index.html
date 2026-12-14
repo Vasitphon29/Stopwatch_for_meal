@@ -758,7 +758,7 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 100; // 100 minutes
+    const MAX_EATING_TIME = 60; // 60 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
@@ -1110,16 +1110,16 @@
         description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
       },
       {
-        start: 30, end: 60, color: 'darkblue', icon: '👌',
+        start: 30, end: 45, color: 'darkblue', icon: '👌',
         statusText: 'สีน้ำเงินอ่อน • ยังโอเค',
-        rangeText: `30 - 60 นาที`,
+        rangeText: `30 - 45 นาที`,
         heading: 'ยังโอเคสำหรับมื้อกินเลี้ยงฉลองต่างๆ หรือ มื้อที่มีปริมาณอาหารเยอะ',
         description: 'ยังกินต่อได้กรณีกินเลี้ยงฉลอง หรือ ปริมาณอาหารเยอะ หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
       },
       {
-        start: 60, end: MAX_EATING_TIME, color: 'purple', icon: '✋',
+        start: 45, end: MAX_EATING_TIME, color: 'purple', icon: '✋',
         statusText: 'สีม่วง • อิ่มแล้วนานเกิน',
-        rangeText: `60 – ${MAX_EATING_TIME} นาที`,
+        rangeText: `45 – ${MAX_EATING_TIME} นาที`,
         heading: 'ร่างกายเริ่มอิ่มแล้ว ยกเว้นกรณีเหมาะสำหรับกินเป็นบุฟเฟต์',
         description: 'หากร่างกายบอกว่าอิ่มแล้ว แนะนำว่าให้หยุดกิน เก็บจาน และพักกระเพาะอาหาร ยกเว้นกรณีกินที่เป็นบุฟเฟต์และยังไม่อิ่ม'
       },
@@ -2244,7 +2244,7 @@
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
-            const isMajor = isEating ? (i % 10 === 0) : (i % 4 === 0);
+            const isMajor = isEating ? (i % 5 === 0) : (i % 4 === 0);
             const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 4 === 0 && !isMajor);
 
             if (style === 'minimal' && !isMajor && !isMid) continue;
