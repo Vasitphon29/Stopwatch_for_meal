@@ -2,9 +2,9 @@
 <html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="black" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no", viewport-fit=cover />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>นาฬิกาโภชนาการและการย่อยอาหาร (Meal, Digestion & Utility Cluster)</title>
 
   <!-- Tailwind CSS -->
@@ -23,7 +23,6 @@
   <link href="https://fonts.cdnfonts.com/css/register" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/dseg14-classic" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/taxi-meter" rel="stylesheet">
-
   <style>
     /* Explicit @font-face declarations with safe multi-source fallbacks */
     @font-face {
@@ -54,6 +53,7 @@
     }
 
     html, body {
+      
       max-width: 100%;
       max-height: 100%;
       overflow-x: hidden;
@@ -71,7 +71,7 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      max-height: 100%;
+      max-height: 100%; 
       margin: 0.75rem auto 0 auto;
       display: flex;
       align-items: center;
@@ -106,7 +106,7 @@
       transition: color 0.2s ease, text-shadow 0.2s ease;
     }
 
-    /* 10 Digital Font Classes */
+    /* 8 Digital Font Classes */
     .font-seg-digital7-mono {
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace !important;
       font-style: normal !important;
@@ -115,7 +115,7 @@
       padding-right: 0px;
     }
     .font-seg-digit {
-      font-family: 'Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
+      font-family: 'Digit', 'alarm clock','Digital-7 Mono', monospace !important;
       font-style: normal !important;
       font-size: 58px !important;
       letter-spacing: 0.05em;
@@ -191,6 +191,7 @@
     }
 
     .digital-progress {
+
       font-style: normal;
       letter-spacing: 0.02em;
     }
@@ -280,70 +281,8 @@
 
   <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6">
 
-    <!-- Top Header, Account/Cloud Sync Bar & 6-Mode Switcher -->
-    <header class="bg-slate-900/90 backdrop-blur-md border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col gap-3.5">
-
-      <!-- Cloud Account & Multi-Device Sync Bar -->
-      <div class="w-full bg-slate-950/75 border border-slate-800/90 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <!-- Sync Status Pill -->
-          <div id="sync-status-pill" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-medium text-slate-300 shrink-0">
-            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="sync-status-text">ออฟไลน์ / บันทึกในเครื่อง</span>
-          </div>
-
-          <!-- Logged-in Account Info -->
-          <div id="account-user-info" class="hidden items-center gap-2 min-w-0">
-            <div id="account-avatar" class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center text-xs font-bold shrink-0">
-              U
-            </div>
-            <span id="account-display-name" class="text-xs font-medium text-slate-200 truncate max-w-[180px] sm:max-w-[260px]">
-              บัญชีผู้ใช้
-            </span>
-          </div>
-        </div>
-
-        <!-- Account Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <!-- Logged Out Controls -->
-          <div id="auth-logged-out-actions" class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="signInWithGoogleAccount()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-900 shadow transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.685h6.445c-.28 1.495-1.125 2.765-2.395 3.615v3.005h3.875c2.265-2.085 3.565-5.16 3.565-8.83z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-3.005c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.1C3.255 21.31 7.31 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.285 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29v-3.1H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.1z"/>
-                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.1c.945-2.835 3.59-4.96 6.715-4.96z"/>
-              </svg>
-              <span>เข้าสู่ระบบด้วย Google</span>
-            </button>
-
-            <button type="button" onclick="openEmailAuthModal('login')"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/40 transition cursor-pointer">
-              <span>✉️</span>
-              <span>อีเมล / รหัสผ่าน</span>
-            </button>
-          </div>
-
-          <!-- Logged In Controls -->
-          <div id="auth-logged-in-actions" class="hidden items-center gap-2">
-            <button type="button" onclick="forceSyncNow()"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 transition cursor-pointer"
-              title="ซิงค์ข้อมูลขึ้นคลาวด์ทันที">
-              <span>🔄</span>
-              <span>ซิงค์ทันที</span>
-            </button>
-
-            <button type="button" onclick="signOutAccount()"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer">
-              <span>🚪</span>
-              <span>ออกจากระบบ</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Title & Sound Toggles -->
+    <!-- Top Header & 6-Mode Switcher -->
+    <header class="bg-slate-900/90 backdrop-blur-md border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <div class="flex items-center gap-2.5">
@@ -390,7 +329,7 @@
       </div>
 
       <!-- 6 Mode Navigation Tabs -->
-      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-1" aria-label="เลือกโหมดการทำงาน">
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-4" aria-label="เลือกโหมดการทำงาน">
         <button type="button" id="tab-eating" onclick="switchMode('eating')"
           class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>🍽️</span>
@@ -750,7 +689,7 @@
 
         <div class="w-full pt-3 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
           <span>แผงปุ่มควบคุม (Controls)</span>
-          <span class="text-slate-500">ซิงค์ข้อมูลข้ามอุปกรณ์แบบเรียลไทม์</span>
+          <span class="text-slate-500">จอดิจิตอลอยู่ใต้หน้าปัดเข็ม</span>
         </div>
       </section>
 
@@ -792,109 +731,18 @@
     </main>
   </div>
 
-  <!-- Email/Password Auth Modal -->
-  <div id="email-auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-700/90 rounded-3xl p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <h3 id="auth-modal-title" class="text-lg font-bold text-white">เข้าสู่ระบบเพื่อซิงค์ข้อมูลข้ามอุปกรณ์</h3>
-        <button type="button" onclick="closeEmailAuthModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-400">
-        ใช้บัญชีเดียวกันบนมือถือ แท็บเล็ต และคอมพิวเตอร์ เพื่อซิงค์เวลาการกินข้าว เวลาหลังกินข้าว และตัวช่วยเคี้ยวแบบเรียลไทม์
-      </p>
-
-      <!-- Tabs: Login / Register -->
-      <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
-        <button type="button" id="auth-tab-login" onclick="setEmailAuthMode('login')"
-          class="py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
-          เข้าสู่ระบบ
-        </button>
-        <button type="button" id="auth-tab-register" onclick="setEmailAuthMode('register')"
-          class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-          สมัครสมาชิกใหม่
-        </button>
-      </div>
-
-      <form id="email-auth-form" onsubmit="handleEmailAuthSubmit(event)" class="flex flex-col gap-3">
-        <div>
-          <label for="auth-email-input" class="block text-xs text-slate-300 mb-1">อีเมล (Email)</label>
-          <input type="email" id="auth-email-input" required placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
-        </div>
-
-        <div>
-          <label for="auth-password-input" class="block text-xs text-slate-300 mb-1">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
-          <input type="password" id="auth-password-input" required minlength="6" placeholder="••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
-        </div>
-
-        <div id="auth-modal-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/40 rounded-xl px-3 py-2"></div>
-
-        <button type="submit" id="auth-submit-btn"
-          class="w-full py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition cursor-pointer mt-1">
-          เข้าสู่ระบบ
-        </button>
-      </form>
-
-      <div class="relative flex items-center py-1">
-        <div class="flex-grow border-t border-slate-800"></div>
-        <span class="flex-shrink mx-3 text-xs text-slate-500">หรือ</span>
-        <div class="flex-grow border-t border-slate-800"></div>
-      </div>
-
-      <button type="button" onclick="signInWithGoogleAccount()"
-        class="w-full py-2.5 px-4 rounded-xl font-semibold text-xs bg-white hover:bg-slate-100 text-slate-900 flex items-center justify-center gap-2 transition cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.685h6.445c-.28 1.495-1.125 2.765-2.395 3.615v3.005h3.875c2.265-2.085 3.565-5.16 3.565-8.83z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-3.005c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.1C3.255 21.31 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.285 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29v-3.1H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.1z"/>
-          <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.1c.945-2.835 3.59-4.96 6.715-4.96z"/>
-        </svg>
-        <span>ดำเนินการต่อด้วยบัญชี Google</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Notification Banner (Replaces alert) -->
-  <div id="toast-banner" class="hidden fixed bottom-4 right-4 z-50 max-w-sm bg-slate-900/95 border border-sky-400/50 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm flex items-center gap-2.5">
-    <span id="toast-icon">☁️</span>
-    <span id="toast-message">ข้อความแจ้งเตือน</span>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signInWithCustomToken,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     // =========================================================================
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 120; // 120 minutes
+    const MAX_EATING_TIME = 120; // 60 minutes
     const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
-    const MAX_POWER_SCALE_SEGMENTS = 360;
+    const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
-    // 10 Digital Fonts
+    // 8 Digital Fonts (including Digital-7 Mono upright and italic)
     const VALID_DIGITAL_FONTS = {
       digital7_mono: {
         className: 'font-seg-digital7-mono',
@@ -967,8 +815,75 @@
         svgHudScale: 0.72
       }
     };
+    
+    //Date fonts
+    const DateFonts = {
+      digital7_mono: {
+        className: 'font-seg-digital7-mono',
+        svgFamily: "Digital-7 Mono",
+        svgStyle: 'normal',
+        widthFactor: 1.02,
+        svgHudScale: 1.00
+      },
+      digit: {
+        className: 'font-seg-digit',
+        svgFamily: "Digit",
+        svgStyle: 'normal',
+        widthFactor: 0.95,
+        svgHudScale: 0.99
+      },
+      alarm: {
+        className: 'font-seg-alarm',
+        svgFamily: "alarm clock",
+        svgStyle: 'normal',
+        widthFactor: 1.00,
+        svgHudScale: 1.00
+      },
+      dseg7_classic: {
+        className: 'font-seg-dseg7-classic',
+        svgFamily: "DSEG7-Classic",
+        svgStyle: 'normal',
+        widthFactor: 0.74,
+        svgHudScale: 0.75
+      },
+      dseg7_modern: {
+        className: 'font-seg-dseg7-modern',
+        svgFamily: "DSEG7-Modern",
+        svgStyle: 'normal',
+        widthFactor: 0.74,
+        svgHudScale: 0.75
+      },
+      dseg14: {
+        className: 'font-seg-dseg14',
+        svgFamily: "DSEG14-Classic",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
+      },
+      orbitron: {
+        className: 'font-seg-orbitron',
+        svgFamily: "Orbitron",
+        svgStyle: 'normal',
+        widthFactor: 0.76,
+        svgHudScale: 0.78
+      },
+      sharetech: {
+        className: 'font-seg-sharetech',
+        svgFamily: "Share Tech Mono",
+        svgStyle: 'normal',
+        widthFactor: 0.88,
+        svgHudScale: 0.90
+      },
+      taxi_meter: {
+        className: 'font-seg-taxi-meter',
+        svgFamily: "Taxi Meter",
+        svgStyle: 'normal',
+        widthFactor: 0.70,
+        svgHudScale: 0.72
+      }
+    };
 
-    // 8 Dial Scale Fonts
+    // 8 Dial Scale Fonts (including Gill Sans and Race Sport Free)
     const VALID_DIAL_FONTS = {
       gill: {
         family: "'Gill Sans', 'Gill Sans 2', 'Titillium Web', 'Exo 2', 'Prompt', sans-serif",
@@ -1011,6 +926,7 @@
         weight: '500'
       }
     };
+    
 
     function safeLoadState() {
       try {
@@ -1119,7 +1035,7 @@
         rangeText: `30 - ${MAX_EATING_TIME} นาที`,
         heading: 'เวลาทองของการกิน (Optimal Eating Window)',
         description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
-      }
+      },
     ];
 
     const POSTMEAL_ZONES = [
@@ -1154,28 +1070,28 @@
       {
         start: 4, end: 12, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: '4 – 12 ชั่วโมงหลังกิน',
+        rangeText: `4 – 12 ชั่วโมงหลังกิน`,
         heading: 'ดีที่สุดสำหรับการเข้านอนและออกกำลังกายเต็มที่',
         description: 'กระเพาะอาหารย่อยอาหารเสร็จสมบูรณ์และว่างลงอย่างเหมาะสม ปลอดภัยจากกรดไหลย้อน หลับสนิท หรือพร้อมสำหรับการออกกำลังกายเต็มรูปแบบ'
       },
       {
         start: 12, end: 14, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำให้กิน',
-        rangeText: '12 – 14 ชั่วโมงหลังกิน',
+        rangeText: `12 – 14 ชั่วโมงหลังกิน`,
         heading: 'ช่วงที่ตื่นตัวและเริ่มหิวอีกครั้ง ถ้านอนมาทั้งคืนควรทานมื้อเช้าถ้าหิว',
         description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและเริ่มกระตุ้นระบบย่อยอาหารอีกครั้ง หากตื่นนอนแล้วรู้สึกหิวสามารถทานมื้อเช้าได้ แต่ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัด'
       },
       {
         start: 14, end: 15, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • อาจจะแนะนำ',
-        rangeText: '14 – 15 ชั่วโมงหลังกิน',
+        rangeText: `14 – 15 ชั่วโมงหลังกิน`,
         heading: 'หากไม่ได้ทำ IF (Intermittent Fasting) และยังไม่ทานมื้อเช้า ควรเลือกอาหารที่ย่อยง่าย',
         description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและกระตุ้นระบบย่อยอาหารอีกครั้ง หากยังไม่ทานมื้อเช้าและรู้สึกหิว ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
       {
         start: 15, end: 16, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • ระวัง',
-        rangeText: '15 – 16 ชั่วโมงหลังกิน',
+        rangeText: `15 – 16 ชั่วโมงหลังกิน`,
         heading: 'ช่วงที่ร่างกายเริ่มหิวจัดและระบบย่อยอาหารเริ่มทำงานช้า',
         description: 'หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
@@ -1186,6 +1102,7 @@
         heading: 'หากไม่จำเป็นที่จะทำ IF (Intermittent Fasting) รีบกินมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู',
         description: 'ร่างกายเข้าสู่โหมดอดอาหาร (Fasting Mode) และระบบย่อยอาหารทำงานช้า หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรอดอาหารต่อไปจนกว่าจะถึงมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู'
       }
+
     ];
 
     const CLOCK24_ZONES = [
@@ -1255,14 +1172,13 @@
     ];
 
     // =========================================================================
-    // 3. STATE, FIREBASE AUTH & FIRESTORE REAL-TIME SYNC
+    // 3. STATE & PERSISTENCE
     // =========================================================================
     const CHEW_SECONDS = 30;
     const TEN_MIN_MS = 10 * 60 * 1000;
     const MAX_COUNTDOWN_MS = 99 * 3600000 + 59 * 60000 + 59000;
 
     const defaultState = {
-      updatedAt: 0,
       currentMode: 'eating',
       gaugeStyle: 'classic',
       digitalFont: 'digital7_mono',
@@ -1314,535 +1230,90 @@
 
     const state = JSON.parse(JSON.stringify(defaultState));
 
-    // Firebase Runtime Variables
-    let firebaseApp = null;
-    let firebaseAuth = null;
-    let firebaseDb = null;
-    let currentUser = null;
-    let firestoreUnsubscribe = null;
-    let isApplyingRemoteSnapshot = false;
-    let emailAuthMode = 'login';
-    let toastTimeoutId = null;
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-    function showToast(msg, icon = '☁️') {
-      try {
-        const banner = document.getElementById('toast-banner');
-        const iconEl = document.getElementById('toast-icon');
-        const msgEl = document.getElementById('toast-message');
-        if (!banner || !iconEl || !msgEl) return;
-
-        iconEl.textContent = icon;
-        msgEl.textContent = msg;
-        banner.classList.remove('hidden');
-
-        if (toastTimeoutId) clearTimeout(toastTimeoutId);
-        toastTimeoutId = setTimeout(() => {
-          banner.classList.add('hidden');
-        }, 3500);
-      } catch (_) {}
-    }
-
-    function updateCloudSyncStatus(statusType, customText = '') {
-      try {
-        const dot = document.getElementById('sync-status-dot');
-        const txt = document.getElementById('sync-status-text');
-        if (!dot || !txt) return;
-
-        if (statusType === 'synced') {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          txt.textContent = customText || 'ซิงค์คลาวด์แล้ว (เรียลไทม์)';
-        } else if (statusType === 'syncing') {
-          dot.className = 'w-2 h-2 rounded-full bg-sky-400 pulse-dot';
-          txt.textContent = customText || 'กำลังซิงค์...';
-        } else if (statusType === 'error') {
-          dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-          txt.textContent = customText || 'ซิงค์ขัดข้อง (บันทึกในเครื่อง)';
-        } else {
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          txt.textContent = customText || 'ออฟไลน์ / บันทึกในเครื่อง';
-        }
-      } catch (_) {}
-    }
-
-    function updateAccountHeaderUI(user) {
-      try {
-        const loggedOutBox = document.getElementById('auth-logged-out-actions');
-        const loggedInBox = document.getElementById('auth-logged-in-actions');
-        const userInfoBox = document.getElementById('account-user-info');
-        const avatarEl = document.getElementById('account-avatar');
-        const nameEl = document.getElementById('account-display-name');
-
-        if (user && !user.isAnonymous) {
-          if (loggedOutBox) loggedOutBox.classList.add('hidden');
-          if (loggedInBox) {
-            loggedInBox.classList.remove('hidden');
-            loggedInBox.classList.add('flex');
-          }
-          if (userInfoBox) {
-            userInfoBox.classList.remove('hidden');
-            userInfoBox.classList.add('flex');
-          }
-          const displayLabel = user.displayName || user.email || `UID: ${user.uid.slice(0, 8)}`;
-          if (nameEl) nameEl.textContent = displayLabel;
-          if (avatarEl) {
-            if (user.photoURL) {
-              avatarEl.innerHTML = `<img src="${user.photoURL}" alt="avatar" class="w-full h-full rounded-full object-cover" onerror="this.style.display='none'" />`;
-            } else {
-              avatarEl.textContent = (displayLabel.charAt(0) || 'U').toUpperCase();
-            }
-          }
-        } else {
-          if (loggedOutBox) loggedOutBox.classList.remove('hidden');
-          if (loggedInBox) {
-            loggedInBox.classList.add('hidden');
-            loggedInBox.classList.remove('flex');
-          }
-          if (userInfoBox) {
-            userInfoBox.classList.add('hidden');
-            userInfoBox.classList.remove('flex');
-          }
-          updateCloudSyncStatus('offline', 'ยังไม่ได้เข้าสู่ระบบ (บันทึกในเครื่อง)');
-        }
-      } catch (_) {}
-    }
-
-    function applyNormalizedDataToState(raw) {
-      if (!raw || typeof raw !== 'object') return;
-
-      if (typeof raw.updatedAt === 'number' && Number.isFinite(raw.updatedAt)) {
-        state.updatedAt = raw.updatedAt;
-      }
-      if (VALID_MODES.includes(raw.currentMode)) state.currentMode = raw.currentMode;
-      if (VALID_GAUGE_STYLES.includes(raw.gaugeStyle)) state.gaugeStyle = raw.gaugeStyle;
-      if (typeof raw.digitalFont === 'string' && VALID_DIGITAL_FONTS[raw.digitalFont]) {
-        state.digitalFont = raw.digitalFont;
-      }
-      if (typeof raw.dialFont === 'string' && VALID_DIAL_FONTS[raw.dialFont]) {
-        state.dialFont = raw.dialFont;
-      }
-
-      if (raw.sound && typeof raw.sound === 'object') {
-        state.sound.masterEnabled = raw.sound.masterEnabled !== false;
-        state.sound.tickEnabled = raw.sound.tickEnabled !== false;
-        state.sound.alertEnabled = raw.sound.alertEnabled !== false;
-      }
-
-      if (raw.eating && typeof raw.eating === 'object') {
-        state.eating.isRunning = Boolean(raw.eating.isRunning);
-        state.eating.accumulatedMs = clampFinite(raw.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
-        state.eating.startTimestamp = typeof raw.eating.startTimestamp === 'number' && Number.isFinite(raw.eating.startTimestamp)
-          ? raw.eating.startTimestamp : null;
-        state.eating.last10MinBlock = Math.max(0, Math.floor(clampFinite(raw.eating.last10MinBlock, 0, 1000000, 0)));
-      }
-
-      if (raw.postmeal && typeof raw.postmeal === 'object') {
-        state.postmeal.isRunning = Boolean(raw.postmeal.isRunning);
-        state.postmeal.accumulatedMs = clampFinite(raw.postmeal.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
-        state.postmeal.startTimestamp = typeof raw.postmeal.startTimestamp === 'number' && Number.isFinite(raw.postmeal.startTimestamp)
-          ? raw.postmeal.startTimestamp : null;
-      }
-
-      if (raw.stopwatch && typeof raw.stopwatch === 'object') {
-        state.stopwatch.isRunning = Boolean(raw.stopwatch.isRunning);
-        state.stopwatch.accumulatedMs = clampFinite(raw.stopwatch.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
-        state.stopwatch.startTimestamp = typeof raw.stopwatch.startTimestamp === 'number' && Number.isFinite(raw.stopwatch.startTimestamp)
-          ? raw.stopwatch.startTimestamp : null;
-        state.stopwatch.laps = Array.isArray(raw.stopwatch.laps)
-          ? raw.stopwatch.laps.map(n => clampFinite(n, 0, Number.MAX_SAFE_INTEGER, 0))
-          : [];
-      }
-
-      if (raw.countdown && typeof raw.countdown === 'object') {
-        state.countdown.isRunning = Boolean(raw.countdown.isRunning);
-        const dur = clampFinite(raw.countdown.durationMs, 1000, MAX_COUNTDOWN_MS, 300000);
-        state.countdown.durationMs = dur;
-        const rem = clampFinite(raw.countdown.remainingMs, 0, dur, dur);
-        state.countdown.remainingMs = rem;
-        state.countdown.endTimestamp = typeof raw.countdown.endTimestamp === 'number' && Number.isFinite(raw.countdown.endTimestamp)
-          ? raw.countdown.endTimestamp : null;
-        state.countdown.isCompleted = Boolean(raw.countdown.isCompleted);
-      }
-
-      if (raw.counter && typeof raw.counter === 'object') {
-        state.counter.count = Math.floor(clampFinite(raw.counter.count, -999999999, 999999999, 0));
-        const parsedGoal = Math.floor(clampFinite(raw.counter.goal, 1, 999999, 100));
-        state.counter.goal = parsedGoal > 0 ? parsedGoal : 100;
-        state.counter.label = typeof raw.counter.label === 'string' && raw.counter.label.trim()
-          ? raw.counter.label.trim().slice(0, 32)
-          : 'ตัวนับจำนวนทั่วไป';
-      }
-
-      if (raw.clock24 && typeof raw.clock24 === 'object') {
-        state.clock24.isSimulated = Boolean(raw.clock24.isSimulated);
-        state.clock24.simMinutes = Math.floor(clampFinite(raw.clock24.simMinutes, 0, 1439, 720));
-      }
-
-      if (raw.chew && typeof raw.chew === 'object') {
-        state.chew.biteCount = Math.floor(clampFinite(raw.chew.biteCount, 0, 99999, 0));
-        state.chew.biteStartMs = typeof raw.chew.biteStartMs === 'number' && Number.isFinite(raw.chew.biteStartMs)
-          ? raw.chew.biteStartMs : null;
-        state.chew.biteCompleted = Boolean(raw.chew.biteCompleted);
-      }
-    }
-
     function hydrateStateFromStorage() {
       const saved = safeLoadState();
       if (!saved || typeof saved !== 'object') return;
-      try {
-        applyNormalizedDataToState(saved);
-      } catch (_) {}
-    }
 
-    function buildSerializableStatePayload() {
-      return {
-        updatedAt: state.updatedAt,
-        currentMode: state.currentMode,
-        gaugeStyle: state.gaugeStyle,
-        digitalFont: state.digitalFont,
-        dialFont: state.dialFont,
-        sound: {
-          masterEnabled: Boolean(state.sound.masterEnabled),
-          tickEnabled: Boolean(state.sound.tickEnabled),
-          alertEnabled: Boolean(state.sound.alertEnabled)
-        },
-        eating: {
-          isRunning: Boolean(state.eating.isRunning),
-          startTimestamp: state.eating.startTimestamp ?? null,
-          accumulatedMs: Number(state.eating.accumulatedMs) || 0,
-          last10MinBlock: Number(state.eating.last10MinBlock) || 0
-        },
-        postmeal: {
-          isRunning: Boolean(state.postmeal.isRunning),
-          startTimestamp: state.postmeal.startTimestamp ?? null,
-          accumulatedMs: Number(state.postmeal.accumulatedMs) || 0
-        },
-        stopwatch: {
-          isRunning: Boolean(state.stopwatch.isRunning),
-          startTimestamp: state.stopwatch.startTimestamp ?? null,
-          accumulatedMs: Number(state.stopwatch.accumulatedMs) || 0,
-          laps: Array.isArray(state.stopwatch.laps) ? [...state.stopwatch.laps] : []
-        },
-        countdown: {
-          isRunning: Boolean(state.countdown.isRunning),
-          endTimestamp: state.countdown.endTimestamp ?? null,
-          durationMs: Number(state.countdown.durationMs) || 300000,
-          remainingMs: Number(state.countdown.remainingMs) || 300000,
-          isCompleted: Boolean(state.countdown.isCompleted)
-        },
-        counter: {
-          count: Number(state.counter.count) || 0,
-          goal: Number(state.counter.goal) || 100,
-          label: String(state.counter.label || 'ตัวนับจำนวนทั่วไป')
-        },
-        clock24: {
-          isSimulated: Boolean(state.clock24.isSimulated),
-          simMinutes: Number(state.clock24.simMinutes) || 720
-        },
-        chew: {
-          biteCount: Number(state.chew.biteCount) || 0,
-          biteStartMs: state.chew.biteStartMs ?? null,
-          biteCompleted: Boolean(state.chew.biteCompleted)
+      try {
+        if (VALID_MODES.includes(saved.currentMode)) state.currentMode = saved.currentMode;
+        if (VALID_GAUGE_STYLES.includes(saved.gaugeStyle)) state.gaugeStyle = saved.gaugeStyle;
+        if (typeof saved.digitalFont === 'string' && VALID_DIGITAL_FONTS[saved.digitalFont]) {
+          state.digitalFont = saved.digitalFont;
         }
-      };
-    }
+        if (typeof saved.dialFont === 'string' && VALID_DIAL_FONTS[saved.dialFont]) {
+          state.dialFont = saved.dialFont;
+        }
 
-    async function pushStateToCloud() {
-      if (!firebaseDb || !currentUser || currentUser.isAnonymous) return;
-      try {
-        updateCloudSyncStatus('syncing', 'กำลังซิงค์...');
-        const userDocRef = doc(firebaseDb, 'artifacts', appId, 'users', currentUser.uid, 'syncState', 'clusterData');
-        const payload = buildSerializableStatePayload();
-        await setDoc(userDocRef, payload, { merge: true });
-        updateCloudSyncStatus('synced', 'ซิงค์คลาวด์แล้ว (เรียลไทม์)');
+        if (saved.sound && typeof saved.sound === 'object') {
+          state.sound.masterEnabled = saved.sound.masterEnabled !== false;
+          state.sound.tickEnabled = saved.sound.tickEnabled !== false;
+          state.sound.alertEnabled = saved.sound.alertEnabled !== false;
+        }
+
+        if (saved.eating && typeof saved.eating === 'object') {
+          state.eating.isRunning = Boolean(saved.eating.isRunning);
+          state.eating.accumulatedMs = clampFinite(saved.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
+          state.eating.startTimestamp = typeof saved.eating.startTimestamp === 'number' && Number.isFinite(saved.eating.startTimestamp)
+            ? saved.eating.startTimestamp : null;
+          state.eating.last10MinBlock = Math.max(0, Math.floor(clampFinite(saved.eating.last10MinBlock, 0, 1000000, 0)));
+        }
+
+        if (saved.postmeal && typeof saved.postmeal === 'object') {
+          state.postmeal.isRunning = Boolean(saved.postmeal.isRunning);
+          state.postmeal.accumulatedMs = clampFinite(saved.postmeal.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
+          state.postmeal.startTimestamp = typeof saved.postmeal.startTimestamp === 'number' && Number.isFinite(saved.postmeal.startTimestamp)
+            ? saved.postmeal.startTimestamp : null;
+        }
+
+        if (saved.stopwatch && typeof saved.stopwatch === 'object') {
+          state.stopwatch.isRunning = Boolean(saved.stopwatch.isRunning);
+          state.stopwatch.accumulatedMs = clampFinite(saved.stopwatch.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
+          state.stopwatch.startTimestamp = typeof saved.stopwatch.startTimestamp === 'number' && Number.isFinite(saved.stopwatch.startTimestamp)
+            ? saved.stopwatch.startTimestamp : null;
+          state.stopwatch.laps = Array.isArray(saved.stopwatch.laps)
+            ? saved.stopwatch.laps.map(n => clampFinite(n, 0, Number.MAX_SAFE_INTEGER, 0))
+            : [];
+        }
+
+        if (saved.countdown && typeof saved.countdown === 'object') {
+          state.countdown.isRunning = Boolean(saved.countdown.isRunning);
+          const dur = clampFinite(saved.countdown.durationMs, 1000, MAX_COUNTDOWN_MS, 300000);
+          state.countdown.durationMs = dur;
+          const rem = clampFinite(saved.countdown.remainingMs, 0, dur, dur);
+          state.countdown.remainingMs = rem;
+          state.countdown.endTimestamp = typeof saved.countdown.endTimestamp === 'number' && Number.isFinite(saved.countdown.endTimestamp)
+            ? saved.countdown.endTimestamp : null;
+          state.countdown.isCompleted = Boolean(saved.countdown.isCompleted);
+        }
+
+        if (saved.counter && typeof saved.counter === 'object') {
+          state.counter.count = Math.floor(clampFinite(saved.counter.count, -999999999, 999999999, 0));
+          const parsedGoal = Math.floor(clampFinite(saved.counter.goal, 1, 999999, 100));
+          state.counter.goal = parsedGoal > 0 ? parsedGoal : 100;
+          state.counter.label = typeof saved.counter.label === 'string' && saved.counter.label.trim()
+            ? saved.counter.label.trim().slice(0, 32)
+            : 'ตัวนับจำนวนทั่วไป';
+        }
+
+        if (saved.clock24 && typeof saved.clock24 === 'object') {
+          state.clock24.isSimulated = Boolean(saved.clock24.isSimulated);
+          state.clock24.simMinutes = Math.floor(clampFinite(saved.clock24.simMinutes, 0, 1439, 720));
+        }
+
+        if (saved.chew && typeof saved.chew === 'object') {
+          state.chew.biteCount = Math.floor(clampFinite(saved.chew.biteCount, 0, 99999, 0));
+          state.chew.biteStartMs = typeof saved.chew.biteStartMs === 'number' && Number.isFinite(saved.chew.biteStartMs)
+            ? saved.chew.biteStartMs : null;
+          state.chew.biteCompleted = Boolean(saved.chew.biteCompleted);
+        }
       } catch (err) {
-        updateCloudSyncStatus('error', 'ซิงค์คลาวด์ไม่สำเร็จ');
+        // Fallback to default state safely
       }
     }
 
-    function persistState(skipCloud = false) {
-      state.updatedAt = Date.now();
+    function persistState() {
       safeSaveState(state);
-      if (!skipCloud && !isApplyingRemoteSnapshot && currentUser && !currentUser.isAnonymous) {
-        pushStateToCloud();
-      }
     }
-
-    function hasMeaningfulLocalActivity() {
-      return (
-        state.eating.isRunning ||
-        state.eating.accumulatedMs > 0 ||
-        state.postmeal.isRunning ||
-        state.postmeal.accumulatedMs > 0 ||
-        state.chew.biteCount > 0 ||
-        state.chew.biteStartMs !== null ||
-        state.stopwatch.isRunning ||
-        state.stopwatch.accumulatedMs > 0 ||
-        state.countdown.isRunning ||
-        state.counter.count !== 0
-      );
-    }
-
-    async function setupRealtimeCloudSync(user) {
-      if (firestoreUnsubscribe) {
-        firestoreUnsubscribe();
-        firestoreUnsubscribe = null;
-      }
-
-      if (!firebaseDb || !user || user.isAnonymous) {
-        updateCloudSyncStatus('offline', 'ออฟไลน์ / บันทึกในเครื่อง');
-        return;
-      }
-
-      const userDocRef = doc(firebaseDb, 'artifacts', appId, 'users', user.uid, 'syncState', 'clusterData');
-      updateCloudSyncStatus('syncing', 'กำลังเชื่อมต่อคลาวด์...');
-
-      try {
-        const initialSnap = await getDoc(userDocRef);
-        if (!initialSnap.exists()) {
-          // First time on cloud: upload current local data
-          state.updatedAt = Date.now();
-          await setDoc(userDocRef, buildSerializableStatePayload());
-          updateCloudSyncStatus('synced', 'ซิงค์ข้อมูลขึ้นคลาวด์แล้ว');
-        } else {
-          const remoteData = initialSnap.data();
-          const remoteUpdatedAt = Number(remoteData?.updatedAt) || 0;
-          const localUpdatedAt = Number(state.updatedAt) || 0;
-
-          // If local device has newer active state than cloud, merge/push local up; otherwise adopt cloud
-          if (hasMeaningfulLocalActivity() && localUpdatedAt > remoteUpdatedAt) {
-            await setDoc(userDocRef, buildSerializableStatePayload(), { merge: true });
-          } else {
-            isApplyingRemoteSnapshot = true;
-            applyNormalizedDataToState(remoteData);
-            safeSaveState(state);
-            isApplyingRemoteSnapshot = false;
-            renderModeStaticUI();
-          }
-          updateCloudSyncStatus('synced', 'ซิงค์คลาวด์แล้ว (เรียลไทม์)');
-        }
-      } catch (err) {
-        updateCloudSyncStatus('error', 'ไม่สามารถดึงข้อมูลเริ่มต้นได้');
-      }
-
-      // Real-time listener across all devices
-      firestoreUnsubscribe = onSnapshot(
-        userDocRef,
-        (docSnap) => {
-          if (!docSnap.exists()) return;
-          if (docSnap.metadata.hasPendingWrites) {
-            updateCloudSyncStatus('syncing', 'กำลังบันทึกขึ้นคลาวด์...');
-            return;
-          }
-
-          const remoteData = docSnap.data();
-          const remoteUpdatedAt = Number(remoteData?.updatedAt) || 0;
-
-          // Prevent stale snapshot overwrite
-          if (remoteUpdatedAt <= state.updatedAt) {
-            updateCloudSyncStatus('synced', 'ซิงค์คลาวด์แล้ว (เรียลไทม์)');
-            return;
-          }
-
-          isApplyingRemoteSnapshot = true;
-          try {
-            const prevMode = state.currentMode;
-            const prevGauge = state.gaugeStyle;
-            const prevDigFont = state.digitalFont;
-            const prevDialFont = state.dialFont;
-
-            applyNormalizedDataToState(remoteData);
-            safeSaveState(state);
-
-            // Sync second tick trackers to avoid false tick bursts
-            lastTickSeconds.eating = state.eating.isRunning ? Math.floor(getElapsedMs('eating') / 1000) : -1;
-            lastTickSeconds.postmeal = state.postmeal.isRunning ? Math.floor(getElapsedMs('postmeal') / 1000) : -1;
-            lastTickSeconds.stopwatch = state.stopwatch.isRunning ? Math.floor(getElapsedMs('stopwatch') / 1000) : -1;
-            lastTickSeconds.countdown = state.countdown.isRunning ? Math.ceil(getCountdownRemainingMs() / 1000) : -1;
-
-            if (
-              prevMode !== state.currentMode ||
-              prevGauge !== state.gaugeStyle ||
-              prevDigFont !== state.digitalFont ||
-              prevDialFont !== state.dialFont
-            ) {
-              renderModeStaticUI();
-            } else {
-              if (state.currentMode === 'stopwatch') renderStopwatchLaps();
-              if (state.currentMode === 'countdown') syncCountdownInputsFromState();
-              if (state.currentMode === 'clock24') syncSimulatorUI();
-              if (state.currentMode === 'counter') {
-                const labelInput = document.getElementById('counter-label-input');
-                const goalInput = document.getElementById('counter-goal-input');
-                if (labelInput && document.activeElement !== labelInput) labelInput.value = state.counter.label || '';
-                if (goalInput && document.activeElement !== goalInput) goalInput.value = String(state.counter.goal || 100);
-              }
-              updateSoundButtonsUI();
-              updateChewButtonLabel();
-              updateDialAndDigital();
-              updatePersistenceIndicator(true);
-            }
-          } finally {
-            isApplyingRemoteSnapshot = false;
-          }
-
-          updateCloudSyncStatus('synced', 'ซิงค์ข้อมูลจากอุปกรณ์อื่นแล้ว');
-        },
-        (error) => {
-          updateCloudSyncStatus('error', 'ขาดการเชื่อมต่อซิงค์เรียลไทม์');
-        }
-      );
-    }
-
-    function initFirebaseServices() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          updateCloudSyncStatus('offline', 'โหมดออฟไลน์ (ไม่มีค่า Firebase)');
-          return;
-        }
-        const firebaseConfig = typeof __firebase_config === 'string'
-          ? JSON.parse(__firebase_config)
-          : __firebase_config;
-
-        firebaseApp = initializeApp(firebaseConfig);
-        firebaseAuth = getAuth(firebaseApp);
-        firebaseDb = getFirestore(firebaseApp);
-
-        onAuthStateChanged(firebaseAuth, async (user) => {
-          currentUser = user;
-          updateAccountHeaderUI(user);
-          if (user && !user.isAnonymous) {
-            await setupRealtimeCloudSync(user);
-          } else {
-            if (firestoreUnsubscribe) {
-              firestoreUnsubscribe();
-              firestoreUnsubscribe = null;
-            }
-            updateCloudSyncStatus('offline', 'ยังไม่ได้เข้าสู่ระบบ (บันทึกในเครื่อง)');
-          }
-        });
-
-        // If environment provides a custom token, sign in automatically
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          signInWithCustomToken(firebaseAuth, __initial_auth_token).catch(() => {});
-        }
-      } catch (err) {
-        updateCloudSyncStatus('offline', 'โหมดออฟไลน์ (บันทึกในเครื่อง)');
-      }
-    }
-
-    // Auth Modal & Sign-In Handlers
-    window.openEmailAuthModal = function(mode = 'login') {
-      const modal = document.getElementById('email-auth-modal');
-      const errBox = document.getElementById('auth-modal-error');
-      if (errBox) errBox.classList.add('hidden');
-      window.setEmailAuthMode(mode);
-      if (modal) modal.classList.remove('hidden');
-    };
-
-    window.closeEmailAuthModal = function() {
-      const modal = document.getElementById('email-auth-modal');
-      if (modal) modal.classList.add('hidden');
-    };
-
-    window.setEmailAuthMode = function(mode) {
-      emailAuthMode = mode === 'register' ? 'register' : 'login';
-      const tabLogin = document.getElementById('auth-tab-login');
-      const tabReg = document.getElementById('auth-tab-register');
-      const submitBtn = document.getElementById('auth-submit-btn');
-      const titleEl = document.getElementById('auth-modal-title');
-
-      if (emailAuthMode === 'login') {
-        if (tabLogin) tabLogin.className = 'py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
-        if (tabReg) tabReg.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer';
-        if (submitBtn) submitBtn.textContent = 'เข้าสู่ระบบ';
-        if (titleEl) titleEl.textContent = 'เข้าสู่ระบบเพื่อซิงค์ข้อมูลข้ามอุปกรณ์';
-      } else {
-        if (tabReg) tabReg.className = 'py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
-        if (tabLogin) tabLogin.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer';
-        if (submitBtn) submitBtn.textContent = 'สมัครสมาชิกและซิงค์ทันที';
-        if (titleEl) titleEl.textContent = 'สร้างบัญชีใหม่เพื่อซิงค์ข้อมูล';
-      }
-    };
-
-    window.handleEmailAuthSubmit = async function(event) {
-      event.preventDefault();
-      if (!firebaseAuth) {
-        showToast('ระบบคลาวด์ยังไม่พร้อมใช้งานในสภาพแวดล้อมนี้', '⚠️');
-        return;
-      }
-
-      const email = document.getElementById('auth-email-input')?.value?.trim() || '';
-      const password = document.getElementById('auth-password-input')?.value || '';
-      const errBox = document.getElementById('auth-modal-error');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      if (errBox) errBox.classList.add('hidden');
-      if (submitBtn) submitBtn.disabled = true;
-
-      try {
-        if (emailAuthMode === 'register') {
-          await createUserWithEmailAndPassword(firebaseAuth, email, password);
-          showToast('สมัครสมาชิกและเข้าสู่ระบบสำเร็จ!', '✅');
-        } else {
-          await signInWithEmailAndPassword(firebaseAuth, email, password);
-          showToast('เข้าสู่ระบบสำเร็จ กำลังซิงค์ข้อมูล...', '☁️');
-        }
-        window.closeEmailAuthModal();
-      } catch (err) {
-        if (errBox) {
-          let msg = 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ กรุณาตรวจสอบอีเมลและรหัสผ่าน';
-          if (err.code === 'auth/email-already-in-use') msg = 'อีเมลนี้ถูกใช้งานแล้ว กรุณาเลือกแถบ "เข้าสู่ระบบ"';
-          else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
-          else if (err.code === 'auth/weak-password') msg = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
-          errBox.textContent = msg;
-          errBox.classList.remove('hidden');
-        }
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    };
-
-    window.signInWithGoogleAccount = async function() {
-      if (!firebaseAuth) {
-        showToast('ระบบคลาวด์ยังไม่พร้อมใช้งานในสภาพแวดล้อมนี้', '⚠️');
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(firebaseAuth, provider);
-        window.closeEmailAuthModal();
-        showToast('เข้าสู่ระบบด้วย Google สำเร็จ!', '☁️');
-      } catch (err) {
-        showToast('ไม่สามารถเข้าสู่ระบบด้วย Google ได้ (อาจถูกบล็อกป๊อปอัป)', '⚠️');
-      }
-    };
-
-    window.signOutAccount = async function() {
-      if (!firebaseAuth) return;
-      try {
-        if (firestoreUnsubscribe) {
-          firestoreUnsubscribe();
-          firestoreUnsubscribe = null;
-        }
-        await signOut(firebaseAuth);
-        showToast('ออกจากระบบแล้ว (ข้อมูลยังบันทึกในเครื่องนี้)', '🚪');
-      } catch (err) {
-        showToast('เกิดข้อผิดพลาดขณะออกจากระบบ', '⚠️');
-      }
-    };
-
-    window.forceSyncNow = async function() {
-      if (!currentUser || currentUser.isAnonymous) {
-        showToast('กรุณาเข้าสู่ระบบก่อนซิงค์ข้อมูล', 'ℹ️');
-        return;
-      }
-      state.updatedAt = Date.now();
-      safeSaveState(state);
-      await pushStateToCloud();
-      showToast('อัปเดตข้อมูลขึ้นคลาวด์เรียบร้อยแล้ว', '✅');
-    };
 
     function updatePersistenceIndicator(canPersist) {
       try {
@@ -1867,7 +1338,9 @@
             ? 'พร้อมบันทึกเบื้องหลัง'
             : 'โหมดหน่วยความจำชั่วคราว';
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function getElapsedMs(modeKey) {
@@ -1897,7 +1370,7 @@
     }
 
     // =========================================================================
-    // 4. SAFE DIGITAL FONT SCALING
+    // 4. SAFE DIGITAL FONT SCALING (NO INFINITE LOOP / NO LAYOUT THRASHING)
     // =========================================================================
     let pendingFitRafId = null;
 
@@ -1912,12 +1385,14 @@
         const boxWidth = digBox.clientWidth || 340;
         const availableWidth = Math.max(120, boxWidth - 32);
 
+        // Estimate ideal font size from glyph width factor & character length
         const estimatedPx = (availableWidth / (textLen * 0.56)) * (fontCfg.widthFactor || 1);
         const maxFontPx = boxWidth < 360 ? 48 : 60;
         let currentPx = Math.max(18, Math.min(maxFontPx, Math.floor(estimatedPx)));
 
         digReadout.style.fontSize = `${currentPx}px`;
 
+        // Bounded 6-step overflow guard with explicit step reduction
         for (let step = 0; step < 6; step++) {
           const measuredWidth = digReadout.scrollWidth;
           if (!measuredWidth || measuredWidth <= availableWidth) break;
@@ -1931,6 +1406,7 @@
           digReadout.style.fontSize = `${currentPx}px`;
         }
       } catch (err) {
+        // Safe fallback size if DOM measurement fails
         try {
           const digReadout = document.getElementById('pure-digital-readout');
           if (digReadout) digReadout.style.fontSize = '36px';
@@ -1946,7 +1422,7 @@
       });
     }
 
-    window.onGaugeStyleChange = function(styleVal) {
+    function onGaugeStyleChange(styleVal) {
       try {
         if (!VALID_GAUGE_STYLES.includes(styleVal)) return;
         state.gaugeStyle = styleVal;
@@ -1954,10 +1430,12 @@
         buildDialStaticSVG();
         updateDialAndDigital();
         scheduleDigitalFontFit();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.onDigitalFontChange = function(fontKey) {
+    function onDigitalFontChange(fontKey) {
       try {
         if (!VALID_DIGITAL_FONTS[fontKey]) return;
         state.digitalFont = fontKey;
@@ -1966,18 +1444,22 @@
         buildDialStaticSVG();
         updateDialAndDigital();
         scheduleDigitalFontFit();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.onDialFontChange = function(fontKey) {
+    function onDialFontChange(fontKey) {
       try {
         if (!VALID_DIAL_FONTS[fontKey]) return;
         state.dialFont = fontKey;
         persistState();
         buildDialStaticSVG();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
     function applyDigitalFontClass() {
       try {
@@ -1986,7 +1468,9 @@
         const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
         digReadout.className = `pure-digital-digits ${fontCfg.className}`;
         scheduleDigitalFontFit();
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function syncStyleAndFontSelectors() {
@@ -1998,7 +1482,9 @@
         if (fontSel) fontSel.value = state.digitalFont;
         if (dialFontSel) dialFontSel.value = state.dialFont;
         applyDigitalFontClass();
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     window.addEventListener('resize', scheduleDigitalFontFit);
@@ -2131,7 +1617,9 @@
             osc.stop(startAt + 0.55);
           });
         }
-      } catch (_) {}
+      } catch (err) {
+        // Ignore audio errors safely
+      }
     }
 
     function updateSoundButtonsUI() {
@@ -2171,10 +1659,12 @@
             : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 transition cursor-pointer';
           labelAlert.textContent = state.sound.alertEnabled ? 'แจ้งเตือน: เปิด' : 'แจ้งเตือน: ปิด';
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
-    window.toggleMasterSound = function() {
+    function toggleMasterSound() {
       state.sound.masterEnabled = !state.sound.masterEnabled;
       if (state.sound.masterEnabled) {
         getAudioContext();
@@ -2182,9 +1672,9 @@
       }
       persistState();
       updateSoundButtonsUI();
-    };
+    }
 
-    window.toggleTickSound = function() {
+    function toggleTickSound() {
       state.sound.tickEnabled = !state.sound.tickEnabled;
       if (state.sound.tickEnabled && state.sound.masterEnabled) {
         getAudioContext();
@@ -2192,9 +1682,9 @@
       }
       persistState();
       updateSoundButtonsUI();
-    };
+    }
 
-    window.toggleAlertSound = function() {
+    function toggleAlertSound() {
       state.sound.alertEnabled = !state.sound.alertEnabled;
       if (state.sound.alertEnabled && state.sound.masterEnabled) {
         getAudioContext();
@@ -2202,13 +1692,13 @@
       }
       persistState();
       updateSoundButtonsUI();
-    };
+    }
 
-    window.testAllSounds = function() {
+    function testAllSounds() {
       getAudioContext();
       playTimerSound('tick');
       window.setTimeout(() => playTimerSound('chew_done'), 260);
-    };
+    }
 
     function processSecondTicks() {
       try {
@@ -2287,7 +1777,9 @@
         } else {
           lastTickSeconds.chew = -1;
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function checkTenMinuteEatingAlert(eatingMs) {
@@ -2302,9 +1794,9 @@
     }
 
     // =========================================================================
-    // 6. CHEWING HELPER (SYNCED ACROSS DEVICES)
+    // 6. CHEWING HELPER
     // =========================================================================
-    window.startChewBite = function() {
+    function startChewBite() {
       try {
         getAudioContext();
         state.chew.biteCount = Math.max(0, Number(state.chew.biteCount) || 0) + 1;
@@ -2313,10 +1805,12 @@
         lastTickSeconds.chew = 0;
         persistState();
         updateChewButtonLabel();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.resetChewHelper = function() {
+    function resetChewHelper() {
       try {
         state.chew.biteCount = 0;
         state.chew.biteStartMs = null;
@@ -2324,8 +1818,10 @@
         lastTickSeconds.chew = -1;
         persistState();
         updateChewButtonLabel();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
     function updateChewButtonLabel() {
       try {
@@ -2350,11 +1846,13 @@
         } else {
           btnStart.innerHTML = `<span>▶</span><span>เริ่มเคี้ยว 30 วิ (${bitesStr} คำ)</span>`;
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     // =========================================================================
-    // 7. SVG GEOMETRY HELPERS & MULTI-STYLE RENDERERS
+    // 7. SVG GEOMETRY HELPERS & MULTI-STYLE RENDERERS (STRICTLY CLEAN, NO DUPLICATES)
     // =========================================================================
     function polarToCartesian(cx, cy, radius, angleInDegrees) {
       const safeAngle = Number.isFinite(angleInDegrees) ? angleInDegrees : 0;
@@ -2386,6 +1884,7 @@
           <g id="${idPrefix}" filter="url(#needleShadow)">
             <line x1="${-tailLength}" y1="0" x2="${length}" y2="0" stroke="${colorHex}" stroke-width="2.5" stroke-linecap="round" />
             <polygon id="${idPrefix}-blade" points="0,-${baseHalfWidth * 0.9} ${length},0 0,${baseHalfWidth * 0.9}" fill="${colorHex}" fill-opacity="0.85" />
+           
           </g>
         `;
       }
@@ -2687,6 +2186,10 @@
             }
           }
 
+          html += `
+
+          `;
+
           if (style === 'bar') {
             const barFontSize = Math.max(22, Math.round(46 * hudScale));
             html += `
@@ -2987,6 +2490,10 @@
             }
           }
 
+          html += `
+
+          `;
+
           if (style === 'bar') {
             const barCdSize = Math.max(20, Math.round(44 * hudScale));
             html += `
@@ -3009,7 +2516,9 @@
         }
 
         svg.innerHTML = html;
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function updateSegmentedBarDisplay(ratio, activeHex) {
@@ -3027,7 +2536,9 @@
             seg.setAttribute('stroke-opacity', '0.55');
           }
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function updateDialAndDigital() {
@@ -3256,7 +2767,7 @@
             statusText: reachedGoal ? 'บรรลุเป้าหมายแล้ว!' : 'โหมดนับจำนวน (Counter)',
             rangeText: `เป้าหมาย ${goal}`,
             heading: `${state.counter.label || 'ตัวนับจำนวนทั่วไป'}: ปัจจุบัน ${count}`,
-            description: 'ใช้นับจำนวนแก้วน้ำ จำนวนครั้งการออกกำลังกาย จำนวนคำอาหาร หรือสิ่งของต่างๆ ข้อมูลถูกบันทึกอัตโนมัติในเบราว์เซอร์และคลาวด์'
+            description: 'ใช้นับจำนวนแก้วน้ำ จำนวนครั้งการออกกำลังกาย จำนวนคำอาหาร หรือสิ่งของต่างๆ ข้อมูลถูกบันทึกอัตโนมัติในเบราว์เซอร์'
           };
 
           if (digReadout) {
@@ -3359,7 +2870,9 @@
         }
 
         updateControlPanelStateAndStatus(activeZone);
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     // =========================================================================
@@ -3451,7 +2964,7 @@
           if (progPct && progBar) {
             const pct = Math.round((count / goal) * 100);
             progPct.textContent = `${pct} %`;
-            progBar.style.width = `${clampFinite(pct, 0, 100, 0)}%`;
+            progBar.style.width = `${clampFinite(pct, 0, 100, 0)} %`;
           }
         }
 
@@ -3476,7 +2989,9 @@
         if (statusHeading) statusHeading.textContent = activeZone.heading;
         if (statusIcon) statusIcon.textContent = activeZone.icon;
         if (statusDesc) statusDesc.textContent = activeZone.description;
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     // =========================================================================
@@ -3510,7 +3025,9 @@
           `;
         }
         container.innerHTML = rowsHtml;
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function renderModeStaticUI() {
@@ -3782,17 +3299,21 @@
         updateDialAndDigital();
         scheduleDigitalFontFit();
         updatePersistenceIndicator(true);
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
-    window.switchMode = function(mode) {
+    function switchMode(mode) {
       try {
         if (!VALID_MODES.includes(mode)) return;
         state.currentMode = mode;
         persistState();
         renderModeStaticUI();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
     // =========================================================================
     // 12. ACTIONS
@@ -3821,11 +3342,13 @@
         const inS = document.getElementById('cd-input-seconds');
         const badge = document.getElementById('countdown-total-badge');
 
-        if (inH && document.activeElement !== inH) inH.value = String(h);
-        if (inM && document.activeElement !== inM) inM.value = String(m);
-        if (inS && document.activeElement !== inS) inS.value = String(s);
+        if (inH) inH.value = String(h);
+        if (inM) inM.value = String(m);
+        if (inS) inS.value = String(s);
         if (badge) badge.textContent = `ตั้งไว้: ${formatDurationLabel(durMs)}`;
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
     function applyNewCountdownDuration(newDurationMs) {
@@ -3841,10 +3364,12 @@
         syncCountdownInputsFromState();
         updateDialAndDigital();
         updatePersistenceIndicator(true);
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
-    window.onCountdownInputChange = function() {
+    function onCountdownInputChange() {
       try {
         const inH = document.getElementById('cd-input-hours');
         const inM = document.getElementById('cd-input-minutes');
@@ -3854,19 +3379,23 @@
         const s = Math.max(0, Math.min(59, parseInt(inS && inS.value, 10) || 0));
         const totalMs = Math.max(1000, (h * 3600 + m * 60 + s) * 1000);
         applyNewCountdownDuration(totalMs);
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.setCountdownPreset = function(seconds) {
+    function setCountdownPreset(seconds) {
       try {
         getAudioContext();
         playTimerSound('click');
         const secNum = clampFinite(seconds, 1, 359999, 60);
         applyNewCountdownDuration(secNum * 1000);
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.adjustCountdownDurationMs = function(deltaMs) {
+    function adjustCountdownDurationMs(deltaMs) {
       try {
         getAudioContext();
         playTimerSound('click');
@@ -3886,10 +3415,12 @@
           const nextDur = Math.max(1000, Math.min(MAX_COUNTDOWN_MS, state.countdown.durationMs + delta));
           applyNewCountdownDuration(nextDur);
         }
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.toggleTimer = function() {
+    function toggleTimer() {
       try {
         const key = state.currentMode;
         if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
@@ -3941,10 +3472,12 @@
         persistState();
         updateDialAndDigital();
         updatePersistenceIndicator(true);
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.resetTimer = function() {
+    function resetTimer() {
       try {
         const key = state.currentMode;
         if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
@@ -3976,10 +3509,12 @@
         persistState();
         updateDialAndDigital();
         updatePersistenceIndicator(true);
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.adjustElapsedMs = function(key, deltaMs) {
+    function adjustElapsedMs(key, deltaMs) {
       try {
         if (key !== 'eating' && key !== 'postmeal') return;
         const maxMs = key === 'eating' ? MAX_EATING_TIME * 60000 : MAX_POSTMEAL_TIME_HOURS * 3600000;
@@ -3998,10 +3533,12 @@
 
         persistState();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.recordStopwatchLap = function() {
+    function recordStopwatchLap() {
       try {
         if (state.currentMode !== 'stopwatch') return;
         const ms = getElapsedMs('stopwatch');
@@ -4012,19 +3549,23 @@
         persistState();
         renderStopwatchLaps();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.clearStopwatchLaps = function() {
+    function clearStopwatchLaps() {
       try {
         state.stopwatch.laps = [];
         persistState();
         renderStopwatchLaps();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.finishEatingAndStartPostMeal = function() {
+    function finishEatingAndStartPostMeal() {
       try {
         if (state.eating.isRunning && typeof state.eating.startTimestamp === 'number' && Number.isFinite(state.eating.startTimestamp)) {
           state.eating.accumulatedMs = Math.max(0, clampFinite(state.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (Date.now() - state.eating.startTimestamp));
@@ -4041,46 +3582,56 @@
 
         persistState();
         renderModeStaticUI();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.adjustCounter = function(delta) {
+    function adjustCounter(delta) {
       try {
         getAudioContext();
         playTimerSound('click');
-        const safeDelta = Math.trunc(clampFinite(delta, -999999, 999999, 0));
-        state.counter.count = Math.max(-999999999, Math.min(999999999, Math.trunc(clampFinite(state.counter.count, -999999999, 999999999, 0)) + safeDelta));
+        const d = Math.floor(clampFinite(delta, -1000000, 1000000, 0));
+        state.counter.count = Math.floor(clampFinite(state.counter.count, -999999999, 999999999, 0)) + d;
         persistState();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.resetCounter = function() {
+    function resetCounter() {
       try {
         getAudioContext();
         playTimerSound('click');
         state.counter.count = 0;
         persistState();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.onCounterLabelChange = function(val) {
+    function onCounterLabelChange(val) {
       try {
-        state.counter.label = (typeof val === 'string' && val.trim()) ? val.trim().slice(0, 32) : 'ตัวนับจำนวนทั่วไป';
+        state.counter.label = String(val || '').trim().slice(0, 32) || 'ตัวนับจำนวนทั่วไป';
         persistState();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.onCounterGoalChange = function(val) {
+    function onCounterGoalChange(val) {
       try {
-        const parsed = parseInt(val, 10);
-        state.counter.goal = (Number.isFinite(parsed) && parsed > 0) ? Math.min(999999, parsed) : 100;
+        const parsed = Math.floor(clampFinite(val, 1, 999999, 100));
+        state.counter.goal = parsed > 0 ? parsed : 100;
         persistState();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
     function syncSimulatorUI() {
       try {
@@ -4089,88 +3640,128 @@
         const slider = document.getElementById('sim-slider');
         const badge = document.getElementById('sim-time-badge');
 
-        if (!btn || !wrap) return;
-        const simMins = Math.floor(clampFinite(state.clock24.simMinutes, 0, 1439, 720));
+        if (!btn || !wrap || !slider || !badge) return;
 
         if (state.clock24.isSimulated) {
-          btn.textContent = 'กำลังจำลองเวลา';
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 shadow transition cursor-pointer shrink-0';
+          btn.textContent = 'กำลังจำลองเวลา (กดกลับเวลาจริง)';
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 hover:bg-sky-500/30 transition cursor-pointer shrink-0';
           wrap.classList.remove('hidden');
-          if (slider) slider.value = String(simMins);
-          const h = Math.floor(simMins / 60) % 24;
-          const m = Math.floor(simMins % 60);
-          if (badge) badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
+          const mins = Math.floor(clampFinite(state.clock24.simMinutes, 0, 1439, 720));
+          slider.value = String(mins);
+          const h = Math.floor(mins / 60);
+          const m = mins % 60;
+          badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
         } else {
           btn.textContent = 'ใช้เวลาจริง (Live)';
           btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition cursor-pointer shrink-0';
           wrap.classList.add('hidden');
         }
-      } catch (_) {}
+      } catch (err) {
+        // Safe ignore
+      }
     }
 
-    window.toggleSimulator = function() {
+    function toggleSimulator() {
       try {
-        state.clock24.isSimulated = !state.clock24.isSimulated;
-        if (state.clock24.isSimulated) {
+        if (!state.clock24.isSimulated) {
           const now = new Date();
           state.clock24.simMinutes = now.getHours() * 60 + now.getMinutes();
+          state.clock24.isSimulated = true;
+        } else {
+          state.clock24.isSimulated = false;
         }
         persistState();
         syncSimulatorUI();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
-    window.onSimSliderInput = function(val) {
+    function onSimSliderInput(val) {
       try {
+        const mins = Math.max(0, Math.min(1439, parseInt(val, 10) || 0));
+        state.clock24.simMinutes = mins;
         state.clock24.isSimulated = true;
-        state.clock24.simMinutes = Math.floor(clampFinite(val, 0, 1439, 720));
         persistState();
         syncSimulatorUI();
         updateDialAndDigital();
-      } catch (_) {}
-    };
+      } catch (err) {
+        // Safe ignore
+      }
+    }
 
     // =========================================================================
-    // 13. MAIN LOOP & VISIBILITY SYNC
+    // 13. ANIMATION LOOP & LIFECYCLE SYNC (NEVER STOPS ON ERROR)
     // =========================================================================
-    function masterTick() {
+    let rafId = null;
+
+    function animationLoop() {
       try {
         processSecondTicks();
-        updateChewButtonLabel();
         updateDialAndDigital();
-      } catch (_) {}
-      window.requestAnimationFrame(masterTick);
+        updateChewButtonLabel();
+      } catch (err) {
+        // Keep loop running regardless of any runtime error
+      }
+      rafId = window.requestAnimationFrame(animationLoop);
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        try {
-          hydrateStateFromStorage();
-          lastTickSeconds.eating = state.eating.isRunning ? Math.floor(getElapsedMs('eating') / 1000) : -1;
-          lastTickSeconds.postmeal = state.postmeal.isRunning ? Math.floor(getElapsedMs('postmeal') / 1000) : -1;
-          lastTickSeconds.stopwatch = state.stopwatch.isRunning ? Math.floor(getElapsedMs('stopwatch') / 1000) : -1;
-          lastTickSeconds.countdown = state.countdown.isRunning ? Math.ceil(getCountdownRemainingMs() / 1000) : -1;
-          updateChewButtonLabel();
+      try {
+        if (!document.hidden) {
+          if (state.eating.isRunning) lastTickSeconds.eating = Math.floor(getElapsedMs('eating') / 1000);
+          if (state.postmeal.isRunning) lastTickSeconds.postmeal = Math.floor(getElapsedMs('postmeal') / 1000);
+          if (state.stopwatch.isRunning) lastTickSeconds.stopwatch = Math.floor(getElapsedMs('stopwatch') / 1000);
+          if (state.countdown.isRunning) lastTickSeconds.countdown = Math.ceil(getCountdownRemainingMs() / 1000);
+          persistState();
           updateDialAndDigital();
+          updateChewButtonLabel();
           scheduleDigitalFontFit();
-          updatePersistenceIndicator(true);
-        } catch (_) {}
+        } else {
+          persistState();
+        }
+      } catch (err) {
+        // Safe ignore
       }
     });
 
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
+    window.addEventListener('focus', () => {
+      try {
+        updateDialAndDigital();
+        scheduleDigitalFontFit();
+      } catch (err) {}
+    });
+
+    window.addEventListener('pageshow', () => {
+      try {
+        updateDialAndDigital();
+        scheduleDigitalFontFit();
+      } catch (err) {}
+    });
+
+    function initApp() {
+      try {
         hydrateStateFromStorage();
         renderModeStaticUI();
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(animationLoop);
+        }
+      } catch (err) {
+        // Guaranteed fallback render
+        buildDialStaticSVG();
+        updateDialAndDigital();
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(animationLoop);
+        }
       }
-    });
+    }
 
-    // Boot Application
-    hydrateStateFromStorage();
-    renderModeStaticUI();
-    initFirebaseServices();
-    window.requestAnimationFrame(masterTick);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
