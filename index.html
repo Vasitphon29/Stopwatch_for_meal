@@ -3335,7 +3335,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'postmeal') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_POSTMEAL_TIME_HOURS} ที่ 3 นาฬิกา`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
