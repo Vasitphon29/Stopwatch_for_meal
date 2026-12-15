@@ -314,7 +314,7 @@
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าว • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลาปกติ • นับจำนวน • นับถอยหลัง 0–100%
+            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าว • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลาปกติ • นับจำนวน • นับถอยหลัง 0–100% และ สามารถปิดจอ ปัดเว็บแอพทิ้ง วางมือถือ วางแท็บเล็ตได้ระหว่างกินข้าวและจับเวลาอยู่ เพราะเว็บแอพนาฬิกานี้ถูกออกแบบให้ปิดจอแต่ยังจับเวลาต่อได้ ถ้าไม่ต้องการใช้จอระหว่างกินข้าว
           </p>
         </div>
 
@@ -1058,7 +1058,7 @@
         badgeText: 'text-sky-200',
         badgeBorder: 'border-sky-200/40',
         cardBorder: 'border-sky-200/50',
-        label: 'สีฟ้าอ่อน'
+        label: 'สีมิ้น'
       }
       ,
       blue: {
@@ -1112,8 +1112,8 @@
         description: 'เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดี'
       },
       {
-        start: 20, end: 30, color: 'lightblue', icon: '💎',
-        statusText: 'สีฟ้าอ่อน • ดีที่สุดสำหรับมื้อปกติ',
+        start: 20, end: 30, color: 'lightblue', icon: '💠',
+        statusText: 'สีมิ้น • ดีที่สุดสำหรับมื้อปกติ',
         rangeText: `20 - 30 นาที`,
         heading: 'เวลาทองของการกิน (Optimal Eating Window)',
         description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
@@ -1146,29 +1146,29 @@
         start: 0, end: 1, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม',
         rangeText: '0 – 1 ชั่วโมงหลังกิน',
-        heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที',
-        description: 'เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้'
+        heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที และห้ามอาบน้ำด้วย',
+        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ ก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
       },
       {
-        start: 1, end: 2, color: 'orange', icon: '🟠',
-        statusText: 'สีส้ม • ระวัง',
-        rangeText: '1 – 2 ชั่วโมงหลังกิน',
-        heading: 'อาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน',
-        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 70–90% สามารถนั่งพักผ่อนหรือเดินช้าๆ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
-      },
-      {
-        start: 2, end: 3, color: 'yellow', icon: '⚠️',
+        start: 1, end: 2, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • ไม่แนะนำ',
-        rangeText: '2 – 3 ชั่วโมงหลังกิน',
-        heading: 'ยังไม่แนะนำให้เข้านอนหรือทานมื้อใหม่',
+        rangeText: '1 – 2 ชั่วโมงหลังกิน',
+        heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย หรือทานมื้อใหม่',
         description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
-        start: 3, end: 4, color: 'green', icon: '✅',
+        start: 2, end: 3, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำ',
-        rangeText: '3 – 4 ชั่วโมงหลังกิน',
+        rangeText: '2 – 3 ชั่วโมงหลังกิน',
         heading: 'กระเพาะเริ่มย่อยได้ดี เดินย่อยหรือออกกำลังกายเบาได้',
         description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา'
+      },
+      {
+        start: 3, end: 4, color: 'lightblue', icon: '💠',
+        statusText: 'สีมิ้น • ดี',
+        rangeText: `3 – 4 ชั่วโมงหลังกิน`,
+        heading: 'ดีสำหรับการเข้านอนและออกกำลังกายเต็มที่',
+        description: 'ครบ 3 ชั่วโมงแล้ว! มื้อเบาย่อยเรียบร้อยสมบูรณ์ ตอนนี้สามารถเอนตัวนอนราบหรือเริ่มออกกำลังกายได้อย่างสบายใจ พักผ่อนให้เต็มที่นะ แต่ๆ ถ้าเป็นมื้อหนัก อีกแค่ 1 ชั่วโมงสุดท้าย!รอให้ครบ 4 ชั่วโมง มื้อหนักใกล้จะย่อยเสร็จสมบูรณ์ พยายามอย่านอนราบหรือออกกำลังกายหนักตอนนี้ เพื่อให้ท้องโล่งสบายที่สุดนะ'
       },
       {
         start: 4, end: 12, color: 'blue', icon: '💎',
@@ -3266,7 +3266,7 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้าอ่อน: ดีที่สุด</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีมิ้น: ดีที่สุด</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีสำหรับมื้อใหญ่</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span><span>สีน้ำเงินอ่อน: ยังโอเค</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง: นานเกิน เหมาะสำหรับบุฟเฟต์</span></div>
@@ -3317,6 +3317,7 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-300 shrink-0"></span><span>สีมิ้น: ดี</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
             `;
           }
