@@ -3285,7 +3285,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         if (state.currentMode === 'eating') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_EATING_TIME} ที่ 3 นาฬิกา`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_EATING_TIME}`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
