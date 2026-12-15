@@ -78,13 +78,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #030712 0%, #091224 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, #030712 0%, #050b15 100%);
+      border: 1.5px solid rgba(11, 21, 26, 0.35);
       border-radius: 1.25rem;
       padding: 0.65rem 1rem;
       box-shadow:
         inset 0 2px 16px rgba(0, 0, 0, 0.92),
-        0 8px 24px rgba(2, 6, 23, 0.7);
+        0 8px 24px rgba(2, 4, 17, 0.7);
       user-select: none;
       overflow: hidden;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1264,7 +1264,7 @@
     const CHEW_SECONDS = 30;
     const TEN_MIN_MS = 10 * 60 * 1000;
     const MAX_COUNTDOWN_MS = 99 * 3600000 + 59 * 60000 + 59000;
-
+    const SIXTY_MIN_MS = 60 * 60 * 1000;
     const defaultState = {
       currentMode: 'eating',
       gaugeStyle: 'classic',
@@ -1284,7 +1284,8 @@
       postmeal: {
         isRunning: false,
         startTimestamp: null,
-        accumulatedMs: 0
+        accumulatedMs: 0,
+        alertEveryHour: 0
       },
       stopwatch: {
         isRunning: false,
@@ -1751,6 +1752,26 @@
       }
     }
 
+    function playBeep(frequency = 440, duration = 0.5) {
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+
+  oscillator.type = 'sine'; // 'sine', 'square', 'sawtooth', 'triangle'
+  oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+  // ลดระดับเสียงค่อยๆ เพื่อไม่ให้เกิดเสียงคลิกตอนจบ
+  gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime + duration);
+}
+
+
     function toggleMasterSound() {
       state.sound.masterEnabled = !state.sound.masterEnabled;
       if (state.sound.masterEnabled) {
@@ -1791,7 +1812,7 @@
       try {
         if (state.eating.isRunning) {
           const ms = getElapsedMs('eating');
-          checkTenMinuteEatingAlert(ms);
+          soundAlert(ms);
           const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.eating === -1) {
             lastTickSeconds.eating = sec;
@@ -1805,6 +1826,7 @@
 
         if (state.postmeal.isRunning) {
           const sec = Math.floor(getElapsedMs('postmeal') / 1000);
+          soundAlertEveryHours(sec * 1000);
           if (lastTickSeconds.postmeal === -1) {
             lastTickSeconds.postmeal = sec;
           } else if (sec > lastTickSeconds.postmeal) {
@@ -1868,14 +1890,52 @@
         // Safe ignore
       }
     }
+    
 
-    function checkTenMinuteEatingAlert(eatingMs) {
+   function soundEveryHours(repeatCount = 1, repeatGap = 0.50) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const duration = 1.80;
+  const step = duration + repeatGap;
+
+  for (let i = 0; i < repeatCount; i++) {
+    const t0 = now + i * step;
+
+    // เล่นคลื่น Oscillator (sine)
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, t0);
+
+    gain.gain.setValueAtTime(0.001, t0);
+    gain.gain.linearRampToValueAtTime(1.00, t0 + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 1.80);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 1.80);
+  }
+}
+
+    function soundAlert(eatingMs) {
       const currentBlock = Math.floor(Math.max(0, eatingMs) / TEN_MIN_MS);
       if (currentBlock > state.eating.last10MinBlock) {
         state.eating.last10MinBlock = currentBlock;
         persistState();
         if (currentBlock > 0 && state.eating.isRunning) {
           playTimerSound('ten_min');
+        }
+      }
+    }
+
+    function soundAlertEveryHours(eatingMs) {
+      const currentBlock = Math.floor(Math.max(0, eatingMs) / SIXTY_MIN_MS);
+      if (currentBlock > state.postmeal.alertEveryHour) {
+        state.postmeal.alertEveryHour = currentBlock;
+        persistState();
+        if (currentBlock > 0 && state.postmeal.isRunning) {
+          soundEveryHours();
         }
       }
     }
