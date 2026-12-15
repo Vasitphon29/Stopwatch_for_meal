@@ -98,22 +98,22 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       font-size: 60px;
-      line-height: 1.05;
+      line-height: 1.00;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       text-align: center;
       font-style: normal;
       padding-right: 0px;
-      transition: color 0.2s ease, text-shadow 0.2s ease;
+      transition: color 0.3s ease, text-shadow 0.2s ease;
     }
 
     /* 8 Digital Font Classes */
     .font-seg-digital7-mono {
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace !important;
       font-style: normal !important;
-      font-size: 63px !important;
-      letter-spacing: 0.02em;
+      font-size: 64px !important;
+      letter-spacing: 0.01em;
       padding-right: 0px;
     }
     .font-seg-digit {
@@ -127,14 +127,14 @@
       font-family: 'alarm clock', 'Digital-7 Mono Custom', 'DSEG7-Classic', monospace !important;
       font-style: normal !important;
       font-size: 58px !important;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.005em;
       padding-right: 0px;
     }
     .font-seg-dseg7-classic {
       font-family: 'DSEG7-Classic', 'Digital-7 Mono Custom', monospace !important;
       font-style: normal !important;
       font-size: 47px !important;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.025em;
       padding-right: 0px;
     }
     .font-seg-dseg7-modern {
@@ -464,7 +464,7 @@
         </div>
 
         <!-- Square Analog Dial + Clean Digital Readout Box Directly Underneath -->
-        <div class="w-full max-w-[450px] mx-auto flex flex-col items-center my-auto py-1">
+        <div class="w-full max-w-[440px] mx-auto flex flex-col items-center my-auto py-1">
           <div class="relative w-full aspect-square flex items-center justify-center">
             <svg id="analog-dial-svg" viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]" role="img" aria-label="หน้าปัดเข็ม"></svg>
           </div>
@@ -759,8 +759,10 @@
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
     const MAX_EATING_TIME = 120; // 120 minutes
-    const MAX_POSTMEAL_TIME_HOURS = 18; // 18 hours
+    const MAX_POSTMEAL_TIME_HOURS = 20; // 18 hours
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
+    const START_DEGREE_FOR_ANALOG_SCALE = 135;
+    const SCALE_SWEET_MAX = 270;
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
@@ -1875,7 +1877,7 @@
             lastTickSeconds.countdown = -1;
             persistState();
             updatePersistenceIndicator(true);
-            playTimerSound('countdown_done');
+            timeUpSound();
           } else {
             const remSecCeil = Math.ceil(remMs / 1000);
             if (lastTickSeconds.countdown === -1) {
@@ -1909,6 +1911,38 @@
     
 
    function soundEveryHours(repeatCount = 1, repeatGap = 0.50) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const duration = 1.20;
+  const step = duration + repeatGap;
+
+  for (let i = 0; i < repeatCount; i++) {
+    const t0 = now + i * step;
+
+    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
+    const noteDur = Math.max(0.4, duration * 0.75);
+    const noteGap = Math.min(0.42, duration * 0.35);
+    [659, 523].forEach((freq, idx) => {
+      const start = t0 + idx * noteGap;
+      const end = start + noteDur;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(1.00, start + 0.010);
+      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
+      gain.gain.linearRampToValueAtTime(0, end);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(end + 0.005);
+    });
+  }
+}
+function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const now = ctx.currentTime;
   const duration = 1.20;
@@ -2034,8 +2068,8 @@
     }
 
     function createArcPath(cx, cy, radius, startAngle, endAngle) {
-      const sAng = Number.isFinite(startAngle) ? startAngle : 90;
-      const eAng = Number.isFinite(endAngle) ? endAngle : 90;
+      const sAng = Number.isFinite(startAngle) ? startAngle : START_DEGREE_FOR_ANALOG_SCALE;
+      const eAng = Number.isFinite(endAngle) ? endAngle : START_DEGREE_FOR_ANALOG_SCALE;
       const sweep = eAng - sAng;
       if (sweep <= 0.05) return '';
       const clampedSweep = Math.max(0.05, Math.min(359.95, sweep));
@@ -2287,8 +2321,8 @@
           const isEating = state.currentMode === 'eating';
           const maxVal = isEating ? MAX_EATING_TIME : MAX_POSTMEAL_TIME_HOURS;
           const zones = isEating ? EATING_ZONES : POSTMEAL_ZONES;
-          const startDeg = 90;
-          const sweepDeg = 270;
+          const startDeg = START_DEGREE_FOR_ANALOG_SCALE;
+          const sweepDeg = SCALE_SWEET_MAX;
 
           html += buildBezelAndFaceSVG(cx, cy, outerR, style);
 
@@ -2343,7 +2377,7 @@
             if (isMajor) {
               const labelNum = Math.round(val);
               const pText = polarToCartesian(cx, cy, isEating ? 136 : 133, deg);
-              const majorSize = fSize(isEating ? 20.5 : 24.5);
+              const majorSize = fSize(isEating ? 20.5 : 21.0);
               
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
             } else if (isEating && isMid && style !== 'minimal') {
@@ -2353,7 +2387,7 @@
             } else if (!isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(17)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(16)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
@@ -2387,8 +2421,7 @@
                 ${createAutomotiveNeedleSVG('auto-main-needle', 180, 26, 4.4, '#FF0000', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              <circle cx="${cx}" cy="${cy}" r="5.5" fill="#090d16" stroke="#334155" stroke-width="1" />
-              <circle id="gauge-hub-led" cx="${cx}" cy="${cy}" r="0" fill="#ef4444" />
+              
             `;
           }
 
@@ -2554,8 +2587,8 @@
           `;
 
         } else if (state.currentMode === 'counter') {
-          const startDeg = 90;
-          const sweepDeg = 270;
+          const startDeg = START_DEGREE_FOR_ANALOG_SCALE;
+          const sweepDeg = SCALE_SWEET_MAX;
           const cntTrackR = 166;
           const cntTickOuterR = 179;
 
@@ -2567,7 +2600,7 @@
             const bgArc = createArcPath(cx, cy, cntTrackR, startDeg, startDeg + sweepDeg);
             html += `
               <path d="${bgArc}" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
-              <path id="counter-progress-arc" d="" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="butt" />
+              <path id="counter-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
             `;
           }
 
@@ -2611,14 +2644,13 @@
                 ${createAutomotiveNeedleSVG('counter-main-needle', 180, 26, 4.4, '#FF0000', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
-              <circle id="counter-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#22c55e" />
+             
             `;
           }
 
         } else if (state.currentMode === 'countdown') {
-          const startDeg = 90;
-          const sweepDeg = 270;
+          const startDeg = START_DEGREE_FOR_ANALOG_SCALE;
+          const sweepDeg = SCALE_SWEET_MAX;
           const cdTrackR = 166;
           const cdTickOuterR = 179;
 
@@ -2626,8 +2658,8 @@
 
           if (style === 'bar') {
             html += `
-              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
-              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg, startDeg + 0.5001 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.5001 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.80 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3.5" stroke-opacity="0.8" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-opacity="0.9" stroke-linecap="butt" />
             `;
@@ -2637,7 +2669,7 @@
               <path d="${createArcPath(cx, cy, cdTrackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
-              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.80 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.70 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" stroke-linecap="butt" />
               <path id="countdown-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
             `;
@@ -2654,11 +2686,11 @@
             const p1 = polarToCartesian(cx, cy, cdTickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, cdTickOuterR - tickLen, deg);
 
-            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${pct >= 90 ? '#fb4348' : pct >= 80 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
+            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${pct >= 90 ? '#fb4348' : pct >= 70 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
             if (isMajor) {
               const pText = polarToCartesian(cx, cy, 135, deg);
-              html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct >= 90 ? '#fb4348' : pct >= 80 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#ffffff'}" font-size="${fSize(24)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${pct}</text>`;
+              html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${pct >= 90 ? '#fb4348' : pct >= 70 ? '#f59e0b' : pct >= 50 ? '#02b808' : '#ffffff'}" font-size="${fSize(24)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${pct}</text>`;
             }
           }
 
@@ -2681,8 +2713,7 @@
                 ${createAutomotiveNeedleSVG('countdown-main-needle', 180, 26, 4.4, '#FF0F0F', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              <circle cx="${cx}" cy="${cy}" r="10.5" fill="#090d16" stroke="#334155" stroke-width="1" />
-              <circle id="countdown-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#FF0F0F" />
+              
             `;
           }
         }
@@ -2732,7 +2763,7 @@
           const decimalMins = ms / 60000;
           const clampedVal = clampFinite(decimalMins, 0, MAX_EATING_TIME, 0);
           const ratio = clampedVal / MAX_EATING_TIME;
-          const handDeg = 90 + ratio * 270;
+          const handDeg = START_DEGREE_FOR_ANALOG_SCALE + ratio * SCALE_SWEET_MAX;
 
           activeZone = getActiveEatingZone(decimalMins);
           const handHex = COLORS[activeZone.color].hex;
@@ -2756,7 +2787,7 @@
               const hybridArc = document.getElementById('gauge-hybrid-arc');
               const hudVal = document.getElementById('gauge-center-hud-val');
               if (hybridArc) {
-                hybridArc.setAttribute('d', createArcPath(cx, cy, 166, 90, handDeg));
+                hybridArc.setAttribute('d', createArcPath(cx, cy, 166, START_DEGREE_FOR_ANALOG_SCALE, handDeg));
                 hybridArc.setAttribute('stroke', handHex);
               }
               if (hudVal) {
@@ -2780,7 +2811,7 @@
           const decimalHrs = ms / 3600000;
           const clampedVal = clampFinite(decimalHrs, 0, MAX_POSTMEAL_TIME_HOURS, 0);
           const ratio = clampedVal / MAX_POSTMEAL_TIME_HOURS;
-          const handDeg = 90 + ratio * 270;
+          const handDeg = START_DEGREE_FOR_ANALOG_SCALE + ratio * SCALE_SWEET_MAX;
 
           activeZone = getActivePostMealZone(decimalHrs);
           const handHex = COLORS[activeZone.color].hex;
@@ -2804,7 +2835,7 @@
               const hybridArc = document.getElementById('gauge-hybrid-arc');
               const hudVal = document.getElementById('gauge-center-hud-val');
               if (hybridArc) {
-                hybridArc.setAttribute('d', createArcPath(cx, cy, 166, 90, handDeg));
+                hybridArc.setAttribute('d', createArcPath(cx, cy, 166, START_DEGREE_FOR_ANALOG_SCALE, handDeg));
                 hybridArc.setAttribute('stroke', handHex);
               }
               if (hudVal) {
@@ -2897,7 +2928,7 @@
           const goal = Math.max(1, clampFinite(state.counter.goal, 1, 999999, 100));
           const ratio = clampFinite(count / goal, 0, 1, 0);
           const pct = ratio * 100;
-          const handDeg = 90 + ratio * 270;
+          const handDeg = START_DEGREE_FOR_ANALOG_SCALE + ratio * SCALE_SWEET_MAX;
           const reachedGoal = count >= goal;
           const activeHex = reachedGoal ? '#38bdf8' : '#22c55e';
 
@@ -2927,7 +2958,7 @@
               if (pct <= 0.05) {
                 progArc.setAttribute('d', '');
               } else {
-                progArc.setAttribute('d', createArcPath(cx, cy, 166, 90, handDeg));
+                progArc.setAttribute('d', createArcPath(cx, cy, 166, START_DEGREE_FOR_ANALOG_SCALE, handDeg));
                 progArc.setAttribute('stroke', activeHex);
               }
             }
@@ -2951,7 +2982,7 @@
           const pct = getCountdownProgressPct();
           const ratio = pct / 100;
           const isDone = state.countdown.isCompleted || remMs <= 0;
-          const handDeg = 90 + ratio * 270;
+          const handDeg = START_DEGREE_FOR_ANALOG_SCALE + ratio * SCALE_SWEET_MAX;
 
           let activeHex = '#38bdf8';
           let zoneColor = 'blue';
@@ -2974,13 +3005,13 @@
             zoneStatus = `เหลือเวลาน้อยมาก • ${pct.toFixed(0)} %`;
             zoneHeading = 'เข้าสู่ช่วง 10% สุดท้าย เตรียมตัวให้พร้อม';
             zoneDesc = 'เวลาคงเหลือน้อยกว่า 10% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
-          } else if (pct >= 80) {
+          } else if (pct >= 70) {
             activeHex = '#eab308';
             zoneColor = 'yellow';
             zoneIcon = '⚠️';
             zoneStatus = `ใกล้หมดเวลา • ${pct.toFixed(0)} %`;
-            zoneHeading = 'เข้าสู่ช่วง 20% สุดท้าย เตรียมตัวให้พร้อม';
-            zoneDesc = 'เวลาคงเหลือน้อยกว่า 20% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
+            zoneHeading = 'เข้าสู่ช่วง 30% สุดท้าย เตรียมตัวให้พร้อม';
+            zoneDesc = 'เวลาคงเหลือน้อยกว่า 30% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
           } else if (pct >= 50) {
             activeHex = '#22c55e';
             zoneColor = 'green';
@@ -3012,7 +3043,7 @@
               if (pct <= 0.05) {
                 progArc.setAttribute('d', '');
               } else {
-                progArc.setAttribute('d', createArcPath(cx, cy, 166, 90, handDeg));
+                progArc.setAttribute('d', createArcPath(cx, cy, 166, START_DEGREE_FOR_ANALOG_SCALE, handDeg));
                 progArc.setAttribute('stroke', activeHex);
               }
             }
@@ -3118,6 +3149,7 @@
             btnStartLabel.textContent = isRunning
               ? 'หยุดชั่วคราว'
               : (isDone ? 'เริ่มนับใหม่' : (remMs < durMs ? 'นับถอยหลังต่อ' : 'เริ่มนับถอยหลัง'));
+              
           }
           if (btnStartPause) {
             btnStartPause.className = isRunning
