@@ -1891,7 +1891,7 @@
               lastTickSeconds.countdown = remSecCeil;
             } else if (remSecCeil < lastTickSeconds.countdown) {
               lastTickSeconds.countdown = remSecCeil;
-              if (state.currentMode === 'countdown') playTimerSound('tick');
+              //if (state.currentMode === 'countdown') playTimerSound('tick');
             }
           }
         } else {
@@ -1961,7 +1961,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
     const noteDur = Math.max(0.4, duration * 0.75);
     const noteGap = Math.min(0.42, duration * 0.35);
-    [659, 523].forEach((freq, idx) => {
+    [650, 523].forEach((freq, idx) => {
       const start = t0 + idx * noteGap;
       const end = start + noteDur;
       const osc = ctx.createOscillator();
