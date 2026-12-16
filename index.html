@@ -1638,7 +1638,7 @@
       try {
         if (!state.sound.masterEnabled) return;
         if (type === 'tick' && !state.sound.tickEnabled) return;
-        if ((type === 'chew_done' || type === 'ten_min' || type === 'countdown_done' || type === 'click') && !state.sound.alertEnabled) return;
+        if ((type === 'chew_done' || type === 'ten_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
 
         const ctx = getAudioContext();
         if (!ctx) return;
@@ -1728,9 +1728,33 @@
             gain.connect(ctx.destination);
             osc.start(startAt);
             osc.stop(startAt + 0.55);
-          });
+          }
+        );
         }
-      } catch (err) {
+        else if (type === 'sixty_min') {
+          const notes = [783.99, 987.77, 1174.66, 1567.98];
+          notes.forEach((freq, idx) => {
+            const startAt = now + idx * 0.14;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startAt);
+
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.26, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.55);
+          }
+        );
+        }
+
+      }
+      
+      catch (err) {
         // Ignore audio errors safely
       }
     }
@@ -1934,7 +1958,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             state.countdown.isCompleted = true;
             lastTickSeconds.countdown = -1;
             persistState();
-            timeUpSound();
+            playTimerSound('countdown_done')
             updatePersistenceIndicator(true);
             
           } else {
@@ -1988,7 +2012,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         state.postmeal.alertEveryHour = currentBlock;
         persistState();
         if (currentBlock > 0 && state.postmeal.isRunning) {
-          soundEveryHours();
+          playTimerSound('sixty_min');
         }
       }
     }
