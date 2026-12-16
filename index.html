@@ -396,7 +396,7 @@
               มาตรวัดจับเวลากินข้าว (0 – 120 นาที)
             </h2>
             <p id="dial-subtitle" class="text-xs text-slate-400">
-              เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง 120 ที่ 3 นาฬิกา
+              เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง 120  
             </p>
           </div>
           <span id="dial-geometry-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-sky-300 border border-slate-700 shrink-0">
@@ -3305,7 +3305,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         if (state.currentMode === 'eating') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_EATING_TIME} ที่ 3 นาฬิกา`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_EATING_TIME}  `;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
@@ -3356,7 +3356,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'postmeal') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_POSTMEAL_TIME_HOURS} ที่ 3 นาฬิกา`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}  `;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
