@@ -1287,7 +1287,7 @@
     // 3. STATE & PERSISTENCE
     // =========================================================================
     const CHEW_SECONDS = 30;
-    const TEN_MIN_MS = 10 * 60 * 1000;
+    const FIVE_MIN_MS = 5 * 60 * 1000;
     const MAX_COUNTDOWN_MS = 99 * 3600000 + 59 * 60000 + 59000;
     const SIXTY_MIN_MS = 60 * 60 * 1000;
     const defaultState = {
@@ -1638,7 +1638,7 @@
       try {
         if (!state.sound.masterEnabled) return;
         if (type === 'tick' && !state.sound.tickEnabled) return;
-        if ((type === 'chew_done' || type === 'ten_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
+        if ((type === 'chew_done' || type === 'five_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
 
         const ctx = getAudioContext();
         if (!ctx) return;
@@ -1692,7 +1692,7 @@
           osc.start(now);
           osc.stop(now + 0.55);
 
-        } else if (type === 'ten_min') {
+        } else if (type === 'five_min') {
           const notes = [523.25, 783.99, 1046.5];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.16;
@@ -1996,12 +1996,12 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
    
 
     function soundAlert(eatingMs) {
-      const currentBlock = Math.floor(Math.max(0, eatingMs) / TEN_MIN_MS);
+      const currentBlock = Math.floor(Math.max(0, eatingMs) / FIVE_MIN_MS);
       if (currentBlock > state.eating.last10MinBlock) {
         state.eating.last10MinBlock = currentBlock;
         persistState();
         if (currentBlock > 0 && state.eating.isRunning) {
-          playTimerSound('ten_min');
+          playTimerSound('five_min');
         }
       }
     }
@@ -3690,7 +3690,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         } else {
           const currentMs = Math.max(0, clampFinite(t.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0));
           if (key === 'eating') {
-            t.last10MinBlock = Math.floor(currentMs / TEN_MIN_MS);
+            t.last10MinBlock = Math.floor(currentMs / FIVE_MIN_MS);
           }
           lastTickSeconds[key] = Math.floor(currentMs / 1000);
           t.startTimestamp = now;
@@ -3756,7 +3756,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds[key] = Math.floor(nextMs / 1000);
         }
         if (key === 'eating') {
-          state.eating.last10MinBlock = Math.floor(nextMs / TEN_MIN_MS);
+          state.eating.last10MinBlock = Math.floor(nextMs / FIVE_MIN_MS);
         }
 
         persistState();
