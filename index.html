@@ -396,7 +396,7 @@
               มาตรวัดจับเวลากินข้าว (0 – 120 นาที)
             </h2>
             <p id="dial-subtitle" class="text-xs text-slate-400">
-              เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง 120  
+              เรือนไมล์รถยนต์ เริ่มเลข 0 ถึง 120  
             </p>
           </div>
           <span id="dial-geometry-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-sky-300 border border-slate-700 shrink-0">
@@ -758,11 +758,11 @@
     // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 120; // 120 minutes
-    const MAX_POSTMEAL_TIME_HOURS = 20; // 18 hours
+    const MAX_EATING_TIME = 120; 
+    const MAX_POSTMEAL_TIME_HOURS = 20; 
     const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
-    const START_DEGREE_FOR_ANALOG_SCALE = 135;
-    const SCALE_SWEET_MAX = 270;
+    const START_DEGREE_FOR_ANALOG_SCALE = 130;
+    const SCALE_SWEET_MAX = 280;
     const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
@@ -1712,24 +1712,36 @@
           });
 
         } else if (type === 'countdown_done') {
-          const notes = [783.99, 987.77, 1174.66, 1567.98];
-          notes.forEach((freq, idx) => {
-            const startAt = now + idx * 0.14;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, startAt);
+           const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const duration = 1.20;
+  const step = duration + 0.5;
 
-            gain.gain.setValueAtTime(0.001, startAt);
-            gain.gain.exponentialRampToValueAtTime(0.26, startAt + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
+  for (let i = 0; i < 1; i++) {
+    const t0 = now + i * step;
 
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(startAt);
-            osc.stop(startAt + 0.55);
-          }
-        );
+    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
+    const noteDur = Math.max(0.4, duration * 0.75);
+    const noteGap = Math.min(0.42, duration * 0.35);
+    [665, 529].forEach((freq, idx) => {
+      const start = t0 + idx * noteGap;
+      const end = start + noteDur;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.50, start + 0.010);
+      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
+      gain.gain.linearRampToValueAtTime(0, end);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(end + 0.005);
+    });
+  }
         }
         else if (type === 'sixty_min') {
           const notes = [783.99, 987.77, 1174.66, 1567.98];
@@ -2407,7 +2419,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             } else if (!isEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(16)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(14)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
@@ -2419,7 +2431,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             const barFontSize = Math.max(22, Math.round(46 * hudScale));
             html += `
               <text x="${cx}" y="${cy - 46}" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING BAR GAUGE' : 'DIGESTION BAR GAUGE'}</text>
-              <text id="gauge-center-hud-val" x="${cx}" y="${cy + 4}" fill="#ef4444" font-size="${barFontSize}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">0.0</text>
+              <text id="gauge-center-hud-val" x="${cx}" y="${cy + 4}" fill="#ef4444" font-size="${barFontSize * 1.35}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">0.0</text>
               <text x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${isEating ? `MINUTES (0–${MAX_EATING_TIME})` : `HOURS (0–${MAX_POSTMEAL_TIME_HOURS})`}</text>
             `;
           } else {
@@ -2427,7 +2439,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
               const hybFontSize = Math.max(16, Math.round(30 * hudScale));
               html += `
                 <text x="${cx}" y="${cy - 54}" fill="#94a3b8" font-size="10.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">HYBRID HUD</text>
-                <text id="gauge-center-hud-val" x="${cx}" y="${cy + 52}" fill="#38bdf8" font-size="${hybFontSize}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" style="font-family: ${fontCfg.svgFamily};">0.0</text>
+                <text id="gauge-center-hud-val" x="${cx}" y="${cy + 62}" fill="#38bdf8" font-size="${hybFontSize * 1.5}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" style="font-family: ${fontCfg.svgFamily};">0.0</text>
               `;
             } else {
               html += `
@@ -2500,14 +2512,14 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             const fontWeight = isCardinal ? '500' : dfWeight;
             const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
 
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${h}</text>`;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize * 1.0}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${h}</text>`;
           }
 
           if (style === 'bar') {
             const bar24FontSize = Math.max(20, Math.round(40 * hudScale));
             html += `
               <text x="${cx}" y="${cy - 48}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">24H DIGITAL BAR</text>
-              <text id="clock24-center-hud" x="${cx}" y="${cy + 2}" fill="#22c55e" font-size="${bar24FontSize * 0.67}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">12:00</text>
+              <text id="clock24-center-hud" x="${cx}" y="${cy - 2}" fill="#22c55e" font-size="${bar24FontSize * 1.5}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">12:00</text>
               <text id="clock24-date-svg" x="${cx}" y="${cy + 52}" fill="#38bdf8" font-size="${bar24FontSize * 0.67}" font-weight="400" text-anchor="middle" class="digital-progress" font-family=${fontCfg.svgFamily}></text>
             `;
           } else {
@@ -2652,7 +2664,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             const barCntSize = Math.max(22, Math.round(48 * hudScale));
             html += `
               <text id="counter-dial-title" x="${cx}" y="${cy - 48}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">COUNTER BAR</text>
-              <text id="counter-center-hud-val" x="${cx}" y="${cy + 4}" fill="#22c55e" font-size="${barCntSize}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">0</text>
+              <text id="counter-center-hud-val" x="${cx}" y="${cy + 0}" fill="#22c55e" font-size="${barCntSize * 1.5}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">0</text>
               <text id="counter-dial-goal-text" x="${cx}" y="${cy + 48}" fill="#38bdf8" font-size="11.5" font-weight="500" text-anchor="middle" class="exo-dial-subtext">GOAL: 100</text>
             `;
           } else {
@@ -2677,8 +2689,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
           if (style === 'bar') {
             html += `
-              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg, startDeg + 0.5001 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
-              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.5001 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.80 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3.5" stroke-opacity="0.8" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 12, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-opacity="0.9" stroke-linecap="butt" />
             `;
@@ -2687,7 +2699,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             html += `
               <path d="${createArcPath(cx, cy, cdTrackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
-              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.70 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.70 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" stroke-linecap="butt" />
               <path id="countdown-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
@@ -2791,7 +2803,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             updateSegmentedBarDisplay(ratio, handHex);
             const hudVal = document.getElementById('gauge-center-hud-val');
             if (hudVal) {
-              hudVal.textContent = decimalMins.toFixed(1);
+              hudVal.textContent = decimalMins.toFixed(2);
               hudVal.setAttribute('fill', handHex);
             }
           } else {
@@ -2810,7 +2822,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
                 hybridArc.setAttribute('stroke', handHex);
               }
               if (hudVal) {
-                hudVal.textContent = `${decimalMins.toFixed(1)}m`;
+                hudVal.textContent = `${decimalMins.toFixed(2)}`;
                 hudVal.setAttribute('fill', handHex);
               }
             }
@@ -2839,7 +2851,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             updateSegmentedBarDisplay(ratio, handHex);
             const hudVal = document.getElementById('gauge-center-hud-val');
             if (hudVal) {
-              hudVal.textContent = decimalHrs.toFixed(1);
+              hudVal.textContent = decimalHrs.toFixed(2);
               hudVal.setAttribute('fill', handHex);
             }
           } else {
@@ -2858,7 +2870,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
                 hybridArc.setAttribute('stroke', handHex);
               }
               if (hudVal) {
-                hudVal.textContent = `${decimalHrs.toFixed(1)}h`;
+                hudVal.textContent = `${decimalHrs.toFixed(2)}`;
                 hudVal.setAttribute('fill', handHex);
               }
             }
@@ -3305,7 +3317,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         if (state.currentMode === 'eating') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_EATING_TIME}  `;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์  เริ่มเลข 0 ถึง ${MAX_EATING_TIME}  `;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
@@ -3356,7 +3368,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'postmeal') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}  `;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์  เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}  `;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
@@ -3460,8 +3472,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'counter') {
           if (dialTitle) dialTitle.textContent = 'มาตรวัดนับจำนวน (Counter Gauge 0% – 100%)';
-          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 270° แสดงสัดส่วนจำนวนนับเทียบกับเป้าหมาย';
-          if (dialBadge) dialBadge.textContent = 'COUNTER • 270°';
+          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์  แสดงสัดส่วนจำนวนนับเทียบกับเป้าหมาย';
+          if (dialBadge) dialBadge.textContent = 'COUNTER';
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Counter Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
           if (controlsSub) controlsSub.textContent = 'ปุ่มเพิ่ม/ลดจำนวน ตั้งชื่อ และตั้งเป้าหมาย';
