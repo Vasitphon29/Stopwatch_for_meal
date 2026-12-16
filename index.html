@@ -1833,6 +1833,71 @@
       window.setTimeout(() => playTimerSound('chew_done'), 260);
     }
 
+    function soundEveryHours(repeatCount = 1, repeatGap = 0.50) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const duration = 1.20;
+  const step = duration + repeatGap;
+
+  for (let i = 0; i < repeatCount; i++) {
+    const t0 = now + i * step;
+
+    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
+    const noteDur = Math.max(0.4, duration * 0.75);
+    const noteGap = Math.min(0.42, duration * 0.35);
+    [659, 523].forEach((freq, idx) => {
+      const start = t0 + idx * noteGap;
+      const end = start + noteDur;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(1.00, start + 0.010);
+      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
+      gain.gain.linearRampToValueAtTime(0, end);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(end + 0.005);
+    });
+  }
+}
+function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+  const duration = 1.20;
+  const step = duration + repeatGap;
+
+  for (let i = 0; i < repeatCount; i++) {
+    const t0 = now + i * step;
+
+    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
+    const noteDur = Math.max(0.4, duration * 0.75);
+    const noteGap = Math.min(0.42, duration * 0.35);
+    [650, 523].forEach((freq, idx) => {
+      const start = t0 + idx * noteGap;
+      const end = start + noteDur;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(1.00, start + 0.010);
+      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
+      gain.gain.linearRampToValueAtTime(0, end);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(end + 0.005);
+    });
+  }
+}
+
     function processSecondTicks() {
       try {
         if (state.eating.isRunning) {
@@ -1917,70 +1982,7 @@
     }
     
 
-   function soundEveryHours(repeatCount = 1, repeatGap = 0.50) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const now = ctx.currentTime;
-  const duration = 1.20;
-  const step = duration + repeatGap;
-
-  for (let i = 0; i < repeatCount; i++) {
-    const t0 = now + i * step;
-
-    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
-    const noteDur = Math.max(0.4, duration * 0.75);
-    const noteGap = Math.min(0.42, duration * 0.35);
-    [659, 523].forEach((freq, idx) => {
-      const start = t0 + idx * noteGap;
-      const end = start + noteDur;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(1.00, start + 0.010);
-      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
-      gain.gain.linearRampToValueAtTime(0, end);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(end + 0.005);
-    });
-  }
-}
-function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const now = ctx.currentTime;
-  const duration = 1.20;
-  const step = duration + repeatGap;
-
-  for (let i = 0; i < repeatCount; i++) {
-    const t0 = now + i * step;
-
-    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
-    const noteDur = Math.max(0.4, duration * 0.75);
-    const noteGap = Math.min(0.42, duration * 0.35);
-    [650, 523].forEach((freq, idx) => {
-      const start = t0 + idx * noteGap;
-      const end = start + noteDur;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(1.00, start + 0.010);
-      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
-      gain.gain.linearRampToValueAtTime(0, end);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(end + 0.005);
-    });
-  }
-}
+   
 
     function soundAlert(eatingMs) {
       const currentBlock = Math.floor(Math.max(0, eatingMs) / TEN_MIN_MS);
