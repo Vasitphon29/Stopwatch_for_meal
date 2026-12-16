@@ -1712,36 +1712,24 @@
           });
 
         } else if (type === 'countdown_done') {
-           const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const now = ctx.currentTime;
-  const duration = 1.20;
-  const step = duration + 0.5;
+          const notes = [783.99, 987.77, 1174.66, 1567.98];
+          notes.forEach((freq, idx) => {
+            const startAt = now + idx * 0.14;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startAt);
 
-  for (let i = 0; i < 1; i++) {
-    const t0 = now + i * step;
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.26, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
 
-    // เล่นเสียงกริ่งลิฟต์ 2 จังหวะ (Ding-Dong) พร้อมเฟดปิดสนิท
-    const noteDur = Math.max(0.4, duration * 0.75);
-    const noteGap = Math.min(0.42, duration * 0.35);
-    [665, 529].forEach((freq, idx) => {
-      const start = t0 + idx * noteGap;
-      const end = start + noteDur;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-
-      gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(0.50, start + 0.010);
-      gain.gain.exponentialRampToValueAtTime(0.002, end - 0.03);
-      gain.gain.linearRampToValueAtTime(0, end);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(end + 0.005);
-    });
-  }
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.55);
+          }
+        );
         }
         else if (type === 'sixty_min') {
           const notes = [783.99, 987.77, 1174.66, 1567.98];
