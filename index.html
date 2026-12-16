@@ -1887,7 +1887,7 @@
           osc.start(now);
           osc.stop(now + 0.05);
 
-        } else if (type === 'chew_done') {
+        } else if (type === 'chew_done' || type === 'sixty_min') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
@@ -1921,7 +1921,7 @@
             osc.stop(startAt + 0.48);
           });
 
-        } else if (type === 'countdown_done' || type === 'sixty_min') {
+        } else if (type === 'countdown_done') {
           const notes = [783.99, 987.77, 1174.66, 1567.98];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.14;
