@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>นาฬิกาโภชนาการและการย่อยอาหาร (Meal, Digestion & Utility Cluster)</title>
+  <title>นาฬิกาโภชนาการและการย่อยอาหาร (Meal, Buffet, Digestion & Utility Cluster)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +25,7 @@
   <link href="https://fonts.cdnfonts.com/css/taxi-meter" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap" rel="stylesheet">
+
   <style>
     /* Explicit @font-face declarations with safe multi-source fallbacks */
     @font-face {
@@ -55,17 +56,46 @@
     }
 
     html, body {
-      
       max-width: 100%;
       max-height: 100%;
       overflow-x: hidden;
     }
 
     body {
-      font-family: "Kanit",'Prompt', 'Noto Sans Thai', 'Exo 2', sans-serif;
+      font-family: "Kanit", 'Prompt', 'Noto Sans Thai', 'Exo 2', sans-serif;
       background-color: #000000;
       color: #f8fafc;
       min-height: 100vh;
+    }
+
+    /* Smooth Slide-in from Left Animation when revealing hidden dial/digital/status */
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-56px) scale(0.97);
+      }
+      65% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .animate-slide-in-left {
+      animation: slideInFromLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .animate-slide-in-left-delay-1 {
+      animation: slideInFromLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+      will-change: transform, opacity;
+    }
+
+    .animate-slide-in-left-delay-2 {
+      animation: slideInFromLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      will-change: transform, opacity;
     }
 
     /* Digital Clock Display Box directly underneath the Analog Dial */
@@ -73,7 +103,7 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      max-height: 100%; 
+      max-height: 100%;
       margin: 0.75rem auto 0 auto;
       display: flex;
       align-items: center;
@@ -88,6 +118,10 @@
       user-select: none;
       overflow: hidden;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dial-digital-box.hidden {
+      display: none !important;
     }
 
     .pure-digital-digits {
@@ -108,7 +142,7 @@
       transition: color 0.3s ease, text-shadow 0.2s ease;
     }
 
-    /* 8 Digital Font Classes */
+    /* 12 Digital Font Classes */
     .font-seg-digital7-mono {
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace !important;
       font-style: normal !important;
@@ -117,7 +151,7 @@
       padding-right: 0px;
     }
     .font-seg-digit {
-      font-family: 'Digit', 'alarm clock','Digital-7 Mono', monospace !important;
+      font-family: 'Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
       font-style: normal !important;
       font-size: 58px !important;
       letter-spacing: 0.05em;
@@ -179,20 +213,19 @@
       padding-right: 0px;
     }
     .font-seg-kanit {
-      font-family: 'Kanit','Digital-7 Mono', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
+      font-family: 'Kanit', 'Digital-7 Mono', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
       font-style: normal !important;
       font-size: 55px !important;
       letter-spacing: 0.015em;
       padding-right: 0px;
     }
     .font-seg-cascadia-code {
-      font-family: 'Cascadia Code','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
+      font-family: 'Cascadia Code', 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace !important;
       font-style: normal !important;
       font-size: 50px !important;
       letter-spacing: 0.015em;
       padding-right: 0px;
     }
-
 
     .exo-dial-text,
     .exo-dial-subtext,
@@ -208,7 +241,6 @@
     }
 
     .digital-progress {
-
       font-style: normal;
       letter-spacing: 0.02em;
     }
@@ -298,7 +330,7 @@
 
   <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6">
 
-    <!-- Top Header & 6-Mode Switcher -->
+    <!-- Top Header & 7-Mode Switcher -->
     <header class="bg-slate-900/90 backdrop-blur-md border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
@@ -314,7 +346,7 @@
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าว • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลาปกติ • นับจำนวน • นับถอยหลัง 0–100% และ สามารถปิดจอ ปัดเว็บแอพทิ้ง วางมือถือ วางแท็บเล็ตได้ระหว่างกินข้าวและจับเวลาอยู่ เพราะเว็บแอพนาฬิกานี้ถูกออกแบบให้ปิดจอแต่ยังจับเวลาต่อได้ ถ้าไม่ต้องการใช้จอระหว่างกินข้าว
+            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าวปกติ (0–80 นาที) • กินเลี้ยง/บุฟเฟต์ (0–120 นาที) • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลา • นับจำนวน • นับถอยหลัง ปิดจอหรือสลับแอปได้ขณะจับเวลา
           </p>
         </div>
 
@@ -345,42 +377,48 @@
         </div>
       </div>
 
-      <!-- 6 Mode Navigation Tabs -->
-      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-4" aria-label="เลือกโหมดการทำงาน">
+      <!-- 7 Mode Navigation Tabs -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-4" aria-label="เลือกโหมดการทำงาน">
         <button type="button" id="tab-eating" onclick="switchMode('eating')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>🍽️</span>
-          <span>1. กินข้าว</span>
+          <span>1. กินข้าวปกติ</span>
+        </button>
+
+        <button type="button" id="tab-buffet" onclick="switchMode('buffet')"
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          <span>🍲</span>
+          <span>2. กินเลี้ยง/บุฟเฟต์</span>
         </button>
 
         <button type="button" id="tab-postmeal" onclick="switchMode('postmeal')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>⏳</span>
-          <span>2. หลังกินข้าว</span>
+          <span>3. หลังกินข้าว</span>
         </button>
 
         <button type="button" id="tab-clock24" onclick="switchMode('clock24')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>🕒</span>
-          <span>3. นาฬิกา 24 ชม.</span>
+          <span>4. นาฬิกา 24 ชม.</span>
         </button>
 
         <button type="button" id="tab-stopwatch" onclick="switchMode('stopwatch')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>⏱️</span>
-          <span>4. จับเวลาปกติ</span>
+          <span>5. จับเวลาปกติ</span>
         </button>
 
         <button type="button" id="tab-counter" onclick="switchMode('counter')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
           <span>🔢</span>
-          <span>5. นับจำนวน</span>
+          <span>6. นับจำนวน</span>
         </button>
 
         <button type="button" id="tab-countdown" onclick="switchMode('countdown')"
-          class="mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer">
+          class="mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border cursor-pointer col-span-2 sm:col-span-1">
           <span>⏲️</span>
-          <span>6. นับถอยหลัง</span>
+          <span>7. นับถอยหลัง</span>
         </button>
       </nav>
     </header>
@@ -389,23 +427,23 @@
     <main class="workspace-grid">
 
       <!-- LEFT PANEL: Analog Dial Card + Digital Readout Box Directly Underneath -->
-      <section class="w-full h-full bg-slate-900/90 backdrop-blur-md border border-slate-800/90 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center justify-between">
+      <section class="w-full h-full bg-slate-900/90 backdrop-blur-md border border-slate-800/90 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col items-center justify-between overflow-hidden">
         <div class="w-full flex items-start justify-between gap-2 mb-3">
           <div>
             <h2 id="dial-title" class="text-base sm:text-lg font-semibold text-slate-100">
-              มาตรวัดจับเวลากินข้าว (0 – 120 นาที)
+              มาตรวัดจับเวลากินข้าวปกติ (0 – 80 นาที)
             </h2>
             <p id="dial-subtitle" class="text-xs text-slate-400">
-              เรือนไมล์รถยนต์ เริ่มเลข 0 ถึง 120  
+              เรือนไมล์รถยนต์ สเกลหลักทุก 5 นาที (0 – 80 นาที)
             </p>
           </div>
           <span id="dial-geometry-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-sky-300 border border-slate-700 shrink-0">
-            GAUGE • 0–120m
+            GAUGE • 0–80m
           </span>
         </div>
 
-        <!-- Style & Font Selectors (Gauge Style, Digital Font, Dial Scale Font) -->
-        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 bg-slate-950/65 p-2.5 rounded-2xl border border-slate-800/90">
+        <!-- Style, Font & Digital Visibility Selectors -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2 mb-2.5 bg-slate-950/65 p-2.5 rounded-2xl border border-slate-800/90">
           <div>
             <label for="gauge-style-select" class="block text-[11px] font-medium text-slate-400 mb-1">
               🏎️ สไตล์หน้าปัดไมล์
@@ -439,7 +477,6 @@
               <option value="taxi_meter">10. Taxi Meter</option>
               <option value="kanit">11. Kanit</option>
               <option value="cascadia_code">12. Cascadia Code</option>
-
             </select>
           </div>
 
@@ -463,9 +500,44 @@
           </div>
         </div>
 
+        <!-- Display Options Bar: Toggle Digital Readout & Zen Focus Hide Mode -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-800/90">
+          <!-- Toggle Digital Box Visibility -->
+          <button type="button" id="btn-toggle-digital" onclick="toggleDigitalDisplay()"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer">
+            <span id="digital-toggle-icon">📟</span>
+            <span id="digital-toggle-label">จอดิจิตอล: แสดง</span>
+          </button>
+
+          <!-- Focus / Zen Hide Mode Checkbox (Only visible in Eating & Buffet modes) -->
+          <label id="zen-hide-option-label" for="chk-hide-while-running"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-700/90 text-slate-200 hover:border-sky-400/50 transition cursor-pointer select-none">
+            <input type="checkbox" id="chk-hide-while-running" onchange="onToggleHideWhileRunning(this.checked)"
+              class="w-4 h-4 rounded accent-sky-400 cursor-pointer" />
+            <span>🙈 ซ่อนหน้าปัด/จอดิจิตอล/คำอธิบายระหว่างจับเวลา</span>
+          </label>
+        </div>
+
+        <!-- Focus / Zen Mode Placeholder Banner (Shown ONLY when running & hideWhileRunning is enabled in eating/buffet) -->
+        <div id="zen-running-banner" class="hidden w-full max-w-[440px] mx-auto my-auto py-12 px-6 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900/90 border border-sky-500/30 shadow-inner flex flex-col items-center justify-center text-center gap-3">
+          <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-3xl shadow-lg shadow-sky-500/10">
+            🧘‍♂️
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            <span>กำลังจับเวลาเบื้องหลัง (Focus Mode)</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-100">
+            ซ่อนหน้าปัดและตัวเลขเพื่อการกินอย่างมีสติ
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
+            ระบบยังคงนับเวลาและส่งเสียงแจ้งเตือนตามปกติ กดปุ่ม <strong class="text-amber-300">"หยุดชั่วคราว"</strong> หรือปิดตัวเลือกซ่อน เพื่อดูเวลาปัจจุบันพร้อมแอนิเมชันจากฝั่งซ้าย
+          </p>
+        </div>
+
         <!-- Square Analog Dial + Clean Digital Readout Box Directly Underneath -->
-        <div class="w-full max-w-[440px] mx-auto flex flex-col items-center my-auto py-1">
-          <div class="relative w-full aspect-square flex items-center justify-center">
+        <div id="dial-visual-wrapper" class="w-full max-w-[440px] mx-auto flex flex-col items-center my-auto py-1">
+          <div id="analog-dial-container" class="relative w-full aspect-square flex items-center justify-center">
             <svg id="analog-dial-svg" viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)]" role="img" aria-label="หน้าปัดเข็ม"></svg>
           </div>
 
@@ -500,7 +572,7 @@
 
         <div class="flex-1 flex flex-col justify-center gap-3 my-auto">
 
-          <!-- Timer Modes Controls (Eating, Post-Meal, Stopwatch, Countdown) -->
+          <!-- Timer Modes Controls (Eating, Buffet, Post-Meal, Stopwatch, Countdown) -->
           <div id="timer-controls-box" class="flex flex-col gap-3">
             <div class="grid grid-cols-2 gap-3">
               <button type="button" id="btn-start-pause" onclick="toggleTimer()"
@@ -516,7 +588,7 @@
               </button>
             </div>
 
-            <!-- Countdown Duration Setup (Mode 6) -->
+            <!-- Countdown Duration Setup (Mode 7) -->
             <div id="countdown-setup-box" class="hidden w-full bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 flex flex-col gap-2.5">
               <div class="flex items-center justify-between text-xs text-slate-300">
                 <span class="font-semibold">⚙️ ตั้งเวลานับถอยหลัง (ชม. : นาที : วินาที)</span>
@@ -544,7 +616,7 @@
               </div>
             </div>
 
-            <!-- Countdown Quick Presets (Mode 6) -->
+            <!-- Countdown Quick Presets (Mode 7) -->
             <div id="countdown-presets-row" class="hidden grid grid-cols-4 gap-2 max-h-52 overflow-y-auto lap-scroll pr-1">
               <button type="button" onclick="setCountdownPreset(5)" class="py-1.5 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">5 S.</button>
               <button type="button" onclick="setCountdownPreset(10)" class="py-1.5 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">10 S.</button>
@@ -564,7 +636,7 @@
               <button type="button" onclick="setCountdownPreset(3600)" class="py-1.5 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">1 H.</button>
             </div>
 
-            <!-- Stopwatch Lap & Clear Row (Mode 4) -->
+            <!-- Stopwatch Lap & Clear Row (Mode 5) -->
             <div id="stopwatch-actions-row" class="hidden grid grid-cols-2 gap-2.5">
               <button type="button" id="btn-lap" onclick="recordStopwatchLap()"
                 class="py-3 px-3 rounded-xl font-semibold text-sm bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 transition cursor-pointer flex items-center justify-center gap-1.5">
@@ -579,7 +651,7 @@
               </button>
             </div>
 
-            <!-- Chewing Helper Buttons (Mode 1) -->
+            <!-- Chewing Helper Buttons (Modes 1 & 2) -->
             <div id="chew-buttons-row" class="grid grid-cols-3 gap-2">
               <button type="button" id="btn-chew-start" onclick="startChewBite()"
                 class="btn-chew-primary col-span-2 py-3 px-3 rounded-xl font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-1.5">
@@ -603,13 +675,13 @@
               <span>🔔 ทดสอบเสียงติ๊ก 1 วินาที &amp; เสียงแจ้งเตือน</span>
             </button>
 
-            <!-- Quick Transition Button (Mode 1 -> Mode 2) -->
+            <!-- Quick Transition Button (Modes 1 & 2 -> Mode 3 Post-Meal) -->
             <button type="button" id="btn-finish-eating" onclick="finishEatingAndStartPostMeal()"
               class="w-full py-3 px-4 rounded-xl font-medium text-sm bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2 cursor-pointer">
               <span>✅ กินเสร็จแล้ว → เริ่มจับเวลาหลังกินข้าวทันที</span>
             </button>
 
-            <!-- Stopwatch Laps Box (Mode 4) -->
+            <!-- Stopwatch Laps Box (Mode 5) -->
             <div id="stopwatch-laps-box" class="hidden w-full bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
               <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5 px-1">
                 <span>รายการจับรอบ (Lap Times)</span>
@@ -621,7 +693,7 @@
             </div>
           </div>
 
-          <!-- 24-Hour Clock Controls (Mode 3) -->
+          <!-- 24-Hour Clock Controls (Mode 4) -->
           <div id="clock24-controls-box" class="hidden flex flex-col gap-3 bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
             <div class="flex items-center justify-between gap-2">
               <label for="sim-slider" class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2">
@@ -646,7 +718,7 @@
             </div>
           </div>
 
-          <!-- Counter Mode Controls (Mode 5) -->
+          <!-- Counter Mode Controls (Mode 6) -->
           <div id="counter-controls-box" class="hidden flex flex-col gap-3">
             <div class="grid grid-cols-3 gap-2.5">
               <button type="button" onclick="adjustCounter(-1)"
@@ -717,16 +789,16 @@
 
       <!-- BOTTOM FULL-WIDTH PANEL: Color Legend, Current Zone Status & Advice Card -->
       <section id="status-card" class="workspace-recommendations bg-slate-900/90 backdrop-blur-md border-2 border-red-500/50 rounded-3xl p-5 sm:p-6 shadow-2xl transition-colors duration-300">
-        <div id="dial-legend" class="w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+        <div id="dial-legend" class="w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
 
         <div class="flex items-start justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
               <span id="status-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-red-500/20 text-red-300 border border-red-500/40">
-                สีแดง • ห้าม / เร็วเกินไป
+                สีแดง • กินเร็วเกินไป
               </span>
               <span id="status-range" class="text-xs text-slate-400 font-medium">
-                ช่วง 0 – 15 นาที
+                ช่วง 0 – 10 นาที
               </span>
             </div>
             <h3 id="status-heading" class="text-lg sm:text-xl font-bold text-white mt-1">
@@ -739,7 +811,7 @@
         </div>
 
         <p id="status-description" class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">
-          สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดี
+          สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดีเลยนะ
         </p>
 
         <div id="zone-breakdown-wrapper" class="mt-4 pt-4 border-t border-slate-800/90">
@@ -755,22 +827,24 @@
 
   <script>
     // =========================================================================
-    // 1. SAFE STORAGE WRAPPER & FONT METRICS CONFIG
+    // 1. SAFE STORAGE WRAPPER & CONFIGURATION CONSTANTS
     // =========================================================================
-    const STORAGE_KEY = 'meal_digestion_timer_stable_v1';
-    const MAX_EATING_TIME = 120; 
-    const MAX_POSTMEAL_TIME_HOURS = 20; 
-    const MAX_POWER_SCALE_SEGMENTS = 360; // Max scale factor for SVG gauge
+    const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
+    const MAX_NORMAL_EATING_TIME = 80;  // Mode 1: Normal Meal (0 - 80 minutes, major ticks every 5m)
+    const MAX_BUFFET_EATING_TIME = 120; // Mode 2: Buffet / Feast (0 - 120 minutes, major ticks every 10m)
+    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 20 hours)
+    const MAX_POWER_SCALE_SEGMENTS = 360;
     const START_DEGREE_FOR_ANALOG_SCALE = 130;
     const SCALE_SWEET_MAX = 280;
-    const VALID_MODES = ['eating', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
+
+    const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
-    // 8 Digital Fonts (including Digital-7 Mono upright and italic)
+    // 12 Digital Fonts
     const VALID_DIGITAL_FONTS = {
       digital7_mono: {
         className: 'font-seg-digital7-mono',
-        svgFamily: "'Digital-7 Mono', 'Digital-7 Mono', 'alarm clock', monospace",
+        svgFamily: "'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
         widthFactor: 1.02,
         svgHudScale: 1.00
@@ -840,103 +914,21 @@
       },
       kanit: {
         className: 'font-seg-kanit',
-        svgFamily: "'Kanit','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
+        svgFamily: "'Kanit', 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72
       },
       cascadia_code: {
         className: 'font-seg-cascadia-code',
-        svgFamily: "'Cascadia Code','Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
+        svgFamily: "'Cascadia Code', 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72
-      },
-
-    };
-    
-    //Date fonts
-    const DateFonts = {
-      digital7_mono: {
-        className: 'font-seg-digital7-mono',
-        svgFamily: "Digital-7 Mono",
-        svgStyle: 'normal',
-        widthFactor: 1.02,
-        svgHudScale: 1.00
-      },
-      digit: {
-        className: 'font-seg-digit',
-        svgFamily: "Digit",
-        svgStyle: 'normal',
-        widthFactor: 0.95,
-        svgHudScale: 0.99
-      },
-      alarm: {
-        className: 'font-seg-alarm',
-        svgFamily: "alarm clock",
-        svgStyle: 'normal',
-        widthFactor: 1.00,
-        svgHudScale: 1.00
-      },
-      dseg7_classic: {
-        className: 'font-seg-dseg7-classic',
-        svgFamily: "DSEG7-Classic",
-        svgStyle: 'normal',
-        widthFactor: 0.74,
-        svgHudScale: 0.75
-      },
-      dseg7_modern: {
-        className: 'font-seg-dseg7-modern',
-        svgFamily: "DSEG7-Modern",
-        svgStyle: 'normal',
-        widthFactor: 0.74,
-        svgHudScale: 0.75
-      },
-      dseg14: {
-        className: 'font-seg-dseg14',
-        svgFamily: "DSEG14-Classic",
-        svgStyle: 'normal',
-        widthFactor: 0.70,
-        svgHudScale: 0.72
-      },
-      orbitron: {
-        className: 'font-seg-orbitron',
-        svgFamily: "Orbitron",
-        svgStyle: 'normal',
-        widthFactor: 0.76,
-        svgHudScale: 0.78
-      },
-      sharetech: {
-        className: 'font-seg-sharetech',
-        svgFamily: "Share Tech Mono",
-        svgStyle: 'normal',
-        widthFactor: 0.88,
-        svgHudScale: 0.90
-      },
-      taxi_meter: {
-        className: 'font-seg-taxi-meter',
-        svgFamily: "Taxi Meter",
-        svgStyle: 'normal',
-        widthFactor: 0.70,
-        svgHudScale: 0.72
-      },
-      kanit: {
-        className: 'font-seg-kanit',
-        svgFamily: "Kanit",
-        svgStyle: 'normal',
-        widthFactor: 0.70,
-        svgHudScale: 0.72
-      },
-      cascadia_code: {
-        className: 'font-seg-cascadia-code',
-        svgFamily: "Cascadia-Code",
-        svgStyle: 'normal',
-        widthFactor: 0.50,
-        svgHudScale: 0.52
       }
     };
 
-    // 8 Dial Scale Fonts (including Gill Sans and Race Sport Free)
+    // 10 Dial Scale Fonts
     const VALID_DIAL_FONTS = {
       gill: {
         family: "'Gill Sans', 'Gill Sans 2', 'Titillium Web', 'Exo 2', 'Prompt', sans-serif",
@@ -984,14 +976,11 @@
         weight: '400'
       },
       cascadia_code: {
-        family: "'Cascadia Code','Kanit', sans-serif",
+        family: "'Cascadia Code', 'Kanit', sans-serif",
         scale: 1.05,
         weight: '400'
       }
-      
-
     };
-    
 
     function safeLoadState() {
       try {
@@ -1061,8 +1050,7 @@
         badgeBorder: 'border-sky-200/40',
         cardBorder: 'border-sky-200/50',
         label: 'สีมิ้น'
-      }
-      ,
+      },
       blue: {
         hex: '#38bdf8',
         badgeBg: 'bg-sky-500/20',
@@ -1070,19 +1058,17 @@
         badgeBorder: 'border-sky-500/40',
         cardBorder: 'border-sky-500/50',
         label: 'สีฟ้า'
-      }
-      ,
+      },
       darkblue: {
-        hex: '#CC00FF',
+        hex: '#c084fc',
         badgeBg: 'bg-purple-500/20',
-        badgeText: 'text-purple-400',
+        badgeText: 'text-purple-300',
         badgeBorder: 'border-purple-500/40',
         cardBorder: 'border-purple-500/50',
         label: 'สีม่วง'
-      }
-      ,
+      },
       purple: {
-        hex: '#FC79E4',
+        hex: '#f472b6',
         badgeBg: 'bg-pink-500/20',
         badgeText: 'text-pink-300',
         badgeBorder: 'border-pink-500/40',
@@ -1091,65 +1077,106 @@
       }
     };
 
+    // Mode 1: Normal Meal Zones (0 - 60 Minutes, Major ticks every 5 minutes)
     const EATING_ZONES = [
       {
         start: 0, end: 10, color: 'red', icon: '🛑',
         statusText: 'สีแดง • กินเร็วเกินไป',
         rangeText: '0 – 10 นาที',
         heading: 'กินเร็วเกินไป สมองยังไม่รับรู้ความอิ่ม',
-        description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดีเลยนะ'
+        description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดี'
       },
       {
         start: 10, end: 15, color: 'orange', icon: '⚠️',
-        statusText: 'สีเหลือง • ยังถือว่ากินเร็วอยู่',
+        statusText: 'สีส้ม • ยังค่อนข้างเร็ว',
         rangeText: '10 – 15 นาที',
-        heading: 'ค่อนข้างเร็ว ควรชะลอจังหวะการเคี้ยว',
-        description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิดนะ'
+        heading: 'ยังถือว่ากินเร็วอยู่ ควรชะลอจังหวะการเคี้ยว',
+        description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิด'
       },
       {
         start: 15, end: 20, color: 'yellow', icon: '👌',
         statusText: 'สีเหลือง • พอใช้',
         rangeText: '15 – 20 นาที',
-        heading: 'ถือว่าอยู่ในระดับพอใช้',
-        description: 'เพิ่งผ่านไปแค่ 15 นาทีเอง ถือว่าอยู่ในระดับพอใช้ ค่อยๆ กินนะ เดี๋ยวจะจุกหรือปวดท้องเอา ขอเวลาอีกสัก 5-10 นาทีค่อยๆ เคี้ยวให้ละเอียดก่อนนะ'
+        heading: 'อยู่ในระดับพอใช้ ค่อยๆ เคี้ยวต่อไป',
+        description: 'ผ่านไป 15 นาทีแล้ว ถือว่าอยู่ในระดับพอใช้ ค่อยๆ ทานต่อไปอีกสัก 5–10 นาทีเพื่อให้ฮอร์โมนความอิ่มทำงานเต็มที่'
       },
       {
         start: 20, end: 30, color: 'green', icon: '✅',
-        statusText: 'สีเขียว • แนะนำ',
+        statusText: 'สีเขียว • แนะนำ / ดีมาก',
         rangeText: '20 – 30 นาที',
-        heading: 'ระยะเวลาที่ดี ร่างกายเริ่มส่งสัญญาณอิ่ม',
-        description: 'นี่แหละ เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดีนะ'
+        heading: 'ระยะเวลาที่แนะนำ ร่างกายเริ่มส่งสัญญาณอิ่มพอดี',
+        description: 'นี่คือช่วงเวลาที่ดีสำหรับการทานมื้อปกติ ระบบย่อยอาหารทำงานได้อย่างราบรื่น เคี้ยวละเอียด และเริ่มรู้สึกอิ่มอย่างเหมาะสม'
       },
       {
         start: 30, end: 40, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: `30 - 40 นาที`,
-        heading: 'เวลาทองของการกิน (Optimal Eating Window)',
-        description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
+        rangeText: '30 – 40 นาที',
+        heading: 'เวลาทองของมื้อปกติ (Optimal Normal Meal Window)',
+        description: 'ดีที่สุดต่อสุขภาพสำหรับมื้อปกติ! ดูดซึมสารอาหารได้เต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดได้ดีเยี่ยม หากอิ่มแล้วสามารถวางช้อนได้เลย'
       },
       {
-        start: 40, end: 60, color: 'darkblue', icon: '🟣',
-        statusText: 'สีม่วง • ยังโอเค',
-        rangeText: `40 - 60 นาที`,
-        heading: 'ยังโอเคสำหรับมื้อกินเลี้ยงฉลองต่างๆ หรือ มื้อที่มีปริมาณอาหารเยอะ',
-        description: 'ยังกินต่อได้กรณีกินเลี้ยงฉลอง หรือ ปริมาณอาหารเยอะ หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
-      },
-      {
-        start: 60, end: MAX_EATING_TIME, color: 'purple', icon: '✋',
-        statusText: 'สีชมพู • อิ่มแล้วนานเกิน',
-        rangeText: `60 – ${MAX_EATING_TIME} นาที`,
-        heading: 'ร่างกายเริ่มอิ่มแล้ว ยกเว้นกรณีเหมาะสำหรับกินเป็นบุฟเฟต์',
-        description: 'หากร่างกายบอกว่าอิ่มแล้ว แนะนำว่าให้หยุดกิน เก็บจาน และพักกระเพาะอาหาร ยกเว้นกรณีกินที่เป็นบุฟเฟต์และยังไม่อิ่ม'
-      },
+        start: 40, end: MAX_NORMAL_EATING_TIME, color: 'darkblue', icon: '🟣',
+        statusText: 'สีม่วง • อิ่มพอดี / แนะนำให้หยุดกิน',
+        rangeText: `40 – ${MAX_NORMAL_EATING_TIME} นาที`,
+        heading: 'ใช้เวลาครบมื้อปกติแล้ว แนะนำให้วางช้อนและพักกระเพาะ',
+        description: 'สำหรับมื้ออาหารปกติ 45–80 นาทีถือว่าเพียงพอและสมบูรณ์แล้ว หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ'
+      }
     ];
 
+    // Mode 2: Buffet / Feast Zones (0 - 120 Minutes, Major ticks every 10 minutes)
+    const BUFFET_ZONES = [
+      {
+        start: 0, end: 15, color: 'red', icon: '🛑',
+        statusText: 'สีแดง • เร็วเกินไปสำหรับบุฟเฟต์',
+        rangeText: '0 – 15 นาที',
+        heading: 'อย่ารีบตักและรีบกินในช่วง 15 นาทีแรก!',
+        description: 'การรีบกินช่วงเปิดโต๊ะทำให้กระเพาะขยายตัวกะทันหัน จุกแน่นเร็ว และอิ่มหลอกตั้งแต่ยังไม่ทันได้ลิ้มรสอาหารจานโปรด ค่อยๆ เดินดูไลน์อาหารและเคี้ยวช้าๆ'
+      },
+      {
+        start: 15, end: 30, color: 'orange', icon: '🟠',
+        statusText: 'สีส้ม • ช่วงวอร์มอัพกระเพาะ',
+        rangeText: '15 – 30 นาที',
+        heading: 'ค่อยๆ ไล่ระดับจากจานเบาไปหาจานหลัก',
+        description: 'ร่างกายเริ่มปรับตัวเข้าสู่จังหวะมื้อเลี้ยง แนะนำให้สลับทานผัก ซุป หรือโปรตีนย่อยง่าย ควบคู่กับการจิบน้ำเปล่าเล็กน้อย อย่าเพิ่งอัดแป้งหรือน้ำอัดลม'
+      },
+      {
+        start: 30, end: 60, color: 'green', icon: '✅',
+        statusText: 'สีเขียว • จังหวะดีสำหรับมื้อเลี้ยง',
+        rangeText: '30 – 60 นาที',
+        heading: 'จังหวะการกินและพูดคุยสังสรรค์กำลังดีเยี่ยม',
+        description: 'เป็นช่วงที่ระบบย่อยและสมองทำงานสมดุล สามารถทานได้อย่างเพลิดเพลินและอร่อยโดยไม่แน่นท้อง เคี้ยวให้ละเอียดทุกคำ'
+      },
+      {
+        start: 60, end: 90, color: 'blue', icon: '💎',
+        statusText: 'สีฟ้า • ดีที่สุดสำหรับบุฟเฟต์/กินเลี้ยง',
+        rangeText: '60 – 90 นาที',
+        heading: 'ช่วงเวลาทองของมื้อบุฟเฟต์และงานเลี้ยงฉลอง',
+        description: 'เหมาะที่สุดสำหรับมื้อใหญ่หรือบุฟเฟต์มาตรฐาน (1.30 ชม.) หากเริ่มอิ่มแล้วให้ชะลอและปิดท้ายด้วยผลไม้หรือของหวานปริมาณพอเหมาะ'
+      },
+      {
+        start: 90, end: 105, color: 'darkblue', icon: '🟣',
+        statusText: 'สีม่วง • ใกล้หมดเวลา / อิ่มแล้ว',
+        rangeText: '90 – 105 นาที',
+        heading: 'ใกล้ครบเวลาบุฟเฟต์ (1 ชม. 45 นาที) ตรวจสอบความอิ่มของร่างกาย',
+        description: 'ร่างกายได้รับพลังงานเพียงพอแล้ว หากรู้สึกอิ่ม 80–90% แนะนำให้หยุดสั่งอาหารเพิ่มเพื่อป้องกันอาการแน่นท้องและกรดไหลย้อนหลังมื้ออาหาร'
+      },
+      {
+        start: 105, end: MAX_BUFFET_EATING_TIME, color: 'purple', icon: '✋',
+        statusText: 'สีชมพู • นานเกินควรพักกระเพาะ',
+        rangeText: `105 – ${MAX_BUFFET_EATING_TIME} นาที`,
+        heading: 'ครบ 2 ชั่วโมงแล้ว ควรหยุดกินและให้กระเพาะพักผ่อน',
+        description: 'การกินต่อเนื่องเกิน 2 ชั่วโมงทำให้กระเพาะทำงานหนักเกินไป แนะนำให้วางช้อน จิบน้ำอุ่น และกดเริ่มโหมด "หลังกินข้าว" (ควรเว้น 3–4 ชม. ก่อนนอน)'
+      }
+    ];
+
+    // Mode 3: Post-Meal Zones (0 - 20 Hours)
     const POSTMEAL_ZONES = [
       {
         start: 0, end: 1, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม',
         rangeText: '0 – 1 ชั่วโมงหลังกิน',
         heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที และห้ามอาบน้ำด้วย',
-        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั้วโมงก่อนแล้วอาบน้ำ และ ก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
+        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั่วโมงก่อนแล้วอาบน้ำ และก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
       },
       {
         start: 1, end: 1.5, color: 'orange', icon: '🟠',
@@ -1175,35 +1202,35 @@
       {
         start: 3, end: 4, color: 'lightblue', icon: '💠',
         statusText: 'สีมิ้น • ดี',
-        rangeText: `3 – 4 ชั่วโมงหลังกิน`,
+        rangeText: '3 – 4 ชั่วโมงหลังกิน',
         heading: 'ดีสำหรับการเข้านอนและออกกำลังกายเต็มที่',
-        description: 'ครบ 3 ชั่วโมงแล้ว! มื้อเบาย่อยเรียบร้อยสมบูรณ์ ตอนนี้สามารถเอนตัวนอนราบหรือเริ่มออกกำลังกายได้อย่างสบายใจ พักผ่อนให้เต็มที่นะ แต่ๆ ถ้าเป็นมื้อหนัก อีกแค่ 1 ชั่วโมงสุดท้าย!รอให้ครบ 4 ชั่วโมง มื้อหนักใกล้จะย่อยเสร็จสมบูรณ์ พยายามอย่านอนราบหรือออกกำลังกายหนักตอนนี้ เพื่อให้ท้องโล่งสบายที่สุดนะ'
+        description: 'ครบ 3 ชั่วโมงแล้ว! มื้อเบาย่อยเรียบร้อยสมบูรณ์ ตอนนี้สามารถเอนตัวนอนราบหรือเริ่มออกกำลังกายได้อย่างสบายใจ พักผ่อนให้เต็มที่นะ แต่ถ้าเป็นมื้อหนัก อีกแค่ 1 ชั่วโมงสุดท้าย! รอให้ครบ 4 ชั่วโมง มื้อหนักใกล้จะย่อยเสร็จสมบูรณ์ พยายามอย่านอนราบหรือออกกำลังกายหนักตอนนี้ เพื่อให้ท้องโล่งสบายที่สุดนะ'
       },
       {
         start: 4, end: 12, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: `4 – 12 ชั่วโมงหลังกิน`,
+        rangeText: '4 – 12 ชั่วโมงหลังกิน',
         heading: 'ดีที่สุดสำหรับการเข้านอนและออกกำลังกายเต็มที่',
         description: 'เรียบร้อย กระเพาะอาหารย่อยอาหารเสร็จสมบูรณ์และว่างลงอย่างเหมาะสม ปลอดภัยจากกรดไหลย้อน หลับสนิท หรือพร้อมสำหรับการออกกำลังกายเต็มรูปแบบ'
       },
       {
         start: 12, end: 14, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำให้กิน',
-        rangeText: `12 – 14 ชั่วโมงหลังกิน`,
+        rangeText: '12 – 14 ชั่วโมงหลังกิน',
         heading: 'ช่วงที่ตื่นตัวและเริ่มหิวอีกครั้ง ถ้านอนมาทั้งคืนควรทานมื้อเช้าถ้าหิว',
         description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและเริ่มกระตุ้นระบบย่อยอาหารอีกครั้ง หากตื่นนอนแล้วรู้สึกหิวสามารถทานมื้อเช้าได้ แต่ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัด'
       },
       {
         start: 14, end: 15, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • อาจจะแนะนำ',
-        rangeText: `14 – 15 ชั่วโมงหลังกิน`,
+        rangeText: '14 – 15 ชั่วโมงหลังกิน',
         heading: 'หากไม่ได้ทำ IF (Intermittent Fasting) และยังไม่ทานมื้อเช้า ควรเลือกอาหารที่ย่อยง่าย',
-        description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและกระตุ้นระบบย่อยอาหารอีกครั้ง หากยังไม่ทานมื้อเช้าและรู้สึกหิว ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
+        description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและเริ่มกระตุ้นระบบย่อยอาหารอีกครั้ง หากยังไม่ทานมื้อเช้าและรู้สึกหิว ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
       {
         start: 15, end: 16, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • ระวัง',
-        rangeText: `15 – 16 ชั่วโมงหลังกิน`,
+        rangeText: '15 – 16 ชั่วโมงหลังกิน',
         heading: 'ช่วงที่ร่างกายเริ่มหิวจัดและระบบย่อยอาหารเริ่มทำงานช้า',
         description: 'หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
@@ -1214,9 +1241,9 @@
         heading: 'หากไม่จำเป็นที่จะทำ IF (Intermittent Fasting) รีบกินมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู',
         description: 'ร่างกายเข้าสู่โหมดอดอาหาร (Fasting Mode) และระบบย่อยอาหารทำงานช้า หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรอดอาหารต่อไปจนกว่าจะถึงมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู'
       }
-
     ];
 
+    // Mode 4: 24-Hour Clock Zones
     const CLOCK24_ZONES = [
       {
         startHour: 0, endHour: 6, color: 'red', icon: '🛑',
@@ -1279,7 +1306,7 @@
         statusText: 'สีแดง • ไม่แนะนำ',
         rangeText: '20:00 – 24:00 น.',
         heading: 'ไม่แนะนำให้กิน เสี่ยงกรดไหลย้อนและอ้วนลงพุง',
-        description: 'ใกล้เวลาเข้านอน ระบบย่อยทำงานช้ามาก การกินหลัง 20:00 น. ทำให้เสี่ยงกรดไหลย้อน รบกวนคุณภาพการนอน และเพิ่มไขมันสะสม '
+        description: 'ใกล้เวลาเข้านอน ระบบย่อยทำงานช้ามาก การกินหลัง 20:00 น. ทำให้เสี่ยงกรดไหลย้อน รบกวนคุณภาพการนอน และเพิ่มไขมันสะสม'
       }
     ];
 
@@ -1288,19 +1315,31 @@
     // =========================================================================
     const CHEW_SECONDS = 30;
     const FIVE_MIN_MS = 5 * 60 * 1000;
+    const TEN_MIN_MS = 10 * 60 * 1000;
     const MAX_COUNTDOWN_MS = 99 * 3600000 + 59 * 60000 + 59000;
     const SIXTY_MIN_MS = 60 * 60 * 1000;
+
     const defaultState = {
       currentMode: 'eating',
       gaugeStyle: 'classic',
       digitalFont: 'digital7_mono',
       dialFont: 'gill',
+      displayOptions: {
+        showDigitalBox: true,
+        hideWhileRunning: false
+      },
       sound: {
         masterEnabled: true,
         tickEnabled: true,
         alertEnabled: true
       },
       eating: {
+        isRunning: false,
+        startTimestamp: null,
+        accumulatedMs: 0,
+        last5MinBlock: 0
+      },
+      buffet: {
         isRunning: false,
         startTimestamp: null,
         accumulatedMs: 0,
@@ -1343,6 +1382,9 @@
 
     const state = JSON.parse(JSON.stringify(defaultState));
 
+    // Track previous hidden state to trigger smooth slide-in animation ONLY on transition from hidden -> visible
+    let wasZenHiddenLastFrame = false;
+
     function hydrateStateFromStorage() {
       const saved = safeLoadState();
       if (!saved || typeof saved !== 'object') return;
@@ -1357,6 +1399,11 @@
           state.dialFont = saved.dialFont;
         }
 
+        if (saved.displayOptions && typeof saved.displayOptions === 'object') {
+          state.displayOptions.showDigitalBox = saved.displayOptions.showDigitalBox !== false;
+          state.displayOptions.hideWhileRunning = Boolean(saved.displayOptions.hideWhileRunning);
+        }
+
         if (saved.sound && typeof saved.sound === 'object') {
           state.sound.masterEnabled = saved.sound.masterEnabled !== false;
           state.sound.tickEnabled = saved.sound.tickEnabled !== false;
@@ -1368,7 +1415,15 @@
           state.eating.accumulatedMs = clampFinite(saved.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
           state.eating.startTimestamp = typeof saved.eating.startTimestamp === 'number' && Number.isFinite(saved.eating.startTimestamp)
             ? saved.eating.startTimestamp : null;
-          state.eating.last10MinBlock = Math.max(0, Math.floor(clampFinite(saved.eating.last10MinBlock, 0, 1000000, 0)));
+          state.eating.last5MinBlock = Math.max(0, Math.floor(clampFinite(saved.eating.last5MinBlock, 0, 1000000, 0)));
+        }
+
+        if (saved.buffet && typeof saved.buffet === 'object') {
+          state.buffet.isRunning = Boolean(saved.buffet.isRunning);
+          state.buffet.accumulatedMs = clampFinite(saved.buffet.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0);
+          state.buffet.startTimestamp = typeof saved.buffet.startTimestamp === 'number' && Number.isFinite(saved.buffet.startTimestamp)
+            ? saved.buffet.startTimestamp : null;
+          state.buffet.last10MinBlock = Math.max(0, Math.floor(clampFinite(saved.buffet.last10MinBlock, 0, 1000000, 0)));
         }
 
         if (saved.postmeal && typeof saved.postmeal === 'object') {
@@ -1436,6 +1491,7 @@
 
         const isAnyRunning = Boolean(
           state.eating.isRunning ||
+          state.buffet.isRunning ||
           state.postmeal.isRunning ||
           state.stopwatch.isRunning ||
           state.countdown.isRunning
@@ -1483,7 +1539,143 @@
     }
 
     // =========================================================================
-    // 4. SAFE DIGITAL FONT SCALING (NO INFINITE LOOP / NO LAYOUT THRASHING)
+    // 4. DISPLAY VISIBILITY, ZEN/FOCUS MODE & SMOOTH LEFT SLIDE-IN ANIMATION
+    // =========================================================================
+    function isZenModeSupported() {
+      return state.currentMode === 'eating' || state.currentMode === 'buffet';
+    }
+
+    function shouldHideInZenMode() {
+      if (!isZenModeSupported()) return false;
+      if (!state.displayOptions.hideWhileRunning) return false;
+      const activeTimer = state[state.currentMode];
+      return Boolean(activeTimer && activeTimer.isRunning);
+    }
+
+    function triggerSmoothLeftSlideIn() {
+      try {
+        const dialContainer = document.getElementById('analog-dial-container');
+        const digBox = document.getElementById('dial-digital-box');
+        const statusCard = document.getElementById('status-card');
+
+        const targets = [
+          { el: dialContainer, cls: 'animate-slide-in-left' },
+          { el: digBox, cls: 'animate-slide-in-left-delay-1' },
+          { el: statusCard, cls: 'animate-slide-in-left-delay-2' }
+        ];
+
+        targets.forEach(({ el, cls }) => {
+          if (!el || el.classList.contains('hidden')) return;
+          el.classList.remove('animate-slide-in-left', 'animate-slide-in-left-delay-1', 'animate-slide-in-left-delay-2');
+          // Force reflow so browser restarts CSS keyframe animation cleanly every time
+          void el.offsetWidth;
+          el.classList.add(cls);
+        });
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function syncDisplayVisibilityUI(forceAnimateReveal = false) {
+      try {
+        const zenLabel = document.getElementById('zen-hide-option-label');
+        const zenChk = document.getElementById('chk-hide-while-running');
+        const zenBanner = document.getElementById('zen-running-banner');
+        const dialVisualWrapper = document.getElementById('dial-visual-wrapper');
+        const digBox = document.getElementById('dial-digital-box');
+        const statusCard = document.getElementById('status-card');
+
+        const btnDig = document.getElementById('btn-toggle-digital');
+        const digIcon = document.getElementById('digital-toggle-icon');
+        const digLabel = document.getElementById('digital-toggle-label');
+
+        // 1. Update Digital Readout Toggle Button
+        const showDig = Boolean(state.displayOptions.showDigitalBox);
+        if (btnDig && digIcon && digLabel) {
+          if (showDig) {
+            btnDig.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer';
+            digIcon.textContent = '📟';
+            digLabel.textContent = 'จอดิจิตอล: แสดง';
+          } else {
+            btnDig.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-slate-400 border border-slate-700 hover:bg-slate-800 transition cursor-pointer';
+            digIcon.textContent = '🚫';
+            digLabel.textContent = 'จอดิจิตอล: ซ่อน';
+          }
+        }
+
+        // 2. Show/hide Zen Focus option checkbox depending on mode (only eating & buffet)
+        if (zenLabel) {
+          zenLabel.classList.toggle('hidden', !isZenModeSupported());
+        }
+        if (zenChk) {
+          zenChk.checked = Boolean(state.displayOptions.hideWhileRunning);
+        }
+
+        // 3. Apply Zen Hide vs Visible State
+        const hideNow = shouldHideInZenMode();
+
+        if (hideNow) {
+          if (dialVisualWrapper) dialVisualWrapper.classList.add('hidden');
+          if (zenBanner) zenBanner.classList.remove('hidden');
+          if (statusCard) statusCard.classList.add('hidden');
+        } else {
+          if (zenBanner) zenBanner.classList.add('hidden');
+          if (dialVisualWrapper) dialVisualWrapper.classList.remove('hidden');
+          if (statusCard) statusCard.classList.remove('hidden');
+
+          // Respect user's digital box toggle when dial wrapper is visible
+          if (digBox) {
+            digBox.classList.toggle('hidden', !showDig);
+          }
+
+          // If transitioning from hidden -> visible (e.g. timer paused/stopped or checkbox unchecked), run smooth left slide-in animation!
+          if (wasZenHiddenLastFrame || forceAnimateReveal) {
+            triggerSmoothLeftSlideIn();
+          }
+
+          if (showDig) {
+            scheduleDigitalFontFit();
+          }
+        }
+
+        wasZenHiddenLastFrame = hideNow;
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function toggleDigitalDisplay() {
+      try {
+        getAudioContext();
+        playTimerSound('click');
+        state.displayOptions.showDigitalBox = !state.displayOptions.showDigitalBox;
+        persistState();
+        syncDisplayVisibilityUI(false);
+        if (state.displayOptions.showDigitalBox) {
+          updateDialAndDigital();
+          scheduleDigitalFontFit();
+        }
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function onToggleHideWhileRunning(checked) {
+      try {
+        getAudioContext();
+        playTimerSound('click');
+        const wasHidden = shouldHideInZenMode();
+        state.displayOptions.hideWhileRunning = Boolean(checked);
+        persistState();
+        const willBeHidden = shouldHideInZenMode();
+        syncDisplayVisibilityUI(wasHidden && !willBeHidden);
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    // =========================================================================
+    // 5. SAFE DIGITAL FONT SCALING (NO INFINITE LOOP / NO LAYOUT THRASHING)
     // =========================================================================
     let pendingFitRafId = null;
 
@@ -1491,21 +1683,19 @@
       try {
         const digBox = document.getElementById('dial-digital-box');
         const digReadout = document.getElementById('pure-digital-readout');
-        if (!digBox || !digReadout) return;
+        if (!digBox || !digReadout || digBox.classList.contains('hidden')) return;
 
         const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
         const textLen = Math.max(2, (digReadout.textContent || '').trim().length);
         const boxWidth = digBox.clientWidth || 340;
         const availableWidth = Math.max(120, boxWidth - 32);
 
-        // Estimate ideal font size from glyph width factor & character length
         const estimatedPx = (availableWidth / (textLen * 0.56)) * (fontCfg.widthFactor || 1);
         const maxFontPx = boxWidth < 360 ? 48 : 60;
         let currentPx = Math.max(18, Math.min(maxFontPx, Math.floor(estimatedPx)));
 
         digReadout.style.fontSize = `${currentPx}px`;
 
-        // Bounded 6-step overflow guard with explicit step reduction
         for (let step = 0; step < 6; step++) {
           const measuredWidth = digReadout.scrollWidth;
           if (!measuredWidth || measuredWidth <= availableWidth) break;
@@ -1519,7 +1709,6 @@
           digReadout.style.fontSize = `${currentPx}px`;
         }
       } catch (err) {
-        // Safe fallback size if DOM measurement fails
         try {
           const digReadout = document.getElementById('pure-digital-readout');
           if (digReadout) digReadout.style.fontSize = '36px';
@@ -1606,12 +1795,13 @@
     }
 
     // =========================================================================
-    // 5. WEB AUDIO API ENGINE (1-SECOND TICK + ALERTS)
+    // 6. WEB AUDIO API ENGINE (1-SECOND TICK + ALERTS)
     // =========================================================================
     let sharedAudioCtx = null;
 
     const lastTickSeconds = {
       eating: -1,
+      buffet: -1,
       postmeal: -1,
       stopwatch: -1,
       countdown: -1,
@@ -1638,7 +1828,7 @@
       try {
         if (!state.sound.masterEnabled) return;
         if (type === 'tick' && !state.sound.tickEnabled) return;
-        if ((type === 'chew_done' || type === 'five_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
+        if ((type === 'chew_done' || type === 'five_min' || type === 'ten_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
 
         const ctx = getAudioContext();
         if (!ctx) return;
@@ -1692,8 +1882,8 @@
           osc.start(now);
           osc.stop(now + 0.55);
 
-        } else if (type === 'five_min') {
-          const notes = [523.25, 783.99, 1046.5];
+        } else if (type === 'five_min' || type === 'ten_min') {
+          const notes = type === 'ten_min' ? [587.33, 880, 1174.66] : [523.25, 783.99, 1046.5];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.16;
             const osc = ctx.createOscillator();
@@ -1711,7 +1901,7 @@
             osc.stop(startAt + 0.48);
           });
 
-        } else if (type === 'countdown_done') {
+        } else if (type === 'countdown_done' || type === 'sixty_min') {
           const notes = [783.99, 987.77, 1174.66, 1567.98];
           notes.forEach((freq, idx) => {
             const startAt = now + idx * 0.14;
@@ -1728,33 +1918,9 @@
             gain.connect(ctx.destination);
             osc.start(startAt);
             osc.stop(startAt + 0.55);
-          }
-        );
+          });
         }
-        else if (type === 'sixty_min') {
-          const notes = [783.99, 987.77, 1174.66, 1567.98];
-          notes.forEach((freq, idx) => {
-            const startAt = now + idx * 0.14;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, startAt);
-
-            gain.gain.setValueAtTime(0.001, startAt);
-            gain.gain.exponentialRampToValueAtTime(0.26, startAt + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.55);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(startAt);
-            osc.stop(startAt + 0.55);
-          }
-        );
-        }
-
-      }
-      
-      catch (err) {
+      } catch (err) {
         // Ignore audio errors safely
       }
     }
@@ -1801,26 +1967,6 @@
       }
     }
 
-    function playBeep(frequency = 440, duration = 0.5) {
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const oscillator = audioCtx.createOscillator();
-  const gainNode = audioCtx.createGain();
-
-  oscillator.type = 'sine'; // 'sine', 'square', 'sawtooth', 'triangle'
-  oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
-
-  // ลดระดับเสียงค่อยๆ เพื่อไม่ให้เกิดเสียงคลิกตอนจบ
-  gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
-  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-  oscillator.connect(gainNode);
-  gainNode.connect(audioCtx.destination);
-
-  oscillator.start();
-  oscillator.stop(audioCtx.currentTime + duration);
-}
-
-
     function toggleMasterSound() {
       state.sound.masterEnabled = !state.sound.masterEnabled;
       if (state.sound.masterEnabled) {
@@ -1857,62 +2003,12 @@
       window.setTimeout(() => playTimerSound('chew_done'), 260);
     }
 
-    function soundEveryHours(repeatCount = 1, repeatGap = 0.50) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const now = ctx.currentTime;
-  const duration = 1.80;
-  const step = duration + repeatGap;
-
-  for (let i = 0; i < repeatCount; i++) {
-    const t0 = now + i * step;
-
-    // เล่นคลื่น Oscillator (sine)
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(880, t0);
-
-    gain.gain.setValueAtTime(0.001, t0);
-    gain.gain.linearRampToValueAtTime(0.45, t0 + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 1.80);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + 1.80);
-  }
-}
-function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const now = ctx.currentTime;
-  const duration = 1.80;
-  const step = duration + repeatGap;
-
-  for (let i = 0; i < repeatCount; i++) {
-    const t0 = now + i * step;
-
-    // เล่นคลื่น Oscillator (sine)
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(880, t0);
-
-    gain.gain.setValueAtTime(0.001, t0);
-    gain.gain.linearRampToValueAtTime(0.45, t0 + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 1.80);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + 1.80);
-  }
-}
-
     function processSecondTicks() {
       try {
+        // Mode 1: Normal Eating (alert every 5 mins)
         if (state.eating.isRunning) {
           const ms = getElapsedMs('eating');
-          soundAlert(ms);
+          soundAlertNormalEating(ms);
           const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.eating === -1) {
             lastTickSeconds.eating = sec;
@@ -1924,9 +2020,26 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds.eating = -1;
         }
 
+        // Mode 2: Buffet / Feast (alert every 10 mins)
+        if (state.buffet.isRunning) {
+          const ms = getElapsedMs('buffet');
+          soundAlertBuffetEating(ms);
+          const sec = Math.floor(ms / 1000);
+          if (lastTickSeconds.buffet === -1) {
+            lastTickSeconds.buffet = sec;
+          } else if (sec > lastTickSeconds.buffet) {
+            lastTickSeconds.buffet = sec;
+            if (state.currentMode === 'buffet') playTimerSound('tick');
+          }
+        } else {
+          lastTickSeconds.buffet = -1;
+        }
+
+        // Mode 3: Postmeal (alert every 60 mins)
         if (state.postmeal.isRunning) {
-          const sec = Math.floor(getElapsedMs('postmeal') / 1000);
-          soundAlertEveryHours(sec * 1000);
+          const ms = getElapsedMs('postmeal');
+          soundAlertEveryHours(ms);
+          const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.postmeal === -1) {
             lastTickSeconds.postmeal = sec;
           } else if (sec > lastTickSeconds.postmeal) {
@@ -1937,6 +2050,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds.postmeal = -1;
         }
 
+        // Mode 5: Stopwatch
         if (state.stopwatch.isRunning) {
           const sec = Math.floor(getElapsedMs('stopwatch') / 1000);
           if (lastTickSeconds.stopwatch === -1) {
@@ -1949,6 +2063,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds.stopwatch = -1;
         }
 
+        // Mode 7: Countdown
         if (state.countdown.isRunning) {
           const remMs = getCountdownRemainingMs();
           if (remMs <= 0) {
@@ -1958,9 +2073,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             state.countdown.isCompleted = true;
             lastTickSeconds.countdown = -1;
             persistState();
-            playTimerSound('countdown_done')
+            playTimerSound('countdown_done');
             updatePersistenceIndicator(true);
-            
           } else {
             const remSecCeil = Math.ceil(remMs / 1000);
             if (lastTickSeconds.countdown === -1) {
@@ -1974,13 +2088,15 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds.countdown = -1;
         }
 
+        // Chewing 30s helper
         if (typeof state.chew.biteStartMs === 'number' && Number.isFinite(state.chew.biteStartMs)) {
           const chewSec = Math.floor(Math.max(0, Date.now() - state.chew.biteStartMs) / 1000);
           if (lastTickSeconds.chew === -1) {
             lastTickSeconds.chew = chewSec;
           } else if (chewSec > lastTickSeconds.chew && chewSec < CHEW_SECONDS) {
             lastTickSeconds.chew = chewSec;
-            if (state.currentMode === 'eating' && !state.eating.isRunning) {
+            const activeMealRunning = (state.currentMode === 'eating' && state.eating.isRunning) || (state.currentMode === 'buffet' && state.buffet.isRunning);
+            if ((state.currentMode === 'eating' || state.currentMode === 'buffet') && !activeMealRunning) {
               playTimerSound('tick');
             }
           }
@@ -1991,14 +2107,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         // Safe ignore
       }
     }
-    
 
-   
-
-    function soundAlert(eatingMs) {
+    function soundAlertNormalEating(eatingMs) {
       const currentBlock = Math.floor(Math.max(0, eatingMs) / FIVE_MIN_MS);
-      if (currentBlock > state.eating.last10MinBlock) {
-        state.eating.last10MinBlock = currentBlock;
+      if (currentBlock > state.eating.last5MinBlock) {
+        state.eating.last5MinBlock = currentBlock;
         persistState();
         if (currentBlock > 0 && state.eating.isRunning) {
           playTimerSound('five_min');
@@ -2006,8 +2119,19 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       }
     }
 
-    function soundAlertEveryHours(eatingMs) {
-      const currentBlock = Math.floor(Math.max(0, eatingMs) / SIXTY_MIN_MS);
+    function soundAlertBuffetEating(buffetMs) {
+      const currentBlock = Math.floor(Math.max(0, buffetMs) / TEN_MIN_MS);
+      if (currentBlock > state.buffet.last10MinBlock) {
+        state.buffet.last10MinBlock = currentBlock;
+        persistState();
+        if (currentBlock > 0 && state.buffet.isRunning) {
+          playTimerSound('ten_min');
+        }
+      }
+    }
+
+    function soundAlertEveryHours(postmealMs) {
+      const currentBlock = Math.floor(Math.max(0, postmealMs) / SIXTY_MIN_MS);
       if (currentBlock > state.postmeal.alertEveryHour) {
         state.postmeal.alertEveryHour = currentBlock;
         persistState();
@@ -2018,7 +2142,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 6. CHEWING HELPER
+    // 7. CHEWING HELPER
     // =========================================================================
     function startChewBite() {
       try {
@@ -2076,7 +2200,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 7. SVG GEOMETRY HELPERS & MULTI-STYLE RENDERERS (STRICTLY CLEAN, NO DUPLICATES)
+    // 8. SVG GEOMETRY HELPERS & MULTI-STYLE RENDERERS
     // =========================================================================
     function polarToCartesian(cx, cy, radius, angleInDegrees) {
       const safeAngle = Number.isFinite(angleInDegrees) ? angleInDegrees : 0;
@@ -2108,7 +2232,6 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           <g id="${idPrefix}" filter="url(#needleShadow)">
             <line x1="${-tailLength}" y1="0" x2="${length}" y2="0" stroke="${colorHex}" stroke-width="2.5" stroke-linecap="round" />
             <polygon id="${idPrefix}-blade" points="0,-${baseHalfWidth * 0.9} ${length},0 0,${baseHalfWidth * 0.9}" fill="${colorHex}" fill-opacity="0.85" />
-           
           </g>
         `;
       }
@@ -2200,10 +2323,10 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 8. ZONE LOOKUP HELPERS
+    // 9. ZONE LOOKUP HELPERS
     // =========================================================================
     function getActiveEatingZone(minutes) {
-      const clamped = clampFinite(minutes, 0, MAX_EATING_TIME, 0);
+      const clamped = clampFinite(minutes, 0, MAX_NORMAL_EATING_TIME, 0);
       for (let i = 0; i < EATING_ZONES.length; i++) {
         const z = EATING_ZONES[i];
         if (clamped >= z.start && (clamped < z.end || (i === EATING_ZONES.length - 1 && clamped <= z.end))) {
@@ -2211,6 +2334,17 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         }
       }
       return EATING_ZONES[0];
+    }
+
+    function getActiveBuffetZone(minutes) {
+      const clamped = clampFinite(minutes, 0, MAX_BUFFET_EATING_TIME, 0);
+      for (let i = 0; i < BUFFET_ZONES.length; i++) {
+        const z = BUFFET_ZONES[i];
+        if (clamped >= z.start && (clamped < z.end || (i === BUFFET_ZONES.length - 1 && clamped <= z.end))) {
+          return z;
+        }
+      }
+      return BUFFET_ZONES[0];
     }
 
     function getActivePostMealZone(hours) {
@@ -2235,7 +2369,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       return CLOCK24_ZONES[0];
     }
 
-    function getMode3Time() {
+    function getMode4Clock24Time() {
       if (state.clock24.isSimulated) {
         const mins = Math.floor(clampFinite(state.clock24.simMinutes, 0, 1439, 720));
         const hours = Math.floor(mins / 60) % 24;
@@ -2252,7 +2386,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 9. ANALOG DIAL BUILDER & REAL-TIME UPDATER
+    // 10. ANALOG DIAL BUILDER & REAL-TIME UPDATER
     // =========================================================================
     const BAR_TOTAL_SEGMENTS = MAX_POWER_SCALE_SEGMENTS;
 
@@ -2337,10 +2471,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           </defs>
         `;
 
-        if (state.currentMode === 'eating' || state.currentMode === 'postmeal') {
-          const isEating = state.currentMode === 'eating';
-          const maxVal = isEating ? MAX_EATING_TIME : MAX_POSTMEAL_TIME_HOURS;
-          const zones = isEating ? EATING_ZONES : POSTMEAL_ZONES;
+        if (state.currentMode === 'eating' || state.currentMode === 'buffet' || state.currentMode === 'postmeal') {
+          const isNormalEating = state.currentMode === 'eating';
+          const isBuffet = state.currentMode === 'buffet';
+          const maxVal = isNormalEating ? MAX_NORMAL_EATING_TIME : (isBuffet ? MAX_BUFFET_EATING_TIME : MAX_POSTMEAL_TIME_HOURS);
+          const zones = isNormalEating ? EATING_ZONES : (isBuffet ? BUFFET_ZONES : POSTMEAL_ZONES);
           const startDeg = START_DEGREE_FOR_ANALOG_SCALE;
           const sweepDeg = SCALE_SWEET_MAX;
 
@@ -2377,13 +2512,21 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             html += `<path d="${outerRingArc}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-linecap="round" />`;
           }
 
-          const totalSteps = isEating ? MAX_EATING_TIME : MAX_POSTMEAL_TIME_HOURS * 6;
+          // Tick & Label Configuration per Mode:
+          // - Normal Eating (0-80m): Major numbers EVERY 5 minutes (0, 5, 10, ..., 80), 1-minute minor ticks
+          // - Buffet (0-120m): Major numbers EVERY 10 minutes (0, 10, 20, ..., 120), 5-minute mid ticks, 1-minute minor ticks
+          // - Post-Meal (0-20h): Major numbers EVERY 2 hours, mid numbers every 1 hour, 10-minute minor ticks
+          const totalSteps = isNormalEating ? MAX_NORMAL_EATING_TIME : (isBuffet ? MAX_BUFFET_EATING_TIME : MAX_POSTMEAL_TIME_HOURS * 6);
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
-            const isMajor = isEating ? (i % 10 === 0) : (i % 6 === 0);
-            const isMid = isEating ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor);
-            
+            const isMajor = isNormalEating
+              ? (i % 10 === 0)
+              : (isBuffet ? (i % 10 === 0) : (i % 12 === 0));
+            const isMid = isNormalEating
+              ? (i % 5 === 0)
+              : (isBuffet ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
+
             if (style === 'minimal' && !isMajor && !isMid) continue;
 
             const tickLen = isMajor ? 15 : (isMid ? 10 : 5);
@@ -2396,31 +2539,33 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
             if (isMajor) {
               const labelNum = Math.round(val);
-              const pText = polarToCartesian(cx, cy, isEating ? 136 : 133, deg);
-              const majorSize = fSize(isEating ? 20.5 : 21.0);
-              
+              const labelRadius = (isNormalEating || isBuffet) ? 135 : 133;
+              const pText = polarToCartesian(cx, cy, labelRadius, deg);
+              const majorSize = fSize((isNormalEating || isBuffet) ? 20.5 : 21.0);
+
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
-            } else if (isEating && isMid && style !== 'minimal') {
+            } else if (isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(11.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
-            } else if (!isEating && isMid && style !== 'minimal') {
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(15.0)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+            } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(14)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#cbd5e1" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
-          html += `
-
-          `;
+          const gaugeTopLabel = isNormalEating ? 'NORMAL MEAL GAUGE' : (isBuffet ? 'BUFFET / FEAST GAUGE' : 'DIGESTION GAUGE');
+          const gaugeSubLabel = isNormalEating
+            ? `x1 MIN (0–${MAX_NORMAL_EATING_TIME})`
+            : (isBuffet ? `x1 MIN (0–${MAX_BUFFET_EATING_TIME})` : `x1 HOUR (0–${MAX_POSTMEAL_TIME_HOURS})`);
 
           if (style === 'bar') {
             const barFontSize = Math.max(22, Math.round(46 * hudScale));
             html += `
-              <text x="${cx}" y="${cy - 46}" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING BAR GAUGE' : 'DIGESTION BAR GAUGE'}</text>
+              <text x="${cx}" y="${cy - 46}" fill="#94a3b8" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">${gaugeTopLabel}</text>
               <text id="gauge-center-hud-val" x="${cx}" y="${cy + 4}" fill="#ef4444" font-size="${barFontSize * 1.35}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">0.0</text>
-              <text x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${isEating ? `MINUTES (0–${MAX_EATING_TIME})` : `HOURS (0–${MAX_POSTMEAL_TIME_HOURS})`}</text>
+              <text x="${cx}" y="${cy + 46}" fill="#38bdf8" font-size="12" font-weight="500" text-anchor="middle" class="exo-dial-subtext">${isNormalEating ? `MINUTES (0–${MAX_NORMAL_EATING_TIME})` : (isBuffet ? `MINUTES (0–${MAX_BUFFET_EATING_TIME})` : `HOURS (0–${MAX_POSTMEAL_TIME_HOURS})`)}</text>
             `;
           } else {
             if (style === 'hybrid') {
@@ -2431,8 +2576,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
               `;
             } else {
               html += `
-                <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? 'EATING GAUGE' : 'DIGESTION GAUGE'}</text>
-                <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${isEating ? `x1 MIN (0–${MAX_EATING_TIME})` : `x1 HOUR (0–${MAX_POSTMEAL_TIME_HOURS})`}</text>
+                <text x="${cx}" y="${cy - 44}" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${gaugeTopLabel}</text>
+                <text x="${cx}" y="${cy - 28}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${gaugeSubLabel}</text>
               `;
             }
 
@@ -2441,7 +2586,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
                 ${createAutomotiveNeedleSVG('auto-main-needle', 180, 26, 4.4, '#FF0000', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              
+              <circle id="gauge-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#ef4444" />
             `;
           }
 
@@ -2500,7 +2645,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             const fontWeight = isCardinal ? '500' : dfWeight;
             const fillCol = isCardinal ? '#ffffff' : (isMajor ? '#e2e8f0' : '#94a3b8');
 
-            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize * 1.0}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${h}</text>`;
+            html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${fillCol}" font-size="${fontSize}" font-weight="${fontWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${h}</text>`;
           }
 
           if (style === 'bar') {
@@ -2508,14 +2653,13 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             html += `
               <text x="${cx}" y="${cy - 48}" fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="middle" class="exo-dial-subtext">24H DIGITAL BAR</text>
               <text id="clock24-center-hud" x="${cx}" y="${cy - 2}" fill="#22c55e" font-size="${bar24FontSize * 1.5}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" dominant-baseline="central" style="font-family: ${fontCfg.svgFamily};">12:00</text>
-              <text id="clock24-date-svg" x="${cx}" y="${cy + 52}" fill="#38bdf8" font-size="${bar24FontSize * 0.67}" font-weight="400" text-anchor="middle" class="digital-progress" font-family=${fontCfg.svgFamily}></text>
+              <text id="clock24-date-svg" x="${cx}" y="${cy + 52}" fill="#38bdf8" font-size="${bar24FontSize * 0.67}" font-weight="400" text-anchor="middle" class="digital-progress" style="font-family: ${fontCfg.svgFamily};"></text>
             `;
           } else {
             const bar24FontSize = Math.max(20, Math.round(40 * hudScale));
-            
             html += `
               <text x="${cx}" y="${cy - 42}" fill="#e2e8f0" font-size="11.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">24H MEAL GAUGE</text>
-              <text id="clock24-date-svg" x="${cx}" y="${cy + 58}" fill="#38bdf8" font-size="${bar24FontSize * 0.68}" font-weight="400" text-anchor="middle" class="digital-progress" font-family=${fontCfg.svgFamily}></text>
+              <text id="clock24-date-svg" x="${cx}" y="${cy + 58}" fill="#38bdf8" font-size="${bar24FontSize * 0.68}" font-weight="400" text-anchor="middle" class="digital-progress" style="font-family: ${fontCfg.svgFamily};"></text>
               <g id="clock24-hour-group" transform="translate(${cx}, ${cy}) rotate(270)">
                 ${createAutomotiveNeedleSVG('clock24-hour-needle', 135, 20, 4.8, '#EDEBEB', style)}
               </g>
@@ -2644,10 +2788,6 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             }
           }
 
-          html += `
-        
-          `;
-
           if (style === 'bar') {
             const barCntSize = Math.max(22, Math.round(48 * hudScale));
             html += `
@@ -2663,7 +2803,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
                 ${createAutomotiveNeedleSVG('counter-main-needle', 180, 26, 4.4, '#FF0000', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-             
+              <circle id="counter-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#22c55e" />
             `;
           }
 
@@ -2713,10 +2853,6 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             }
           }
 
-          html += `
-
-          `;
-
           if (style === 'bar') {
             const barCdSize = Math.max(20, Math.round(44 * hudScale));
             html += `
@@ -2732,7 +2868,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
                 ${createAutomotiveNeedleSVG('countdown-main-needle', 180, 26, 4.4, '#FF0F0F', style)}
               </g>
               <circle cx="${cx}" cy="${cy}" r="18" fill="url(#autoCenterCap)" stroke="#64748b" stroke-width="2" />
-              
+              <circle id="countdown-hub-led" cx="${cx}" cy="${cy}" r="4.5" fill="#38bdf8" />
             `;
           }
         }
@@ -2769,22 +2905,27 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         const cy = 210;
         const style = VALID_GAUGE_STYLES.includes(state.gaugeStyle) ? state.gaugeStyle : 'classic';
 
+        // Sync Zen/Focus visibility state every frame so transitions (start -> pause/reset) animate seamlessly
+        syncDisplayVisibilityUI(false);
+
         const digBox = document.getElementById('dial-digital-box');
         const digReadout = document.getElementById('pure-digital-readout');
         let activeZone = null;
 
-        if (state.currentMode === 'eating') {
-          const ms = getElapsedMs('eating');
+        if (state.currentMode === 'eating' || state.currentMode === 'buffet') {
+          const isNormal = state.currentMode === 'eating';
+          const maxScaleMins = isNormal ? MAX_NORMAL_EATING_TIME : MAX_BUFFET_EATING_TIME;
+          const ms = getElapsedMs(state.currentMode);
           const totalSeconds = Math.floor(ms / 1000);
           const mins = Math.floor(totalSeconds / 60);
           const secs = totalSeconds % 60;
           const centis = Math.floor((ms % 1000) / 10);
           const decimalMins = ms / 60000;
-          const clampedVal = clampFinite(decimalMins, 0, MAX_EATING_TIME, 0);
-          const ratio = clampedVal / MAX_EATING_TIME;
+          const clampedVal = clampFinite(decimalMins, 0, maxScaleMins, 0);
+          const ratio = clampedVal / maxScaleMins;
           const handDeg = START_DEGREE_FOR_ANALOG_SCALE + ratio * SCALE_SWEET_MAX;
 
-          activeZone = getActiveEatingZone(decimalMins);
+          activeZone = isNormal ? getActiveEatingZone(decimalMins) : getActiveBuffetZone(decimalMins);
           const handHex = COLORS[activeZone.color].hex;
 
           if (style === 'bar') {
@@ -2870,7 +3011,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'clock24') {
           const now = new Date();
-          const t = getMode3Time();
+          const t = getMode4Clock24Time();
           const decimalHour = t.hours + t.minutes / 60 + (t.seconds + t.millis / 1000) / 3600;
           activeZone = getActiveClock24Zone(decimalHour);
           const zoneHex = COLORS[activeZone.color].hex;
@@ -2930,7 +3071,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           if (minHand) minHand.setAttribute('transform', `translate(${cx}, ${cy - 60}) rotate(${minDeg.toFixed(2)})`);
 
           activeZone = {
-            color: 'indigo',
+            color: 'blue',
             icon: '⏱️',
             statusText: state.stopwatch.isRunning ? 'กำลังจับเวลา • มีเสียงติ๊กทุก 1 วินาที' : 'พร้อมจับเวลาทั่วไป',
             rangeText: 'ความละเอียด 1/100 วินาที',
@@ -2954,7 +3095,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           const titleText = document.getElementById('counter-dial-title');
           const goalText = document.getElementById('counter-dial-goal-text');
           if (titleText) titleText.textContent = state.counter.label || 'ตัวนับจำนวนทั่วไป';
-          if (goalText) goalText.textContent = `${count} / ${goal} (${Math.round((count / goal) * 100)} %)`;
+          if (goalText) goalText.textContent = `${count} / ${goal} (${Math.round((count / goal) * 100)}%)`;
 
           if (style === 'bar') {
             updateSegmentedBarDisplay(ratio, activeHex);
@@ -3006,7 +3147,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           let activeHex = '#38bdf8';
           let zoneColor = 'blue';
           let zoneIcon = '⏲️';
-          let zoneStatus = `กำลังนับถอยหลัง • ${pct.toFixed(0)} %`;
+          let zoneStatus = `กำลังนับถอยหลัง • ${pct.toFixed(0)}%`;
           let zoneHeading = 'กำลังจับเวลานับถอยหลัง (0% → 100%)';
           let zoneDesc = 'เข็มและแถบความคืบหน้าจะกวาดจาก 0% (เวลาเต็มที่ตั้งไว้) ไปจนถึง 100% (หมดเวลา) พร้อมเสียงติ๊กทุก 1 วินาทีและกระดิ่งเมื่อครบ 100%';
 
@@ -3021,21 +3162,21 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             activeHex = '#ef4444';
             zoneColor = 'red';
             zoneIcon = '🔴';
-            zoneStatus = `เหลือเวลาน้อยมาก • ${pct.toFixed(0)} %`;
+            zoneStatus = `เหลือเวลาน้อยมาก • ${pct.toFixed(0)}%`;
             zoneHeading = 'เข้าสู่ช่วง 10% สุดท้าย เตรียมตัวให้พร้อม';
             zoneDesc = 'เวลาคงเหลือน้อยกว่า 10% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
           } else if (pct >= 70) {
             activeHex = '#eab308';
             zoneColor = 'yellow';
             zoneIcon = '⚠️';
-            zoneStatus = `ใกล้หมดเวลา • ${pct.toFixed(0)} %`;
+            zoneStatus = `ใกล้หมดเวลา • ${pct.toFixed(0)}%`;
             zoneHeading = 'เข้าสู่ช่วง 30% สุดท้าย เตรียมตัวให้พร้อม';
             zoneDesc = 'เวลาคงเหลือน้อยกว่า 30% ของเวลาที่ตั้งไว้ เข็มกำลังเคลื่อนเข้าใกล้ตำแหน่ง 100%';
           } else if (pct >= 50) {
             activeHex = '#22c55e';
             zoneColor = 'green';
             zoneIcon = '✅';
-            zoneStatus = `ผ่านครึ่งทางแล้ว • ${pct.toFixed(0)} %`;
+            zoneStatus = `ผ่านครึ่งทางแล้ว • ${pct.toFixed(0)}%`;
             zoneHeading = 'ผ่านครึ่งหนึ่งของเวลาที่ตั้งไว้แล้ว';
             zoneDesc = 'ความคืบหน้าเกิน 50% กำลังนับถอยหลังอย่างต่อเนื่องสู่ 100%';
           }
@@ -3072,7 +3213,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             color: zoneColor,
             icon: zoneIcon,
             statusText: zoneStatus,
-            rangeText: `ความคืบหน้า ${pct.toFixed(2)} % / 100%`,
+            rangeText: `ความคืบหน้า ${pct.toFixed(2)}% / 100%`,
             heading: zoneHeading,
             description: zoneDesc
           };
@@ -3082,7 +3223,9 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           }
         }
 
-        scheduleDigitalFontFit();
+        if (state.displayOptions.showDigitalBox && !shouldHideInZenMode()) {
+          scheduleDigitalFontFit();
+        }
 
         if (activeZone && digReadout && digBox) {
           const c = COLORS[activeZone.color] || COLORS.red;
@@ -3098,7 +3241,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 10. CONTROLS & STATUS UPDATER
+    // 11. CONTROLS & STATUS UPDATER
     // =========================================================================
     function formatTwoDigits(num) {
       return String(Math.max(0, Math.floor(clampFinite(num, 0, 999999, 0)))).padStart(2, '0');
@@ -3124,9 +3267,9 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         const btnStartLabel = document.getElementById('btn-start-label');
         const btnStartPause = document.getElementById('btn-start-pause');
 
-        if (state.currentMode === 'eating') {
-          const ms = getElapsedMs('eating');
-          const isRunning = Boolean(state.eating.isRunning);
+        if (state.currentMode === 'eating' || state.currentMode === 'buffet') {
+          const ms = getElapsedMs(state.currentMode);
+          const isRunning = Boolean(state[state.currentMode].isRunning);
           if (runningBadge) runningBadge.classList.toggle('hidden', !isRunning);
           if (btnStartIcon) btnStartIcon.textContent = isRunning ? '⏸' : '▶';
           if (btnStartLabel) btnStartLabel.textContent = isRunning ? 'หยุดชั่วคราว' : (ms > 0 ? 'นับเวลาต่อ' : 'เริ่มจับเวลา');
@@ -3168,7 +3311,6 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             btnStartLabel.textContent = isRunning
               ? 'หยุดชั่วคราว'
               : (isDone ? 'เริ่มนับใหม่' : (remMs < durMs ? 'นับถอยหลังต่อ' : 'เริ่มนับถอยหลัง'));
-              
           }
           if (btnStartPause) {
             btnStartPause.className = isRunning
@@ -3186,8 +3328,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           const goal = Math.max(1, clampFinite(state.counter.goal, 1, 999999, 100));
           if (progPct && progBar) {
             const pct = Math.round((count / goal) * 100);
-            progPct.textContent = `${pct} %`;
-            progBar.style.width = `${clampFinite(pct, 0, 100, 0)} %`;
+            progPct.textContent = `${pct}%`;
+            progBar.style.width = `${clampFinite(pct, 0, 100, 0)}%`;
           }
         }
 
@@ -3202,7 +3344,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         const statusDesc = document.getElementById('status-description');
 
         if (statusCard) {
-          statusCard.className = `workspace-recommendations bg-slate-900/90 backdrop-blur-md border-2 ${c.cardBorder} rounded-3xl p-5 sm:p-6 shadow-2xl transition-colors duration-300`;
+          const animClasses = [
+            statusCard.classList.contains('animate-slide-in-left-delay-2') ? 'animate-slide-in-left-delay-2' : '',
+            statusCard.classList.contains('hidden') ? 'hidden' : ''
+          ].filter(Boolean).join(' ');
+          statusCard.className = `workspace-recommendations bg-slate-900/90 backdrop-blur-md border-2 ${c.cardBorder} rounded-3xl p-5 sm:p-6 shadow-2xl transition-colors duration-300 ${animClasses}`.trim();
         }
         if (statusBadge) {
           statusBadge.className = `px-3 py-1 rounded-full text-xs sm:text-sm font-bold ${c.badgeBg} ${c.badgeText} border ${c.badgeBorder}`;
@@ -3218,7 +3364,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     }
 
     // =========================================================================
-    // 11. MODE SWITCHING & STATIC UI
+    // 12. MODE SWITCHING & STATIC UI
     // =========================================================================
     function renderStopwatchLaps() {
       try {
@@ -3258,10 +3404,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         VALID_MODES.forEach(m => {
           const tab = document.getElementById(`tab-${m}`);
           if (!tab) return;
+          const colSpanExtra = m === 'countdown' ? ' col-span-2 sm:col-span-1' : '';
           if (m === state.currentMode) {
-            tab.className = 'mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all border bg-sky-500/20 border-sky-400 text-white shadow-lg shadow-sky-500/10 cursor-pointer';
+            tab.className = `mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all border bg-sky-500/20 border-sky-400 text-white shadow-lg shadow-sky-500/10 cursor-pointer${colSpanExtra}`;
           } else {
-            tab.className = 'mode-tab flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 cursor-pointer';
+            tab.className = `mode-tab flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl font-medium text-xs sm:text-sm transition-all border bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 cursor-pointer${colSpanExtra}`;
           }
         });
 
@@ -3304,24 +3451,22 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         if (breakdownWrapper) breakdownWrapper.classList.remove('hidden');
 
         if (state.currentMode === 'eating') {
-          if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์  เริ่มเลข 0 ถึง ${MAX_EATING_TIME}  `;
-          if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
-          if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
-          if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลา การเคี้ยว 30 วิ และปรับเวลา';
+          if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าวปกติ (0 – ${MAX_NORMAL_EATING_TIME} นาที)`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 5 นาที (0, 5, 10, ..., ${MAX_NORMAL_EATING_TIME})`;
+          if (dialBadge) dialBadge.textContent = `NORMAL • 0–${MAX_NORMAL_EATING_TIME}m`;
+          if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดมื้อปกติ • แจ้งเตือนทุก 5 นาที';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดระหว่างกิน';
+          if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลามื้อปกติ การเคี้ยว 30 วิ และปรับเวลา';
 
           if (dialLegend) {
-            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ไม่แนะนำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: พอใช้</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีมิ้น: ดีที่สุด</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีสำหรับมื้อใหญ่</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-600 shrink-0"></span><span>สีม่วง: ยังโอเค</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-500 shrink-0"></span><span>สีชมพู: นานเกิน เหมาะสำหรับบุฟเฟต์</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง (0–10m): เร็วเกินไป</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม (10–15m): ยังเร็วอยู่</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง (15–20m): พอใช้</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (20–30m): แนะนำ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (30–40m): ดีที่สุด</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (40–80m): อิ่มพอดี</span></div>
             `;
           }
 
@@ -3354,16 +3499,65 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             }).join('');
           }
 
+        } else if (state.currentMode === 'buffet') {
+          if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินเลี้ยง / บุฟเฟต์ (0 – ${MAX_BUFFET_EATING_TIME} นาที)`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 10 นาที (0, 10, 20, ..., ${MAX_BUFFET_EATING_TIME})`;
+          if (dialBadge) dialBadge.textContent = `BUFFET • 0–${MAX_BUFFET_EATING_TIME}m`;
+          if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดมื้อบุฟเฟต์ • แจ้งเตือนทุก 10 นาที';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดระหว่างกิน';
+          if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลากินเลี้ยง/บุฟเฟต์ การเคี้ยว 30 วิ และปรับเวลา';
+
+          if (dialLegend) {
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
+            dialLegend.innerHTML = `
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง (0–15m): เร็วเกินไป</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม (15–30m): วอร์มอัพ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (30–60m): จังหวะดี</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (60–90m): ดีที่สุดสำหรับบุฟเฟต์</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (90–105m): อิ่มแล้ว</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (105–120m): นานเกินควรพัก</span></div>
+            `;
+          }
+
+          if (timerControls) timerControls.classList.remove('hidden');
+          if (chewButtonsRow) chewButtonsRow.classList.remove('hidden');
+          if (btnTestSound) btnTestSound.classList.remove('hidden');
+          if (btnFinishEating) btnFinishEating.classList.remove('hidden');
+          if (quickAdjustRow) {
+            quickAdjustRow.classList.remove('hidden');
+            quickAdjustRow.innerHTML = `
+              <button type="button" onclick="adjustElapsedMs('buffet', -600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-10 M.</button>
+              <button type="button" onclick="adjustElapsedMs('buffet', -300000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-5 M.</button>
+              <button type="button" onclick="adjustElapsedMs('buffet', 300000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+5 M.</button>
+              <button type="button" onclick="adjustElapsedMs('buffet', 600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+10 M.</button>
+            `;
+          }
+
+          if (breakdownList) {
+            breakdownList.innerHTML = BUFFET_ZONES.map(z => {
+              const col = COLORS[z.color];
+              return `
+                <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${col.hex}"></span>
+                  <div class="min-w-0">
+                    <div class="font-semibold text-slate-200">${z.rangeText} <span class="text-xs font-normal ${col.badgeText}">(${col.label})</span></div>
+                    <div class="text-xs text-slate-400 truncate">${z.heading}</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+
         } else if (state.currentMode === 'postmeal') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์  เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}  `;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
           if (controlsSub) controlsSub.textContent = 'ปุ่มเริ่ม/หยุด รีเซ็ต และปรับเวลาหลังกินข้าว';
 
           if (dialLegend) {
-            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs';
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
             dialLegend.innerHTML = `
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
@@ -3460,7 +3654,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'counter') {
           if (dialTitle) dialTitle.textContent = 'มาตรวัดนับจำนวน (Counter Gauge 0% – 100%)';
-          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์  แสดงสัดส่วนจำนวนนับเทียบกับเป้าหมาย';
+          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ แสดงสัดส่วนจำนวนนับเทียบกับเป้าหมาย';
           if (dialBadge) dialBadge.textContent = 'COUNTER';
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Counter Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
@@ -3522,6 +3716,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         syncStyleAndFontSelectors();
         buildDialStaticSVG();
+        syncDisplayVisibilityUI(false);
         updateChewButtonLabel();
         updateSoundButtonsUI();
         updateDialAndDigital();
@@ -3535,16 +3730,21 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     function switchMode(mode) {
       try {
         if (!VALID_MODES.includes(mode)) return;
+        const wasHidden = shouldHideInZenMode();
         state.currentMode = mode;
         persistState();
         renderModeStaticUI();
+        const willBeHidden = shouldHideInZenMode();
+        if (wasHidden && !willBeHidden) {
+          triggerSmoothLeftSlideIn();
+        }
       } catch (err) {
         // Safe ignore
       }
     }
 
     // =========================================================================
-    // 12. ACTIONS
+    // 13. ACTIONS
     // =========================================================================
     function formatDurationLabel(ms) {
       const totalSec = Math.max(0, Math.round(clampFinite(ms, 0, MAX_COUNTDOWN_MS, 0) / 1000));
@@ -3651,10 +3851,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     function toggleTimer() {
       try {
         const key = state.currentMode;
-        if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+        if (!['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
 
         getAudioContext();
         const now = Date.now();
+        const wasHidden = shouldHideInZenMode();
 
         if (key === 'countdown') {
           const cd = state.countdown;
@@ -3690,7 +3891,9 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         } else {
           const currentMs = Math.max(0, clampFinite(t.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0));
           if (key === 'eating') {
-            t.last10MinBlock = Math.floor(currentMs / FIVE_MIN_MS);
+            t.last5MinBlock = Math.floor(currentMs / FIVE_MIN_MS);
+          } else if (key === 'buffet') {
+            t.last10MinBlock = Math.floor(currentMs / TEN_MIN_MS);
           }
           lastTickSeconds[key] = Math.floor(currentMs / 1000);
           t.startTimestamp = now;
@@ -3698,7 +3901,11 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         }
 
         persistState();
+        const willBeHidden = shouldHideInZenMode();
         updateDialAndDigital();
+        if (wasHidden && !willBeHidden) {
+          triggerSmoothLeftSlideIn();
+        }
         updatePersistenceIndicator(true);
       } catch (err) {
         // Safe ignore
@@ -3708,7 +3915,9 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
     function resetTimer() {
       try {
         const key = state.currentMode;
-        if (!['eating', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+        if (!['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+
+        const wasHidden = shouldHideInZenMode();
 
         if (key === 'countdown') {
           state.countdown.isRunning = false;
@@ -3728,14 +3937,20 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         lastTickSeconds[key] = -1;
 
         if (key === 'eating') {
-          state.eating.last10MinBlock = 0;
+          state.eating.last5MinBlock = 0;
+        } else if (key === 'buffet') {
+          state.buffet.last10MinBlock = 0;
         } else if (key === 'stopwatch') {
           state.stopwatch.laps = [];
           renderStopwatchLaps();
         }
 
         persistState();
+        const willBeHidden = shouldHideInZenMode();
         updateDialAndDigital();
+        if (wasHidden && !willBeHidden) {
+          triggerSmoothLeftSlideIn();
+        }
         updatePersistenceIndicator(true);
       } catch (err) {
         // Safe ignore
@@ -3744,8 +3959,10 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
     function adjustElapsedMs(key, deltaMs) {
       try {
-        if (key !== 'eating' && key !== 'postmeal') return;
-        const maxMs = key === 'eating' ? MAX_EATING_TIME * 60000 : MAX_POSTMEAL_TIME_HOURS * 3600000;
+        if (key !== 'eating' && key !== 'buffet' && key !== 'postmeal') return;
+        const maxMs = key === 'eating'
+          ? MAX_NORMAL_EATING_TIME * 60000
+          : (key === 'buffet' ? MAX_BUFFET_EATING_TIME * 60000 : MAX_POSTMEAL_TIME_HOURS * 3600000);
         const currentMs = getElapsedMs(key);
         const safeDelta = clampFinite(deltaMs, -maxMs, maxMs, 0);
         const nextMs = Math.max(0, Math.min(maxMs, currentMs + safeDelta));
@@ -3756,7 +3973,9 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
           lastTickSeconds[key] = Math.floor(nextMs / 1000);
         }
         if (key === 'eating') {
-          state.eating.last10MinBlock = Math.floor(nextMs / FIVE_MIN_MS);
+          state.eating.last5MinBlock = Math.floor(nextMs / FIVE_MIN_MS);
+        } else if (key === 'buffet') {
+          state.buffet.last10MinBlock = Math.floor(nextMs / TEN_MIN_MS);
         }
 
         persistState();
@@ -3770,13 +3989,13 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       try {
         if (state.currentMode !== 'stopwatch') return;
         const ms = getElapsedMs('stopwatch');
-        if (ms <= 0 && !state.stopwatch.isRunning) return;
+        if (ms <= 0) return;
         getAudioContext();
         playTimerSound('click');
+        if (!Array.isArray(state.stopwatch.laps)) state.stopwatch.laps = [];
         state.stopwatch.laps.push(ms);
         persistState();
         renderStopwatchLaps();
-        updateDialAndDigital();
       } catch (err) {
         // Safe ignore
       }
@@ -3787,29 +4006,6 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
         state.stopwatch.laps = [];
         persistState();
         renderStopwatchLaps();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function finishEatingAndStartPostMeal() {
-      try {
-        if (state.eating.isRunning && typeof state.eating.startTimestamp === 'number' && Number.isFinite(state.eating.startTimestamp)) {
-          state.eating.accumulatedMs = Math.max(0, clampFinite(state.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (Date.now() - state.eating.startTimestamp));
-        }
-        state.eating.isRunning = false;
-        state.eating.startTimestamp = null;
-        lastTickSeconds.eating = -1;
-
-        state.postmeal.accumulatedMs = 0;
-        state.postmeal.startTimestamp = Date.now();
-        state.postmeal.isRunning = true;
-        lastTickSeconds.postmeal = 0;
-        state.currentMode = 'postmeal';
-
-        persistState();
-        renderModeStaticUI();
       } catch (err) {
         // Safe ignore
       }
@@ -3819,8 +4015,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       try {
         getAudioContext();
         playTimerSound('click');
-        const d = Math.floor(clampFinite(delta, -1000000, 1000000, 0));
-        state.counter.count = Math.floor(clampFinite(state.counter.count, -999999999, 999999999, 0)) + d;
+        const safeDelta = Math.trunc(clampFinite(delta, -100000, 100000, 0));
+        state.counter.count = Math.max(-999999999, Math.min(999999999, Math.trunc(state.counter.count || 0) + safeDelta));
         persistState();
         updateDialAndDigital();
       } catch (err) {
@@ -3842,7 +4038,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
     function onCounterLabelChange(val) {
       try {
-        state.counter.label = String(val || '').trim().slice(0, 32) || 'ตัวนับจำนวนทั่วไป';
+        const clean = String(val || '').trim().slice(0, 32);
+        state.counter.label = clean || 'ตัวนับจำนวนทั่วไป';
         persistState();
         updateDialAndDigital();
       } catch (err) {
@@ -3852,8 +4049,8 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
     function onCounterGoalChange(val) {
       try {
-        const parsed = Math.floor(clampFinite(val, 1, 999999, 100));
-        state.counter.goal = parsed > 0 ? parsed : 100;
+        const parsed = parseInt(val, 10);
+        state.counter.goal = Number.isFinite(parsed) && parsed > 0 ? Math.min(999999, parsed) : 100;
         persistState();
         updateDialAndDigital();
       } catch (err) {
@@ -3861,28 +4058,36 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       }
     }
 
-    function syncSimulatorUI() {
+    function finishEatingAndStartPostMeal() {
       try {
-        const btn = document.getElementById('sim-toggle');
-        const wrap = document.getElementById('sim-slider-wrapper');
-        const slider = document.getElementById('sim-slider');
-        const badge = document.getElementById('sim-time-badge');
+        getAudioContext();
+        const now = Date.now();
+        const wasHidden = shouldHideInZenMode();
 
-        if (!btn || !wrap || !slider || !badge) return;
+        // Pause both normal eating & buffet timers cleanly
+        if (state.eating.isRunning) {
+          state.eating.accumulatedMs = Math.max(0, clampFinite(state.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (now - clampFinite(state.eating.startTimestamp, 0, now, now)));
+          state.eating.startTimestamp = null;
+          state.eating.isRunning = false;
+        }
+        if (state.buffet.isRunning) {
+          state.buffet.accumulatedMs = Math.max(0, clampFinite(state.buffet.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (now - clampFinite(state.buffet.startTimestamp, 0, now, now)));
+          state.buffet.startTimestamp = null;
+          state.buffet.isRunning = false;
+        }
+        lastTickSeconds.eating = -1;
+        lastTickSeconds.buffet = -1;
 
-        if (state.clock24.isSimulated) {
-          btn.textContent = 'กำลังจำลองเวลา (กดกลับเวลาจริง)';
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 hover:bg-sky-500/30 transition cursor-pointer shrink-0';
-          wrap.classList.remove('hidden');
-          const mins = Math.floor(clampFinite(state.clock24.simMinutes, 0, 1439, 720));
-          slider.value = String(mins);
-          const h = Math.floor(mins / 60);
-          const m = mins % 60;
-          badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
-        } else {
-          btn.textContent = 'ใช้เวลาจริง (Live)';
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition cursor-pointer shrink-0';
-          wrap.classList.add('hidden');
+        state.postmeal.accumulatedMs = 0;
+        state.postmeal.startTimestamp = now;
+        state.postmeal.isRunning = true;
+        lastTickSeconds.postmeal = 0;
+        state.currentMode = 'postmeal';
+
+        persistState();
+        renderModeStaticUI();
+        if (wasHidden) {
+          triggerSmoothLeftSlideIn();
         }
       } catch (err) {
         // Safe ignore
@@ -3891,12 +4096,10 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
     function toggleSimulator() {
       try {
-        if (!state.clock24.isSimulated) {
+        state.clock24.isSimulated = !state.clock24.isSimulated;
+        if (state.clock24.isSimulated) {
           const now = new Date();
           state.clock24.simMinutes = now.getHours() * 60 + now.getMinutes();
-          state.clock24.isSimulated = true;
-        } else {
-          state.clock24.isSimulated = false;
         }
         persistState();
         syncSimulatorUI();
@@ -3908,7 +4111,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
     function onSimSliderInput(val) {
       try {
-        const mins = Math.max(0, Math.min(1439, parseInt(val, 10) || 0));
+        const mins = Math.floor(clampFinite(val, 0, 1439, 720));
         state.clock24.simMinutes = mins;
         state.clock24.isSimulated = true;
         persistState();
@@ -3919,77 +4122,85 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
       }
     }
 
-    // =========================================================================
-    // 13. ANIMATION LOOP & LIFECYCLE SYNC (NEVER STOPS ON ERROR)
-    // =========================================================================
-    let rafId = null;
+    function syncSimulatorUI() {
+      try {
+        const toggleBtn = document.getElementById('sim-toggle');
+        const sliderWrap = document.getElementById('sim-slider-wrapper');
+        const slider = document.getElementById('sim-slider');
+        const badge = document.getElementById('sim-time-badge');
+        if (!toggleBtn || !sliderWrap || !slider || !badge) return;
 
-    function animationLoop() {
+        if (state.clock24.isSimulated) {
+          toggleBtn.textContent = 'กำลังจำลองเวลา (กดกลับเวลาจริง)';
+          toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition cursor-pointer shrink-0';
+          sliderWrap.classList.remove('hidden');
+          slider.value = String(state.clock24.simMinutes);
+          const h = Math.floor(state.clock24.simMinutes / 60);
+          const m = state.clock24.simMinutes % 60;
+          badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
+        } else {
+          toggleBtn.textContent = 'ใช้เวลาจริง (Live)';
+          toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition cursor-pointer shrink-0';
+          sliderWrap.classList.add('hidden');
+        }
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    // =========================================================================
+    // 14. LIFECYCLE & SMOOTH REAL-TIME LOOP
+    // =========================================================================
+    function tickLoop() {
       try {
         processSecondTicks();
         updateDialAndDigital();
         updateChewButtonLabel();
       } catch (err) {
-        // Keep loop running regardless of any runtime error
+        // Safe ignore
       }
-      rafId = window.requestAnimationFrame(animationLoop);
+      window.requestAnimationFrame(tickLoop);
     }
 
-    document.addEventListener('visibilitychange', () => {
+    window.setInterval(() => {
       try {
-        if (!document.hidden) {
-          if (state.eating.isRunning) lastTickSeconds.eating = Math.floor(getElapsedMs('eating') / 1000);
-          if (state.postmeal.isRunning) lastTickSeconds.postmeal = Math.floor(getElapsedMs('postmeal') / 1000);
-          if (state.stopwatch.isRunning) lastTickSeconds.stopwatch = Math.floor(getElapsedMs('stopwatch') / 1000);
-          if (state.countdown.isRunning) lastTickSeconds.countdown = Math.ceil(getCountdownRemainingMs() / 1000);
-          persistState();
+        processSecondTicks();
+        if (document.hidden) {
           updateDialAndDigital();
           updateChewButtonLabel();
-          scheduleDigitalFontFit();
-        } else {
-          persistState();
         }
       } catch (err) {
         // Safe ignore
       }
-    });
+    }, 250);
 
-    window.addEventListener('focus', () => {
-      try {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        processSecondTicks();
         updateDialAndDigital();
+        updateChewButtonLabel();
         scheduleDigitalFontFit();
-      } catch (err) {}
+        updatePersistenceIndicator(true);
+      }
     });
 
     window.addEventListener('pageshow', () => {
-      try {
-        updateDialAndDigital();
-        scheduleDigitalFontFit();
-      } catch (err) {}
+      processSecondTicks();
+      updateDialAndDigital();
+      updateChewButtonLabel();
+      scheduleDigitalFontFit();
     });
 
-    function initApp() {
-      try {
-        hydrateStateFromStorage();
-        renderModeStaticUI();
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(animationLoop);
-        }
-      } catch (err) {
-        // Guaranteed fallback render
-        buildDialStaticSVG();
-        updateDialAndDigital();
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(animationLoop);
-        }
-      }
-    }
+    window.addEventListener('beforeunload', () => {
+      persistState();
+    });
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
+    // =========================================================================
+    // 15. INITIALIZATION
+    // =========================================================================
+    hydrateStateFromStorage();
+    renderModeStaticUI();
+    window.requestAnimationFrame(tickLoop);
   </script>
 </body>
 </html>
