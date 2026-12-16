@@ -97,7 +97,13 @@
       animation: slideInFromLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
       will-change: transform, opacity;
     }
-
+     #clock {
+      font-family: 'DSEG7-Classic' !important;
+      font-size: 75px;
+      color: #4ff097;
+      text-align: center;
+      font-style: normal;
+    }
     /* Digital Clock Display Box directly underneath the Analog Dial */
     .dial-digital-box {
       width: 100%;
@@ -520,9 +526,10 @@
 
         <!-- Focus / Zen Mode Placeholder Banner (Shown ONLY when running & hideWhileRunning is enabled in eating/buffet) -->
         <div id="zen-running-banner" class="hidden w-full max-w-[440px] mx-auto my-auto py-12 px-6 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900/90 border border-sky-500/30 shadow-inner flex flex-col items-center justify-center text-center gap-3">
-          <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-3xl shadow-lg shadow-sky-500/10">
+          <div id="clock24-center-hud" class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-3xl shadow-lg shadow-sky-500/10">
             🧘‍♂️
           </div>
+          <div id="clock" class="flex items-center justify-center text-10xl">00:00:00</div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-300">
             <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
             <span>กำลังจับเวลาเบื้องหลัง (Focus Mode)</span>
@@ -4122,6 +4129,16 @@
       }
     }
 
+
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    
     function syncSimulatorUI() {
       try {
         const toggleBtn = document.getElementById('sim-toggle');
@@ -4153,6 +4170,7 @@
     // =========================================================================
     function tickLoop() {
       try {
+        updateClock();
         processSecondTicks();
         updateDialAndDigital();
         updateChewButtonLabel();
