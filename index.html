@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>นาฬิกาโภชนาการและการย่อยอาหาร(Meal, Buffet, Digestion & Utility Cluster)</title>
+  <title>นาฬิกาโภชนาการและการย่อยอาหาร (Meal, Buffet, Digestion & Utility Cluster)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -351,7 +352,7 @@
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าวปกติ (0–90 นาที) • กินเลี้ยง/บุฟเฟต์ (0–120 นาที) • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลา • นับจำนวน • นับถอยหลัง ปิดจอหรือสลับแอปได้ขณะจับเวลา
+            มาตรวัดรถยนต์ 6 สไตล์ • กินข้าวปกติ • กินเลี้ยง/บุฟเฟต์ • หลังกินข้าว • นาฬิกา 24 ชม. • จับเวลา • นับจำนวน • นับถอยหลัง ปิดจอหรือสลับแอปได้ขณะจับเวลา
           </p>
         </div>
 
@@ -837,12 +838,12 @@
     // 1. SAFE STORAGE WRAPPER & CONFIGURATION CONSTANTS
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
-    const MAX_NORMAL_EATING_TIME = 90;  // Mode 1: Normal Meal (0 - 90 minutes, major ticks every 5m)
-    const MAX_BUFFET_EATING_TIME = 120; // Mode 2: Buffet / Feast (0 - 120 minutes, major ticks every 10m)
+    const MAX_NORMAL_EATING_TIME = 100;  // Mode 1: Normal Meal (0 - 100 minutes, major ticks every 5m)
+    const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
     const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 20 hours)
     const MAX_POWER_SCALE_SEGMENTS = 360;
-    const START_DEGREE_FOR_ANALOG_SCALE = 130;
-    const SCALE_SWEET_MAX = 280;
+    const START_DEGREE_FOR_ANALOG_SCALE = 135;
+    const SCALE_SWEET_MAX = 270;
 
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
@@ -1072,7 +1073,7 @@
         cardBorder: 'border-sky-500/50',
         label: 'สีฟ้า'
       },
-      darkblue: {
+      purple: {
         hex: '#c084fc',
         badgeBg: 'bg-purple-500/20',
         badgeText: 'text-purple-300',
@@ -1080,7 +1081,7 @@
         cardBorder: 'border-purple-500/50',
         label: 'สีม่วง'
       },
-      purple: {
+      pink: {
         hex: '#f472b6',
         badgeBg: 'bg-pink-500/20',
         badgeText: 'text-pink-300',
@@ -1128,15 +1129,22 @@
         description: 'ดีที่สุดต่อสุขภาพสำหรับมื้อปกติ! ดูดซึมสารอาหารได้เต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดได้ดีเยี่ยม หากอิ่มแล้วสามารถวางช้อนได้เลย'
       },
       {
-        start: 40, end: MAX_NORMAL_EATING_TIME, color: 'darkblue', icon: '🟣',
+        start: 40, end: 60, color: 'purple', icon: '🟣',
         statusText: 'สีม่วง • อิ่มพอดี / แนะนำให้หยุดกิน',
-        rangeText: `40 – ${MAX_NORMAL_EATING_TIME} นาที`,
+        rangeText: `40 – 60 นาที`,
         heading: 'ใช้เวลาครบมื้อปกติแล้ว แนะนำให้วางช้อนและพักกระเพาะ',
-        description: 'สำหรับมื้ออาหารปกติ 40–90 นาทีถือว่าเพียงพอและสมบูรณ์แล้ว หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ'
+        description: 'สำหรับมื้ออาหารปกติ 40–60 นาทีถือว่าเพียงพอและสมบูรณ์แล้ว หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ'
+      },
+      {
+        start: 60, end: MAX_NORMAL_EATING_TIME, color: 'pink', icon: '✋',
+        statusText: 'สีชมพู • แนะนำให้หยุดกิน',
+        rangeText: `60 – ${MAX_NORMAL_EATING_TIME} นาที`,
+        heading: 'นานเกินไปสำหรับมื้อปกติ',
+        description: `สำหรับมื้ออาหารปกติ 60–${MAX_NORMAL_EATING_TIME} นาทีถือว่านานเกินไป หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ`
       }
     ];
 
-    // Mode 2: Buffet / Feast Zones (0 - 120 Minutes, Major ticks every 10 minutes)
+    // Mode 2: Buffet / Feast Zones (0 - 140 Minutes, Major ticks every 10 minutes)
     const BUFFET_ZONES = [
       {
         start: 0, end: 15, color: 'red', icon: '🛑',
@@ -1167,14 +1175,14 @@
         description: 'เหมาะที่สุดสำหรับมื้อใหญ่หรือบุฟเฟต์มาตรฐาน (1.30 ชม.) หากเริ่มอิ่มแล้วให้ชะลอและปิดท้ายด้วยผลไม้หรือของหวานปริมาณพอเหมาะ'
       },
       {
-        start: 90, end: 105, color: 'darkblue', icon: '🟣',
+        start: 90, end: 105, color: 'purple', icon: '🟣',
         statusText: 'สีม่วง • ใกล้หมดเวลา / อิ่มแล้ว',
         rangeText: '90 – 105 นาที',
         heading: 'ใกล้ครบเวลาบุฟเฟต์ (1 ชม. 45 นาที) ตรวจสอบความอิ่มของร่างกาย',
         description: 'ร่างกายได้รับพลังงานเพียงพอแล้ว หากรู้สึกอิ่ม 80–90% แนะนำให้หยุดสั่งอาหารเพิ่มเพื่อป้องกันอาการแน่นท้องและกรดไหลย้อนหลังมื้ออาหาร'
       },
       {
-        start: 105, end: MAX_BUFFET_EATING_TIME, color: 'purple', icon: '✋',
+        start: 105, end: MAX_BUFFET_EATING_TIME, color: 'pink', icon: '✋',
         statusText: 'สีชมพู • นานเกินควรพักกระเพาะ',
         rangeText: `105 – ${MAX_BUFFET_EATING_TIME} นาที`,
         heading: 'ครบ 2 ชั่วโมงแล้ว ควรหยุดกินและให้กระเพาะพักผ่อน',
@@ -2554,13 +2562,13 @@
               const labelNum = Math.round(val);
               const labelRadius = (isNormalEating || isBuffet) ? 135 : 133;
               const pText = polarToCartesian(cx, cy, labelRadius, deg);
-              const majorSize = fSize((isNormalEating || isBuffet) ? 20.5 : 21.0);
+              const majorSize = fSize((isNormalEating || isBuffet) ? 21.5 : 22.0);
 
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
-            } else if (isMid && style !== 'minimal') {
+            } else if (isNormalEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(12.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
@@ -3465,7 +3473,7 @@
 
         if (state.currentMode === 'eating') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าวปกติ (0 – ${MAX_NORMAL_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 5 นาที (0, 5, 10, ..., ${MAX_NORMAL_EATING_TIME})`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 10 นาที (0, 5, 10, ..., ${MAX_NORMAL_EATING_TIME}) ตัวเลขย่อยทุก 5 นาที (5, 15, 25, ..., ${MAX_NORMAL_EATING_TIME-5})`;
           if (dialBadge) dialBadge.textContent = `NORMAL • 0–${MAX_NORMAL_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดมื้อปกติ • แจ้งเตือนทุก 5 นาที';
           if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดระหว่างกิน';
@@ -3479,7 +3487,8 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง (15–20m): พอใช้</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (20–30m): แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (30–40m): ดีที่สุด</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (40–90m): อิ่มพอดี</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (40–60m): อิ่มพอดี</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (60m++): นานเกินไป</span></div>
             `;
           }
 
@@ -3528,7 +3537,7 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (30–60m): จังหวะดี</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (60–90m): ดีที่สุดสำหรับบุฟเฟต์</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (90–105m): อิ่มแล้ว</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (105–120m): นานเกินควรพัก</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (105m++): นานเกินควรพัก</span></div>
             `;
           }
 
