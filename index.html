@@ -1073,21 +1073,21 @@
       }
       ,
       darkblue: {
-        hex: '#6B7CFF',
-        badgeBg: 'bg-blue-500/20',
-        badgeText: 'text-blue-300',
-        badgeBorder: 'border-blue-500/40',
-        cardBorder: 'border-blue-500/50',
-        label: 'สีน้ำเงินอ่อน'
-      }
-      ,
-      purple: {
-        hex: '#e437f8',
+        hex: '#CC00FF',
         badgeBg: 'bg-purple-500/20',
-        badgeText: 'text-purple-300',
+        badgeText: 'text-purple-400',
         badgeBorder: 'border-purple-500/40',
         cardBorder: 'border-purple-500/50',
         label: 'สีม่วง'
+      }
+      ,
+      purple: {
+        hex: '#FC79E4',
+        badgeBg: 'bg-pink-500/20',
+        badgeText: 'text-pink-300',
+        badgeBorder: 'border-pink-500/40',
+        cardBorder: 'border-pink-500/50',
+        label: 'สีชมพู'
       }
     };
 
@@ -1097,46 +1097,46 @@
         statusText: 'สีแดง • กินเร็วเกินไป',
         rangeText: '0 – 10 นาที',
         heading: 'กินเร็วเกินไป สมองยังไม่รับรู้ความอิ่ม',
-        description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดี'
+        description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดีเลยนะ'
       },
       {
-        start: 10, end: 15, color: 'yellow', icon: '⚠️',
+        start: 10, end: 15, color: 'orange', icon: '⚠️',
         statusText: 'สีเหลือง • ยังถือว่ากินเร็วอยู่',
         rangeText: '10 – 15 นาที',
         heading: 'ค่อนข้างเร็ว ควรชะลอจังหวะการเคี้ยว',
-        description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิด'
+        description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิดนะ'
       },
       {
-        start: 15, end: 20, color: 'green', icon: '✅',
-        statusText: 'สีเขียว • แนะนำ',
+        start: 15, end: 20, color: 'yellow', icon: '👌',
+        statusText: 'สีเหลือง • พอใช้',
         rangeText: '15 – 20 นาที',
-        heading: 'ระยะเวลาที่ดี ร่างกายเริ่มส่งสัญญาณอิ่ม',
-        description: 'เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดี'
+        heading: 'ถือว่าอยู่ในระดับพอใช้',
+        description: 'เพิ่งผ่านไปแค่ 15 นาทีเอง ถือว่าอยู่ในระดับพอใช้ ค่อยๆ กินนะ เดี๋ยวจะจุกหรือปวดท้องเอา ขอเวลาอีกสัก 5-10 นาทีค่อยๆ เคี้ยวให้ละเอียดก่อนนะ'
       },
       {
-        start: 20, end: 30, color: 'lightblue', icon: '💠',
-        statusText: 'สีมิ้น • ดีที่สุดสำหรับมื้อปกติ',
-        rangeText: `20 - 30 นาที`,
+        start: 20, end: 30, color: 'green', icon: '✅',
+        statusText: 'สีเขียว • แนะนำ',
+        rangeText: '20 – 30 นาที',
+        heading: 'ระยะเวลาที่ดี ร่างกายเริ่มส่งสัญญาณอิ่ม',
+        description: 'นี่แหละ เป็นช่วงเวลาขั้นต่ำที่แนะนำสำหรับการทานอาหาร ระบบย่อยอาหารทำงานได้อย่างราบรื่นและเริ่มรู้สึกอิ่มพอดีนะ'
+      },
+      {
+        start: 30, end: 40, color: 'blue', icon: '💎',
+        statusText: 'สีฟ้า • ดีที่สุด',
+        rangeText: `30 - 40 นาที`,
         heading: 'เวลาทองของการกิน (Optimal Eating Window)',
         description: 'ดีที่สุดต่อสุขภาพ! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
       },
       {
-        start: 30, end: 40, color: 'blue', icon: '💎',
-        statusText: 'สีฟ้า • ดีที่สุดสำหรับมื้อใหญ่',
-        rangeText: `30 - 40 นาที`,
-        heading: 'เวลาทองของการกินสำหรับมื้อใหญ่ (Optimal Eating Window)',
-        description: 'ดีที่สุดต่อสุขภาพสำหรับมื้อใหญ่! เคี้ยวอาหารได้ละเอียด ดูดซึมสารอาหารเต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดและน้ำหนักตัวได้ดีเยี่ยม หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
-      },
-      {
-        start: 40, end: 60, color: 'darkblue', icon: '👌',
-        statusText: 'สีน้ำเงินอ่อน • ยังโอเค',
+        start: 40, end: 60, color: 'darkblue', icon: '🟣',
+        statusText: 'สีม่วง • ยังโอเค',
         rangeText: `40 - 60 นาที`,
         heading: 'ยังโอเคสำหรับมื้อกินเลี้ยงฉลองต่างๆ หรือ มื้อที่มีปริมาณอาหารเยอะ',
         description: 'ยังกินต่อได้กรณีกินเลี้ยงฉลอง หรือ ปริมาณอาหารเยอะ หากมีอาการอิ่มแล้วแนะนำให้วางช้อนและหยุดทานทันที'
       },
       {
         start: 60, end: MAX_EATING_TIME, color: 'purple', icon: '✋',
-        statusText: 'สีม่วง • อิ่มแล้วนานเกิน',
+        statusText: 'สีชมพู • อิ่มแล้วนานเกิน',
         rangeText: `60 – ${MAX_EATING_TIME} นาที`,
         heading: 'ร่างกายเริ่มอิ่มแล้ว ยกเว้นกรณีเหมาะสำหรับกินเป็นบุฟเฟต์',
         description: 'หากร่างกายบอกว่าอิ่มแล้ว แนะนำว่าให้หยุดกิน เก็บจาน และพักกระเพาะอาหาร ยกเว้นกรณีกินที่เป็นบุฟเฟต์และยังไม่อิ่ม'
@@ -1149,21 +1149,28 @@
         statusText: 'สีแดง • ห้าม',
         rangeText: '0 – 1 ชั่วโมงหลังกิน',
         heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที และห้ามอาบน้ำด้วย',
-        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ ก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
+        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั้วโมงก่อนแล้วอาบน้ำ และ ก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
       },
       {
-        start: 1, end: 2, color: 'yellow', icon: '⚠️',
+        start: 1, end: 1.5, color: 'orange', icon: '🟠',
+        statusText: 'สีส้ม • อย่านอนและออกกำลังกายหนัก',
+        rangeText: '1 – 1.5 ชั่วโมงหลังกิน',
+        heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย',
+        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน แนะนำว่าให้รออีก 1-2 ชั่วโมง ให้ครบ 2-3 ชั่วโมง ถ้าเป็นมื้อใหญ่ รออีก 2-3 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
+      },
+      {
+        start: 1.5, end: 2, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • ไม่แนะนำ',
-        rangeText: '1 – 2 ชั่วโมงหลังกิน',
+        rangeText: '1.5 – 2 ชั่วโมงหลังกิน',
         heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย หรือทานมื้อใหม่',
-        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
+        description: 'อาหารยังคงอยู่ในกระเพาะอาหารอีกประมาณ 30–50% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน แนะนำว่าให้รออีก 0.5-1.5 ชั่วโมง ให้ครบ 2-3 ชั่วโมง ถ้าเป็นมื้อใหญ่ รออีก 1.5-2.5 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
       },
       {
         start: 2, end: 3, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำ',
         rangeText: '2 – 3 ชั่วโมงหลังกิน',
         heading: 'กระเพาะเริ่มย่อยได้ดี เดินย่อยหรือออกกำลังกายเบาได้',
-        description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา'
+        description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา ถ้าเป็นมื้อใหญ่ รออีก 1-2 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
       },
       {
         start: 3, end: 4, color: 'lightblue', icon: '💠',
@@ -1177,7 +1184,7 @@
         statusText: 'สีฟ้า • ดีที่สุด',
         rangeText: `4 – 12 ชั่วโมงหลังกิน`,
         heading: 'ดีที่สุดสำหรับการเข้านอนและออกกำลังกายเต็มที่',
-        description: 'กระเพาะอาหารย่อยอาหารเสร็จสมบูรณ์และว่างลงอย่างเหมาะสม ปลอดภัยจากกรดไหลย้อน หลับสนิท หรือพร้อมสำหรับการออกกำลังกายเต็มรูปแบบ'
+        description: 'เรียบร้อย กระเพาะอาหารย่อยอาหารเสร็จสมบูรณ์และว่างลงอย่างเหมาะสม ปลอดภัยจากกรดไหลย้อน หลับสนิท หรือพร้อมสำหรับการออกกำลังกายเต็มรูปแบบ'
       },
       {
         start: 12, end: 14, color: 'green', icon: '✅',
@@ -2667,7 +2674,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             html += `
               <path d="${createArcPath(cx, cy, cdTrackR, startDeg, startDeg + sweepDeg)}" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg, startDeg + 0.50 * sweepDeg)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
-              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.70 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
+              <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.50 * sweepDeg, startDeg + 0.80 * sweepDeg)}" fill="none" stroke="#22c55e" stroke-width="3" stroke-opacity="0.55" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.70 * sweepDeg, startDeg + 0.90 * sweepDeg)}" fill="none" stroke="#eab308" stroke-width="3" stroke-opacity="0.65" stroke-linecap="butt" />
               <path d="${createArcPath(cx, cy, cdTrackR + 11, startDeg + 0.90 * sweepDeg, startDeg + sweepDeg)}" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.85" stroke-linecap="butt" />
               <path id="countdown-progress-arc" d="" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="butt" />
@@ -3285,7 +3292,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         if (state.currentMode === 'eating') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลากินข้าว (0 – ${MAX_EATING_TIME} นาที)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_EATING_TIME}`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_EATING_TIME} ที่ 3 นาฬิกา`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
@@ -3295,12 +3302,13 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
             dialLegend.innerHTML = `
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ไม่แนะนำ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: พอใช้</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีมิ้น: ดีที่สุด</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีสำหรับมื้อใหญ่</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span><span>สีน้ำเงินอ่อน: ยังโอเค</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง: นานเกิน เหมาะสำหรับบุฟเฟต์</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-600 shrink-0"></span><span>สีม่วง: ยังโอเค</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-500 shrink-0"></span><span>สีชมพู: นานเกิน เหมาะสำหรับบุฟเฟต์</span></div>
             `;
           }
 
@@ -3335,7 +3343,7 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
 
         } else if (state.currentMode === 'postmeal') {
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
-          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS}`;
+          if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ 270° เริ่มเลข 0 ที่ 6 นาฬิกา ถึง ${MAX_POSTMEAL_TIME_HOURS} ที่ 3 นาฬิกา`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
           if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
