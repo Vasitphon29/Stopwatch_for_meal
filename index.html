@@ -1948,15 +1948,16 @@ function timeUpSound(repeatCount = 1, repeatGap = 0.50) {
             state.countdown.isCompleted = true;
             lastTickSeconds.countdown = -1;
             persistState();
-            updatePersistenceIndicator(true);
             timeUpSound();
+            updatePersistenceIndicator(true);
+            
           } else {
             const remSecCeil = Math.ceil(remMs / 1000);
             if (lastTickSeconds.countdown === -1) {
               lastTickSeconds.countdown = remSecCeil;
             } else if (remSecCeil < lastTickSeconds.countdown) {
               lastTickSeconds.countdown = remSecCeil;
-              //if (state.currentMode === 'countdown') playTimerSound('tick');
+              if (state.currentMode === 'countdown') playTimerSound('tick');
             }
           }
         } else {
