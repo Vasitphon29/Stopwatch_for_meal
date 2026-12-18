@@ -844,6 +844,30 @@
     const START_DEGREE_FOR_ANALOG_SCALE = 130;
     const SCALE_SWEET_MAX = 280;
 
+
+    const endRedEat = 10;
+    const endOrangeEat = 15;
+    const endYellowEat = 20;
+    const endGreenEat = 30;
+    const endBlueEat = 40;
+    const endPurpleEat = 60;
+
+    const endRedBuffet = 15;
+    const endOrangeBuffet = 30;
+    const endGreenBuffet = 60;
+    const endBlueBuffet = 90;
+    const endPurpleBuffet = 105;
+ 
+    const endRedPost = 1;
+    const endOrangePost = 2;
+    const endYellowPost = 3;
+    const endGreenPost = 4;
+    const endBluePost = 12;
+    const endGreenPost2 = 14;
+    const endYellowPost2 = 15;
+    const endOrangePost2 = 16;
+
+
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
@@ -1089,168 +1113,172 @@
         label: 'สีชมพู'
       }
     };
+    
+    
+    
 
-    // Mode 1: Normal Meal Zones (0 - 90 Minutes, Major ticks every 5 minutes)
+
+    // Mode 1: Normal Meal Zones (0 - 100 Minutes, Major ticks every 5 minutes)
     const EATING_ZONES = [
       {
-        start: 0, end: 10, color: 'red', icon: '🛑',
+        start: 0, end: endRedEat, color: 'red', icon: '🛑',
         statusText: 'สีแดง • กินเร็วเกินไป',
-        rangeText: '0 – 10 นาที',
+        rangeText: `0 – ${endRedEat} นาที`,
         heading: 'กินเร็วเกินไป สมองยังไม่รับรู้ความอิ่ม',
         description: 'สมองต้องใช้เวลาอย่างน้อย 15–20 นาทีในการหลั่งฮอร์โมนความอิ่ม การรีบกินทำให้เคี้ยวไม่ละเอียด เสี่ยงสำลัก ท้องอืด และกินเกินพอดี'
       },
       {
-        start: 10, end: 15, color: 'orange', icon: '⚠️',
+        start: endRedEat, end: endOrangeEat, color: 'orange', icon: '⚠️',
         statusText: 'สีส้ม • ยังค่อนข้างเร็ว',
-        rangeText: '10 – 15 นาที',
+        rangeText: `${endRedEat} – ${endRedEat} นาที`,
         heading: 'ยังถือว่ากินเร็วอยู่ ควรชะลอจังหวะการเคี้ยว',
         description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิด'
       },
       {
-        start: 15, end: 20, color: 'yellow', icon: '👌',
+        start: endOrangeEat, end: endYellowEat, color: 'yellow', icon: '👌',
         statusText: 'สีเหลือง • พอใช้',
-        rangeText: '15 – 20 นาที',
+        rangeText: `${endOrangeEat} – ${endYellowEat} นาที`,
         heading: 'อยู่ในระดับพอใช้ ค่อยๆ เคี้ยวต่อไป',
-        description: 'ผ่านไป 15 นาทีแล้ว ถือว่าอยู่ในระดับพอใช้ ค่อยๆ ทานต่อไปอีกสัก 5–10 นาทีเพื่อให้ฮอร์โมนความอิ่มทำงานเต็มที่'
+        description: `ผ่านไป ${endOrangeEat} นาทีแล้ว ถือว่าอยู่ในระดับพอใช้ ค่อยๆ ทานต่อไปอีกสัก 5–10 นาทีเพื่อให้ฮอร์โมนความอิ่มทำงานเต็มที่`
       },
       {
-        start: 20, end: 30, color: 'green', icon: '✅',
+        start: endYellowEat, end: endGreenEat, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำ / ดีมาก',
-        rangeText: '20 – 30 นาที',
+        rangeText: `${endYellowEat} – ${endGreenEat} นาที`,
         heading: 'ระยะเวลาที่แนะนำ ร่างกายเริ่มส่งสัญญาณอิ่มพอดี',
         description: 'นี่คือช่วงเวลาที่ดีสำหรับการทานมื้อปกติ ระบบย่อยอาหารทำงานได้อย่างราบรื่น เคี้ยวละเอียด และเริ่มรู้สึกอิ่มอย่างเหมาะสม'
       },
       {
-        start: 30, end: 40, color: 'blue', icon: '💎',
+        start: endGreenEat, end: endBlueEat, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: '30 – 40 นาที',
+        rangeText: `${endGreenEat} – ${endBlueEat} นาที`,
         heading: 'เวลาทองของมื้อปกติ (Optimal Normal Meal Window)',
         description: 'ดีที่สุดต่อสุขภาพสำหรับมื้อปกติ! ดูดซึมสารอาหารได้เต็มประสิทธิภาพ ควบคุมระดับน้ำตาลในเลือดได้ดีเยี่ยม หากอิ่มแล้วสามารถวางช้อนได้เลย'
       },
       {
-        start: 40, end: 60, color: 'purple', icon: '🟣',
+        start: endBlueEat, end: endPurpleEat, color: 'purple', icon: '🟣',
         statusText: 'สีม่วง • อิ่มพอดี / แนะนำให้หยุดกิน',
-        rangeText: `40 – 60 นาที`,
+        rangeText: `${endBlueEat} – ${endPurpleEat} นาที`,
         heading: 'ใช้เวลาครบมื้อปกติแล้ว แนะนำให้วางช้อนและพักกระเพาะ',
-        description: 'สำหรับมื้ออาหารปกติ 40–60 นาทีถือว่าเพียงพอและสมบูรณ์แล้ว หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ'
+        description: `สำหรับมื้ออาหารปกติ ${endBlueEat}–${endPurpleEat} นาทีถือว่าเพียงพอและสมบูรณ์แล้ว หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ`
       },
       {
-        start: 60, end: MAX_NORMAL_EATING_TIME, color: 'pink', icon: '✋',
-        statusText: 'สีชมพู • แนะนำให้หยุดกิน',
-        rangeText: `60 – ${MAX_NORMAL_EATING_TIME} นาที`,
+        start: endPurpleEat, end: MAX_NORMAL_EATING_TIME, color: 'pink', icon: '✋',
+        statusText: 'endPurpleEat • แนะนำให้หยุดกิน',
+        rangeText: `${endRedEat} – ${MAX_NORMAL_EATING_TIME} นาที`,
         heading: 'นานเกินไปสำหรับมื้อปกติ',
-        description: `สำหรับมื้ออาหารปกติ 60–${MAX_NORMAL_EATING_TIME} นาทีถือว่านานเกินไป หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ`
+        description: `สำหรับมื้ออาหารปกติ ${endPurpleEat}–${MAX_NORMAL_EATING_TIME} นาทีถือว่านานเกินไป หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ`
       }
     ];
 
     // Mode 2: Buffet / Feast Zones (0 - 140 Minutes, Major ticks every 10 minutes)
     const BUFFET_ZONES = [
       {
-        start: 0, end: 15, color: 'red', icon: '🛑',
+        start: 0, end: endRedBuffet, color: 'red', icon: '🛑',
         statusText: 'สีแดง • เร็วเกินไปสำหรับบุฟเฟต์',
-        rangeText: '0 – 15 นาที',
-        heading: 'อย่ารีบตักและรีบกินในช่วง 15 นาทีแรก!',
+        rangeText: `0 – ${endRedBuffet} นาที`,
+        heading: `อย่ารีบตักและรีบกินในช่วง ${endRedBuffet} นาทีแรก!`,
         description: 'การรีบกินช่วงเปิดโต๊ะทำให้กระเพาะขยายตัวกะทันหัน จุกแน่นเร็ว และอิ่มหลอกตั้งแต่ยังไม่ทันได้ลิ้มรสอาหารจานโปรด ค่อยๆ เดินดูไลน์อาหารและเคี้ยวช้าๆ'
       },
       {
-        start: 15, end: 30, color: 'orange', icon: '🟠',
+        start: endRedBuffet, end: endOrangeBuffet, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • ช่วงวอร์มอัพกระเพาะ',
-        rangeText: '15 – 30 นาที',
+        rangeText: `${endRedBuffet} – ${endOrangeBuffet} นาที`,
         heading: 'ค่อยๆ ไล่ระดับจากจานเบาไปหาจานหลัก',
         description: 'ร่างกายเริ่มปรับตัวเข้าสู่จังหวะมื้อเลี้ยง แนะนำให้สลับทานผัก ซุป หรือโปรตีนย่อยง่าย ควบคู่กับการจิบน้ำเปล่าเล็กน้อย อย่าเพิ่งอัดแป้งหรือน้ำอัดลม'
       },
       {
-        start: 30, end: 60, color: 'green', icon: '✅',
+        start: endOrangeBuffet, end: endGreenBuffet, color: 'green', icon: '✅',
         statusText: 'สีเขียว • จังหวะดีสำหรับมื้อเลี้ยง',
-        rangeText: '30 – 60 นาที',
+        rangeText: `${endOrangeBuffet} – ${endGreenBuffet} นาที`,
         heading: 'จังหวะการกินและพูดคุยสังสรรค์กำลังดีเยี่ยม',
         description: 'เป็นช่วงที่ระบบย่อยและสมองทำงานสมดุล สามารถทานได้อย่างเพลิดเพลินและอร่อยโดยไม่แน่นท้อง เคี้ยวให้ละเอียดทุกคำ'
       },
       {
-        start: 60, end: 90, color: 'blue', icon: '💎',
+        start: endGreenBuffet, end: endBlueBuffet, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุดสำหรับบุฟเฟต์/กินเลี้ยง',
-        rangeText: '60 – 90 นาที',
+        rangeText: `${endGreenBuffet} – ${endBlueBuffet} นาที`,
         heading: 'ช่วงเวลาทองของมื้อบุฟเฟต์และงานเลี้ยงฉลอง',
-        description: 'เหมาะที่สุดสำหรับมื้อใหญ่หรือบุฟเฟต์มาตรฐาน (1.30 ชม.) หากเริ่มอิ่มแล้วให้ชะลอและปิดท้ายด้วยผลไม้หรือของหวานปริมาณพอเหมาะ'
+        description: 'เหมาะที่สุดสำหรับมื้อใหญ่หรือบุฟเฟต์มาตรฐาน หากเริ่มอิ่มแล้วให้ชะลอและปิดท้ายด้วยผลไม้หรือของหวานปริมาณพอเหมาะ'
       },
       {
-        start: 90, end: 105, color: 'purple', icon: '🟣',
+        start: endBlueBuffet, end: endPurpleBuffet, color: 'purple', icon: '🟣',
         statusText: 'สีม่วง • ใกล้หมดเวลา / อิ่มแล้ว',
-        rangeText: '90 – 105 นาที',
-        heading: 'ใกล้ครบเวลาบุฟเฟต์ (1 ชม. 45 นาที) ตรวจสอบความอิ่มของร่างกาย',
+        rangeText: `${endBlueBuffet} – ${endPurpleBuffet} นาที`,
+        heading: 'ใกล้ครบเวลาบุฟเฟต์ ตรวจสอบความอิ่มของร่างกาย',
         description: 'ร่างกายได้รับพลังงานเพียงพอแล้ว หากรู้สึกอิ่ม 80–90% แนะนำให้หยุดสั่งอาหารเพิ่มเพื่อป้องกันอาการแน่นท้องและกรดไหลย้อนหลังมื้ออาหาร'
       },
       {
-        start: 105, end: MAX_BUFFET_EATING_TIME, color: 'pink', icon: '✋',
+        start: endPurpleBuffet, end: MAX_BUFFET_EATING_TIME, color: 'pink', icon: '✋',
         statusText: 'สีชมพู • นานเกินควรพักกระเพาะ',
-        rangeText: `105 – ${MAX_BUFFET_EATING_TIME} นาที`,
-        heading: 'ครบ 2 ชั่วโมงแล้ว ควรหยุดกินและให้กระเพาะพักผ่อน',
-        description: 'การกินต่อเนื่องเกิน 2 ชั่วโมงทำให้กระเพาะทำงานหนักเกินไป แนะนำให้วางช้อน จิบน้ำอุ่น และกดเริ่มโหมด "หลังกินข้าว" (ควรเว้น 3–4 ชม. ก่อนนอน)'
+        rangeText: `${endPurpleBuffet} – ${MAX_BUFFET_EATING_TIME} นาที`,
+        heading: 'ครบแล้ว ควรหยุดกินและให้กระเพาะพักผ่อน',
+        description: `การกินต่อเนื่องเกิน ${endPurpleBuffet} นาทีทำให้กระเพาะทำงานหนักเกินไป แนะนำให้วางช้อน จิบน้ำอุ่น และกดเริ่มโหมด "หลังกินข้าว" (ควรเว้น 3–4 ชม. ก่อนนอน)`
       }
     ];
 
     // Mode 3: Post-Meal Zones (0 - 20 Hours)
     const POSTMEAL_ZONES = [
       {
-        start: 0, end: 1, color: 'red', icon: '🛑',
+        start: 0, end: endRedPost, color: 'red', icon: '🛑',
         statusText: 'สีแดง • ห้าม',
-        rangeText: '0 – 1 ชั่วโมงหลังกิน',
+        rangeText: `0 – ${endRedPost} ชั่วโมงหลังกิน`,
         heading: 'ห้ามนอนราบ ห้ามออกกำลังกายหนักทันที และห้ามอาบน้ำด้วย',
-        description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั่วโมงก่อนแล้วอาบน้ำ และก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
+        description: `ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั่วโมงก่อนแล้วอาบน้ำ และก่อนนอนขอแค่สัก ${endOrangeEat}-${endYellowEat} ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก ${endYellowEat}-${endGreenEat} ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ`
       },
       {
-        start: 1, end: 2, color: 'orange', icon: '🟠',
+        start: endRedPost, end: endOrangePost, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • อย่านอนและออกกำลังกายหนัก',
-        rangeText: '1 – 2 ชั่วโมงหลังกิน',
+        rangeText: `${endRedPost} – ${endOrangePost} ชั่วโมงหลังกิน`,
         heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย',
         description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
-        start: 2, end: 3, color: 'yellow', icon: '⚠️',
+        start: endOrangePost, end: endYellowPost, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • ไม่แนะนำ',
-        rangeText: '2 – 3 ชั่วโมงหลังกิน',
+        rangeText: `${endOrangePost} – ${endYellowPost} ชั่วโมงหลังกิน`,
         heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย หรือทานมื้อใหม่',
-        description: 'อาหารยังคงอยู่ในกระเพาะอาหารอีกประมาณ 30–50% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
+        description: 'อาหารยังคงอยู่ในกระเพาะอาหารอีกประมาณ 30–50% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา'
       },
       {
-        start: 3, end: 4, color: 'green', icon: '✅',
+        start: endYellowPost, end: endGreenPost, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำ',
-        rangeText: '3 – 4 ชั่วโมงหลังกิน',
+        rangeText: `${endYellowPost} – ${endGreenPost} ชั่วโมงหลังกิน`,
         heading: 'กระเพาะเริ่มย่อยได้ดี เดินย่อยหรือออกกำลังกายเบาได้',
-        description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา ถ้าเป็นมื้อใหญ่ รออีก 1-2 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
+        description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดปกติ'
       },
       {
-        start: 4, end: 12, color: 'blue', icon: '💎',
+        start: endGreenPost, end: endBluePost, color: 'blue', icon: '💎',
         statusText: 'สีฟ้า • ดีที่สุด',
-        rangeText: '4 – 12 ชั่วโมงหลังกิน',
+        rangeText: `${endGreenPost} – ${endBluePost} ชั่วโมงหลังกิน`,
         heading: 'ดีที่สุดสำหรับการเข้านอนและออกกำลังกายเต็มที่',
         description: 'เรียบร้อย กระเพาะอาหารย่อยอาหารเสร็จสมบูรณ์และว่างลงอย่างเหมาะสม ปลอดภัยจากกรดไหลย้อน หลับสนิท หรือพร้อมสำหรับการออกกำลังกายเต็มรูปแบบ'
       },
       {
-        start: 12, end: 14, color: 'green', icon: '✅',
+        start: endBluePost, end: endGreenPost2, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำให้กิน',
-        rangeText: '12 – 14 ชั่วโมงหลังกิน',
+        rangeText: `${endBluePost} – ${endGreenPost2} ชั่วโมงหลังกิน`,
         heading: 'ช่วงที่ตื่นตัวและเริ่มหิวอีกครั้ง ถ้านอนมาทั้งคืนควรทานมื้อเช้าถ้าหิว',
         description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและเริ่มกระตุ้นระบบย่อยอาหารอีกครั้ง หากตื่นนอนแล้วรู้สึกหิวสามารถทานมื้อเช้าได้ แต่ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัด'
       },
       {
-        start: 14, end: 15, color: 'yellow', icon: '⚠️',
+        start: endGreenPost2, end: endYellowPost2, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • อาจจะแนะนำ',
-        rangeText: '14 – 15 ชั่วโมงหลังกิน',
+        rangeText: `${endGreenPost2} – ${endYellowPost2} ชั่วโมงหลังกิน`,
         heading: 'หากไม่ได้ทำ IF (Intermittent Fasting) และยังไม่ทานมื้อเช้า ควรเลือกอาหารที่ย่อยง่าย',
         description: 'ร่างกายเริ่มหลั่งฮอร์โมนความหิวและเริ่มกระตุ้นระบบย่อยอาหารอีกครั้ง หากยังไม่ทานมื้อเช้าและรู้สึกหิว ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
       {
-        start: 15, end: 16, color: 'orange', icon: '🟠',
+        start: endYellowPost2, end: endOrangePost2, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • ระวัง',
-        rangeText: '15 – 16 ชั่วโมงหลังกิน',
+        rangeText: `${endYellowPost2} – ${endOrangePost2} ชั่วโมงหลังกิน`,
         heading: 'ช่วงที่ร่างกายเริ่มหิวจัดและระบบย่อยอาหารเริ่มทำงานช้า',
         description: 'หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรเลือกอาหารที่ย่อยง่ายและไม่หวานจัดเพื่อรองท้อง แต่ควรหลีกเลี่ยงอาหารหนักหรือมื้อใหญ่เพราะระบบย่อยอาหารยังทำงานช้า'
       },
       {
-        start: 16, end: MAX_POSTMEAL_TIME_HOURS, color: 'red', icon: '🛑',
+        start: endOrangePost2, end: MAX_POSTMEAL_TIME_HOURS, color: 'red', icon: '🛑',
         statusText: 'สีแดง • เข้าสู่โหมดอดอาหาร',
-        rangeText: `16 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมงหลังกิน`,
+        rangeText: `${endOrangePost2} – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมงหลังกิน`,
         heading: 'หากไม่จำเป็นที่จะทำ IF (Intermittent Fasting) รีบกินมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู',
         description: 'ร่างกายเข้าสู่โหมดอดอาหาร (Fasting Mode) และระบบย่อยอาหารทำงานช้า หากยังไม่ทานมื้อเช้าและร่างกายเริ่มหิวจัด ควรอดอาหารต่อไปจนกว่าจะถึงมื้อหลักเพื่อให้ระบบย่อยอาหารได้พักผ่อนและฟื้นฟู'
       }
@@ -2539,7 +2567,7 @@
               : (isBuffet ? (i % 10 === 0) : (i % 12 === 0));
             const isMid = isNormalEating
               ? (i % 5 === 0)
-              : (isBuffet ? (i % 10 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
+              : (isBuffet ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
 
             if (style === 'minimal' && !isMajor && !isMid) continue;
 
@@ -2550,9 +2578,9 @@
             const p2 = polarToCartesian(cx, cy, tickOuterR - tickLen, deg);
             const labelNum1 = Math.round(val2);
             const labelNum2 = Math.round(val2 * 10);
-            const color_num_line_buffet = (labelNum1 >= 105 ? '#f472b6' : labelNum1 >= 90 ? '#c084fc' : labelNum1 >= 60 ? '#38bdf8' : labelNum1 >= 30 ? '#22c55e' : labelNum1 >= 15 ? '#f97316' : '#ef4444');
-            const color_num_line_eat = (labelNum1 >= 60 ? '#f472b6' : labelNum1 >= 40 ? '#c084fc' : labelNum1 >= 30 ? '#38bdf8' : labelNum1 >= 20 ? '#22c55e' : labelNum1 >= 15 ? '#eab308' : '#ef4444');
-            const color_num_post_meal = (labelNum2 >= 160 ? '#ef4444' : labelNum2 >= 150 ? '#f97316' : labelNum2 >= 140 ? '#eab308' : labelNum2 >= 120 ? '#22c55e' : labelNum2 >= 40 ? '#38bdf8' : labelNum2 >= 30 ? '#22c55e' : labelNum2 >= 20 ? '#eab308' : labelNum2 >= 10 ? '#f97316' : '#ef4444');
+            const color_num_line_buffet = (labelNum1 >= endPurpleBuffet ? '#f472b6' : labelNum1 >= endBlueBuffet ? '#c084fc' : labelNum1 >= endGreenBuffet ? '#38bdf8' : labelNum1 >= endOrangeBuffet ? '#22c55e' : labelNum1 >= endRedBuffet ? '#f97316' : '#ef4444');
+            const color_num_line_eat = (labelNum1 >= endPurpleEat ? '#f472b6' : labelNum1 >= endBlueEat ? '#c084fc' : labelNum1 >= endGreenEat ? '#38bdf8' : labelNum1 >= endYellowEat ? '#22c55e' : labelNum1 >= endOrangeEat ? '#eab308' : labelNum1 >= endRedEat ? '#f97316' : '#ef4444');
+            const color_num_post_meal = (labelNum2 >= endOrangePost2 * 10 ? '#ef4444' : labelNum2 >= endYellowPost2 * 10 ? '#f97316' : labelNum2 >= endGreenPost2 * 10 ? '#eab308' : labelNum2 >= endBluePost * 10 ? '#22c55e' : labelNum2 >= endGreenPost * 10 ? '#38bdf8' : labelNum2 >= endYellowPost * 10 ? '#22c55e' : labelNum2 >= endOrangePost * 10 ? '#eab308' : labelNum2 >= endRedPost * 10 ? '#f97316' : '#ef4444');
             const check_zone_mode = isBuffet ? color_num_line_buffet : isNormalEating ? color_num_line_eat : color_num_post_meal;
             html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${check_zone_mode}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
@@ -2959,7 +2987,7 @@
             const needleBlade = document.getElementById('auto-main-needle-blade');
             const hubLed = document.getElementById('gauge-hub-led');
             if (needleGroup) needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
-            if (needleBlade) needleBlade.setAttribute('fill', handHex);
+            if (needleBlade) needleBlade.setAttribute('fill', '#D1D1D1');
             if (hubLed) hubLed.setAttribute('fill', handHex);
 
             if (style === 'hybrid') {
@@ -3007,7 +3035,7 @@
             const needleBlade = document.getElementById('auto-main-needle-blade');
             const hubLed = document.getElementById('gauge-hub-led');
             if (needleGroup) needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
-            if (needleBlade) needleBlade.setAttribute('fill', handHex);
+            if (needleBlade) needleBlade.setAttribute('fill', '#D1D1D1');
             if (hubLed) hubLed.setAttribute('fill', handHex);
 
             if (style === 'hybrid') {
@@ -3480,13 +3508,13 @@
           if (dialLegend) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง (0–10m): เร็วเกินไป</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม (10–15m): ยังเร็วอยู่</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง (15–20m): พอใช้</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (20–30m): แนะนำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (30–40m): ดีที่สุด</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (40–60m): อิ่มพอดี</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (60m++): นานเกินไป</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: เร็วเกินไป</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ยังเร็วอยู่</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: พอใช้</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง: อิ่มพอดี</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู: นานเกินไป</span></div>
             `;
           }
 
@@ -3530,12 +3558,12 @@
           if (dialLegend) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง (0–15m): เร็วเกินไป</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม (15–30m): วอร์มอัพ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว (30–60m): จังหวะดี</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า (60–90m): ดีที่สุดสำหรับบุฟเฟต์</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง (90–105m): อิ่มแล้ว</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู (105m++): นานเกินควรพัก</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: เร็วเกินไป</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: วอร์มอัพ</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: จังหวะดี</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุดสำหรับบุฟเฟต์</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-purple-400 shrink-0"></span><span>สีม่วง: อิ่มแล้ว</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-pink-400 shrink-0"></span><span>สีชมพู: นานเกินควรพัก</span></div>
             `;
           }
 
@@ -3579,7 +3607,7 @@
           if (dialLegend) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้ามทำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
