@@ -837,7 +837,7 @@
     // 1. SAFE STORAGE WRAPPER & CONFIGURATION CONSTANTS
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
-    const MAX_NORMAL_EATING_TIME = 80;  // Mode 1: Normal Meal (0 - 80 minutes, major ticks every 5m)
+    const MAX_NORMAL_EATING_TIME = 90;  // Mode 1: Normal Meal (0 - 90 minutes, major ticks every 5m)
     const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
     const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 20 hours)
     const MAX_POWER_SCALE_SEGMENTS = 600;
@@ -2569,11 +2569,11 @@
               ? (i % 5 === 0)
               : (isBuffet ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
 
-            if (style === 'minimal' && !isMajor && !isMid) continue;
+            
 
-            const tickLen = isMajor ? 15 : (isMid ? 10 : 5);
+            const tickLen = isMajor ? 15 : (isMid ? 12.5 : 10);
             const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
-            const tickWidth = isMajor ? 2.4 : (isMid ? 1.5 : 0.9);
+            const tickWidth = isMajor ? 2.4 : (isMid ? 2.3 : 0.9);
             const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, tickOuterR - tickLen, deg);
             const labelNum1 = Math.round(val2);
@@ -2588,17 +2588,17 @@
               const labelNum = Math.round(val);
               const labelRadius = (isNormalEating || isBuffet) ? 135 : 133;
               const pText = polarToCartesian(cx, cy, labelRadius, deg);
-              const majorSize = fSize((isNormalEating || isBuffet) ? 21.5 : 22.0);
+              const majorSize = fSize((isNormalEating || isBuffet) ? 24.5 : 24.0);
 
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
-            } else if (isNormalEating && isMid && style !== 'minimal') {
+            } else if (isNormalEating && isMid && style !== 'minimal' && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
-            } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal') {
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(18.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+            } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal' ) {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(20.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
