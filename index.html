@@ -839,12 +839,19 @@
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
     const MAX_NORMAL_EATING_TIME = 90;  // Mode 1: Normal Meal (0 - 90 minutes, major ticks every 5m)
     const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
-    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 20 hours)
+    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 24 hours)
     const MAX_POWER_SCALE_SEGMENTS = 600;
     const START_DEGREE_FOR_ANALOG_SCALE = 130;
     const SCALE_SWEET_MAX = 280;
-
-
+    const stepEat = 10;
+    const stepEatMid = 5;
+    const showEatMid = true;
+    const stepBuffet = 10;
+    const stepBuffetMid = 5;
+    const showBuffetMid = false;
+    const stepPostMeal = 2;
+    const stepPostMealMid = 1;
+    const showPostMid = true;
     const endRedEat = 10;
     const endOrangeEat = 15;
     const endYellowEat = 20;
@@ -1118,7 +1125,7 @@
     
 
 
-    // Mode 1: Normal Meal Zones (0 - 100 Minutes, Major ticks every 5 minutes)
+    // Mode 1: Normal Meal Zones (0 - 90 Minutes, Major ticks every 5 minutes)
     const EATING_ZONES = [
       {
         start: 0, end: endRedEat, color: 'red', icon: '🛑',
@@ -1171,7 +1178,7 @@
       }
     ];
 
-    // Mode 2: Buffet / Feast Zones (0 - 140 Minutes, Major ticks every 10 minutes)
+    // Mode 2: Buffet / Feast Zones (0 - 150 Minutes, Major ticks every 10 minutes)
     const BUFFET_ZONES = [
       {
         start: 0, end: endRedBuffet, color: 'red', icon: '🛑',
@@ -2563,11 +2570,11 @@
             const val2 = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
             const isMajor = isNormalEating
-              ? (i % 10 === 0)
-              : (isBuffet ? (i % 10 === 0) : (i % 12 === 0));
+              ? (i % stepEat === 0)
+              : (isBuffet ? (i % stepBuffet === 0) : (i % (stepPostMeal*6) === 0));
             const isMid = isNormalEating
-              ? (i % 5 === 0)
-              : (isBuffet ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
+              ? (i % (stepEatMid) === 0)
+              : (isBuffet ? (i % (stepBuffetMid) === 0 && !isMajor) : (i % (stepPostMealMid*6) === 0 && !isMajor));
 
             
 
@@ -2591,14 +2598,19 @@
               const majorSize = fSize((isNormalEating || isBuffet) ? 24.5 : 24.0);
 
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
-            } else if (isNormalEating && isMid && style !== 'minimal' && style !== 'minimal') {
+            } else if (isNormalEating && isMid && style !== 'minimal' && (showEatMid)) {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
               html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(18.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
-            } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal' ) {
+            }
+            else if (isBuffet && isMid && style !== 'minimal' && (showBuffetMid)) {
+              const subNum = Math.round(val);
+              const pSub = polarToCartesian(cx, cy, 136, deg);
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(18.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+            } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal' && showPostMid) {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(20.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(17.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
