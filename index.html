@@ -849,7 +849,7 @@
     const endOrangeEat = 15;
     const endYellowEat = 20;
     const endGreenEat = 30;
-    const endBlueEat = 40;
+    const endBlueEat = 45;
     const endPurpleEat = 60;
 
     const endRedBuffet = 15;
@@ -3158,7 +3158,7 @@
             const hubLed = document.getElementById('counter-hub-led');
 
             if (needleGroup) needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
-            if (needleBlade) needleBlade.setAttribute('fill', activeHex);
+            if (needleBlade) needleBlade.setAttribute('fill', '#CACACA');
             if (hubLed) hubLed.setAttribute('fill', activeHex);
 
             if (progArc) {
@@ -3243,7 +3243,7 @@
             const progArc = document.getElementById('countdown-progress-arc');
 
             if (needleGroup) needleGroup.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${handDeg.toFixed(2)})`);
-            if (needleBlade) needleBlade.setAttribute('fill', activeHex);
+            if (needleBlade) needleBlade.setAttribute('fill', '#CACACA');
             if (hubLed) hubLed.setAttribute('fill', activeHex);
 
             if (progArc) {
