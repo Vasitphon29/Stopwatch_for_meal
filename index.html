@@ -526,10 +526,10 @@
 
         <!-- Focus / Zen Mode Placeholder Banner (Shown ONLY when running & hideWhileRunning is enabled in eating/buffet) -->
         <div id="zen-running-banner" class="hidden w-full max-w-[440px] mx-auto my-auto py-12 px-6 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900/90 border border-sky-500/30 shadow-inner flex flex-col items-center justify-center text-center gap-3">
-          <div id="clock24-center-hud" class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-3xl shadow-lg shadow-sky-500/10">
+          <div id="clock" class="flex items-center justify-center text-5xl">
             🧘‍♂️
           </div>
-          <div id="clock" class="flex items-center justify-center text-10xl">00:00:00</div>
+        
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-300">
             <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
             <span>กำลังจับเวลาเบื้องหลัง (Focus Mode)</span>
@@ -840,9 +840,9 @@
     const MAX_NORMAL_EATING_TIME = 100;  // Mode 1: Normal Meal (0 - 100 minutes, major ticks every 5m)
     const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
     const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 20 hours)
-    const MAX_POWER_SCALE_SEGMENTS = 360;
-    const START_DEGREE_FOR_ANALOG_SCALE = 135;
-    const SCALE_SWEET_MAX = 270;
+    const MAX_POWER_SCALE_SEGMENTS = 600;
+    const START_DEGREE_FOR_ANALOG_SCALE = 130;
+    const SCALE_SWEET_MAX = 280;
 
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
@@ -1199,32 +1199,25 @@
         description: 'ช่วงเวลานี้เลือดกำลังไหลเวียนไปเลี้ยงกระเพาะอาหารอย่างเต็มที่ การนอนราบจะทำให้เกิดกรดไหลย้อน และการออกกำลังกายหนักจะทำให้จุกเสียดและอาหารไม่ย่อย และห้ามอาบน้ำทันทีเพราะอาจทำให้เกิดอาการหน้ามืดหรือเป็นลมได้ รอสัก 1 ชั่วโมงก่อนแล้วอาบน้ำ และก่อนนอนขอแค่สัก 2-3 ชั่วโมงหลังกินข้าว ถ้าเป็นมื้อใหญ่ ขอสัก 3-4 ชั่วโมงให้ร่างกายได้ย่อยมื้อใหญ่ก่อนนะ'
       },
       {
-        start: 1, end: 1.5, color: 'orange', icon: '🟠',
+        start: 1, end: 2, color: 'orange', icon: '🟠',
         statusText: 'สีส้ม • อย่านอนและออกกำลังกายหนัก',
-        rangeText: '1 – 1.5 ชั่วโมงหลังกิน',
+        rangeText: '1 – 2 ชั่วโมงหลังกิน',
         heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย',
-        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน แนะนำว่าให้รออีก 1-2 ชั่วโมง ให้ครบ 2-3 ชั่วโมง ถ้าเป็นมื้อใหญ่ รออีก 2-3 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
+        description: 'อาหารยังอยู่ในกระเพาะอาหารประมาณ 50–70% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
-        start: 1.5, end: 2, color: 'yellow', icon: '⚠️',
+        start: 2, end: 3, color: 'yellow', icon: '⚠️',
         statusText: 'สีเหลือง • ไม่แนะนำ',
-        rangeText: '1.5 – 2 ชั่วโมงหลังกิน',
+        rangeText: '2 – 3 ชั่วโมงหลังกิน',
         heading: 'อาบน้ำได้ แต่ยังไม่แนะนำให้เข้านอน ออกกำลังกาย หรือทานมื้อใหม่',
-        description: 'อาหารยังคงอยู่ในกระเพาะอาหารอีกประมาณ 30–50% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน แนะนำว่าให้รออีก 0.5-1.5 ชั่วโมง ให้ครบ 2-3 ชั่วโมง ถ้าเป็นมื้อใหญ่ รออีก 1.5-2.5 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
+        description: 'อาหารยังคงอยู่ในกระเพาะอาหารอีกประมาณ 30–50% สามารถนั่งพักผ่อนหรือเดินช้าๆ สามารถอาบน้ำได้ แต่ยังไม่ควรออกกำลังกายหนักหรือเข้านอน'
       },
       {
-        start: 2, end: 3, color: 'green', icon: '✅',
+        start: 3, end: 4, color: 'green', icon: '✅',
         statusText: 'สีเขียว • แนะนำ',
-        rangeText: '2 – 3 ชั่วโมงหลังกิน',
+        rangeText: '3 – 4 ชั่วโมงหลังกิน',
         heading: 'กระเพาะเริ่มย่อยได้ดี เดินย่อยหรือออกกำลังกายเบาได้',
         description: 'อาหารส่วนใหญ่เคลื่อนสู่ลำไส้เล็กแล้ว สามารถออกกำลังกายระดับเบาถึงปานกลาง หรือเตรียมตัวเข้านอนหากเป็นมื้อเย็นขนาดเบา ถ้าเป็นมื้อใหญ่ รออีก 1-2 ชั่วโมง ให้ครบ 3-4 ชั่วโมง'
-      },
-      {
-        start: 3, end: 4, color: 'lightblue', icon: '💠',
-        statusText: 'สีมิ้น • ดี',
-        rangeText: '3 – 4 ชั่วโมงหลังกิน',
-        heading: 'ดีสำหรับการเข้านอนและออกกำลังกายเต็มที่',
-        description: 'ครบ 3 ชั่วโมงแล้ว! มื้อเบาย่อยเรียบร้อยสมบูรณ์ ตอนนี้สามารถเอนตัวนอนราบหรือเริ่มออกกำลังกายได้อย่างสบายใจ พักผ่อนให้เต็มที่นะ แต่ถ้าเป็นมื้อหนัก อีกแค่ 1 ชั่วโมงสุดท้าย! รอให้ครบ 4 ชั่วโมง มื้อหนักใกล้จะย่อยเสร็จสมบูรณ์ พยายามอย่านอนราบหรือออกกำลังกายหนักตอนนี้ เพื่อให้ท้องโล่งสบายที่สุดนะ'
       },
       {
         start: 4, end: 12, color: 'blue', icon: '💎',
@@ -2545,7 +2538,7 @@
               : (isBuffet ? (i % 10 === 0) : (i % 6 === 0));
             const isMid = isNormalEating
               ? (i % 5 === 0)
-              : (isBuffet ? (i % 5 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
+              : (isBuffet ? (i % 10 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
 
             if (style === 'minimal' && !isMajor && !isMid) continue;
 
@@ -3584,7 +3577,6 @@
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-300 shrink-0"></span><span>สีมิ้น: ดี</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
             `;
           }
@@ -4146,11 +4138,11 @@
 
     function updateClock() {
       const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const hours1 = String(now.getHours()).padStart(2, '0');
+      const minutes1 = String(now.getMinutes()).padStart(2, '0');
+      const seconds1 = String(now.getSeconds()).padStart(2, '0');
       
-      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+      document.getElementById('clock').textContent = `${hours1}:${minutes1}:${seconds1}`;
     }
     
     function syncSimulatorUI() {
