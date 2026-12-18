@@ -2500,19 +2500,19 @@
               const a2 = startDeg + (z.end / maxVal) * sweepDeg;
               const d = createArcPath(cx, cy, trackR + 12, a1, a2);
               if (d) {
-                html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="3.5" stroke-opacity="0.85" stroke-linecap="butt" />`;
+                // html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="3.5" stroke-opacity="0.85" stroke-linecap="butt" />`;
               }
             });
             html += buildSegmentedArcHTML(cx, cy, trackR - 2, startDeg, sweepDeg, BAR_TOTAL_SEGMENTS);
           } else {
             const bgArc = createArcPath(cx, cy, trackR, startDeg, startDeg + sweepDeg);
-            html += `<path d="${bgArc}" fill="none" stroke="#1e293b" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-linecap="butt" />`;
+            // html += `<path d="${bgArc}" fill="none" stroke="#1e293b" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-linecap="butt" />`;
             zones.forEach(z => {
               const a1 = startDeg + (z.start / maxVal) * sweepDeg;
               const a2 = startDeg + (z.end / maxVal) * sweepDeg;
               const d = createArcPath(cx, cy, trackR, a1, a2);
               if (d) {
-                html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-opacity="${style === 'hybrid' ? '0.28' : '0.92'}" stroke-linecap="butt" />`;
+                // html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-opacity="${style === 'hybrid' ? '0.28' : '0.92'}" stroke-linecap="butt" />`;
               }
             });
             if (style === 'hybrid') {
@@ -2532,10 +2532,11 @@
           const totalSteps = isNormalEating ? MAX_NORMAL_EATING_TIME : (isBuffet ? MAX_BUFFET_EATING_TIME : MAX_POSTMEAL_TIME_HOURS * 6);
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
+            const val2 = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
             const isMajor = isNormalEating
               ? (i % 10 === 0)
-              : (isBuffet ? (i % 10 === 0) : (i % 6 === 0));
+              : (isBuffet ? (i % 10 === 0) : (i % 12 === 0));
             const isMid = isNormalEating
               ? (i % 5 === 0)
               : (isBuffet ? (i % 10 === 0 && !isMajor) : (i % 6 === 0 && !isMajor));
@@ -2547,8 +2548,13 @@
             const tickWidth = isMajor ? 2.4 : (isMid ? 1.5 : 0.9);
             const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, tickOuterR - tickLen, deg);
-
-            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${tickColor}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
+            const labelNum1 = Math.round(val2);
+            const labelNum2 = Math.round(val2 * 10);
+            const color_num_line_buffet = (labelNum1 >= 105 ? '#f472b6' : labelNum1 >= 90 ? '#c084fc' : labelNum1 >= 60 ? '#38bdf8' : labelNum1 >= 30 ? '#22c55e' : labelNum1 >= 15 ? '#f97316' : '#ef4444');
+            const color_num_line_eat = (labelNum1 >= 60 ? '#f472b6' : labelNum1 >= 40 ? '#c084fc' : labelNum1 >= 30 ? '#38bdf8' : labelNum1 >= 20 ? '#22c55e' : labelNum1 >= 15 ? '#eab308' : '#ef4444');
+            const color_num_post_meal = (labelNum2 >= 160 ? '#ef4444' : labelNum2 >= 150 ? '#f97316' : labelNum2 >= 140 ? '#eab308' : labelNum2 >= 120 ? '#22c55e' : labelNum2 >= 40 ? '#38bdf8' : labelNum2 >= 30 ? '#22c55e' : labelNum2 >= 20 ? '#eab308' : labelNum2 >= 10 ? '#f97316' : '#ef4444');
+            const check_zone_mode = isBuffet ? color_num_line_buffet : isNormalEating ? color_num_line_eat : color_num_post_meal;
+            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${check_zone_mode}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
             if (isMajor) {
               const labelNum = Math.round(val);
@@ -2556,15 +2562,15 @@
               const pText = polarToCartesian(cx, cy, labelRadius, deg);
               const majorSize = fSize((isNormalEating || isBuffet) ? 21.5 : 22.0);
 
-              html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="#f8fafc" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
+              html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
             } else if (isNormalEating && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 136, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#94a3b8" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             } else if (!isNormalEating && !isBuffet && isMid && style !== 'minimal') {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 133, deg);
-              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="#cbd5e1" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
+              html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(15.5)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
             }
           }
 
@@ -2793,7 +2799,7 @@
             const p1 = polarToCartesian(cx, cy, cntTickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, cntTickOuterR - tickLen, deg);
 
-            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${tickColor}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
+            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"  stroke="${pct === 100 ? '#38bdf8' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
             if (isMajor) {
               const pText = polarToCartesian(cx, cy, 135, deg);
