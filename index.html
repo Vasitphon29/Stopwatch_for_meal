@@ -837,12 +837,12 @@
     // 1. SAFE STORAGE WRAPPER & CONFIGURATION CONSTANTS
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
-    const MAX_NORMAL_EATING_TIME = 110;  // Mode 1: Normal Meal (0 - 110 minutes, major ticks every 5m)
-    const MAX_BUFFET_EATING_TIME = 160; // Mode 2: Buffet / Feast (0 - 160 minutes, major ticks every 10m)
-    const MAX_POSTMEAL_TIME_HOURS = 22; // Mode 3: Post-meal (0 - 22 hours)
-    const MAX_POWER_SCALE_SEGMENTS = 900;
-    const START_DEGREE_FOR_ANALOG_SCALE = 90;
-    const SCALE_SWEET_MAX = 330;
+    const MAX_NORMAL_EATING_TIME = 60;  // Mode 1: Normal Meal 
+    const MAX_BUFFET_EATING_TIME = 120; // Mode 2: Buffet / Feast 
+    const MAX_POSTMEAL_TIME_HOURS = 18; // Mode 3: Post-meal 
+    const MAX_POWER_SCALE_SEGMENTS = 180;
+    const START_DEGREE_FOR_ANALOG_SCALE = 130;
+    const SCALE_SWEET_MAX = 280;
     const stepEat = 10;
     const stepEatMid = 5;
     const showEatMid = true;
@@ -856,8 +856,8 @@
     const endOrangeEat = 15;
     const endYellowEat = 20;
     const endGreenEat = 30;
-    const endBlueEat = 45;
-    const endPurpleEat = 60;
+    const endBlueEat = 40;
+    const endPurpleEat = 50;
 
     const endRedBuffet = 15;
     const endOrangeBuffet = 30;
