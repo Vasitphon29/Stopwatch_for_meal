@@ -837,12 +837,12 @@
     // 1. SAFE STORAGE WRAPPER & CONFIGURATION CONSTANTS
     // =========================================================================
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
-    const MAX_NORMAL_EATING_TIME = 90;  // Mode 1: Normal Meal (0 - 90 minutes, major ticks every 5m)
-    const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
-    const MAX_POSTMEAL_TIME_HOURS = 18; // Mode 3: Post-meal (0 - 18 hours)
-    const MAX_POWER_SCALE_SEGMENTS = 600;
-    const START_DEGREE_FOR_ANALOG_SCALE = 130;
-    const SCALE_SWEET_MAX = 280;
+    const MAX_NORMAL_EATING_TIME = 110;  // Mode 1: Normal Meal (0 - 110 minutes, major ticks every 5m)
+    const MAX_BUFFET_EATING_TIME = 160; // Mode 2: Buffet / Feast (0 - 160 minutes, major ticks every 10m)
+    const MAX_POSTMEAL_TIME_HOURS = 22; // Mode 3: Post-meal (0 - 22 hours)
+    const MAX_POWER_SCALE_SEGMENTS = 900;
+    const START_DEGREE_FOR_ANALOG_SCALE = 90;
+    const SCALE_SWEET_MAX = 330;
     const stepEat = 10;
     const stepEatMid = 5;
     const showEatMid = true;
@@ -1137,7 +1137,7 @@
       {
         start: endRedEat, end: endOrangeEat, color: 'orange', icon: '⚠️',
         statusText: 'สีส้ม • ยังค่อนข้างเร็ว',
-        rangeText: `${endRedEat} – ${endRedEat} นาที`,
+        rangeText: `${endRedEat} – ${endOrangeEat} นาที`,
         heading: 'ยังถือว่ากินเร็วอยู่ ควรชะลอจังหวะการเคี้ยว',
         description: 'น้ำย่อยและเอนไซม์ในน้ำลายยังคลุกเคล้าอาหารได้ไม่เต็มที่ แนะนำให้วางช้อนระหว่างคำและเคี้ยวให้ละเอียดขึ้นอีกนิด'
       },
