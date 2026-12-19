@@ -839,7 +839,7 @@
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
     const MAX_NORMAL_EATING_TIME = 90;  // Mode 1: Normal Meal (0 - 90 minutes, major ticks every 5m)
     const MAX_BUFFET_EATING_TIME = 150; // Mode 2: Buffet / Feast (0 - 150 minutes, major ticks every 10m)
-    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal (0 - 24 hours)
+    const MAX_POSTMEAL_TIME_HOURS = 18; // Mode 3: Post-meal (0 - 18 hours)
     const MAX_POWER_SCALE_SEGMENTS = 600;
     const START_DEGREE_FOR_ANALOG_SCALE = 130;
     const SCALE_SWEET_MAX = 280;
@@ -849,9 +849,9 @@
     const stepBuffet = 10;
     const stepBuffetMid = 5;
     const showBuffetMid = false;
-    const stepPostMeal = 2;
-    const stepPostMealMid = 1;
-    const showPostMid = true;
+    const stepPostMeal = 1;
+    const stepPostMealMid = 0.5;
+    const showPostMid = false;
     const endRedEat = 10;
     const endOrangeEat = 15;
     const endYellowEat = 20;
