@@ -359,7 +359,8 @@
       align-items: center;
       justify-content: center;
       gap: 2.25rem;
-      width: 100%;
+      width: 230px;
+      height: 80px;
       flex: 0 0 auto;
     }
 
@@ -434,30 +435,30 @@
 
     <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
     <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4">
-      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
+      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-4 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
         <polygon points="60,14 110,104 10,104"></polygon>
       </svg>
-      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
+      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-4 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
         <polygon points="10,16 110,16 60,106"></polygon>
       </svg>
     </div>
 
     <!-- 3. Strictly 3 Minimal Control Buttons -->
-    <div class="w-full max-w-2xl grid grid-cols-3 gap-3 sm:gap-5 pb-3 sm:pb-5 pt-2 shrink-0">
+    <div class="w-full max-w-1xl grid grid-cols-3 gap-3 ">
       <button type="button" id="btn-elevator-start-pause" onclick="toggleTimer()"
-        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white border border-zinc-700/80 transition cursor-pointer">
+        class="flex items-center justify-center gap-2 py-2 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white border border-zinc-700/80 transition cursor-pointer">
         <span id="elevator-start-icon">▶</span>
         <span id="elevator-start-label">เริ่ม</span>
       </button>
 
       <button type="button" id="btn-elevator-wakelock" onclick="toggleElevatorWakeLock()"
-        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-400 border border-zinc-700/80 transition cursor-pointer">
+        class="flex items-center justify-center gap-2 py-2 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-400 border border-zinc-700/80 transition cursor-pointer">
         <span id="elevator-wakelock-icon">🌙</span>
         <span id="elevator-wakelock-label">จอดับ</span>
       </button>
 
       <button type="button" id="btn-elevator-exit" onclick="exitElevatorMode()"
-        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-200 border border-zinc-700/80 transition cursor-pointer">
+        class="flex items-center justify-center gap-2 py-2 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-200 border border-zinc-700/80 transition cursor-pointer">
         <span>✕</span>
         <span>ออก</span>
       </button>
