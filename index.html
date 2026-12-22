@@ -25,6 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/digital-numbers" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/gd-digit13led-otf" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/digital-readout" rel="stylesheet">
   <style>
     /* Explicit @font-face declarations with safe multi-source fallbacks */
     @font-face {
@@ -132,7 +135,7 @@
     .pure-digital-digits {
       display: inline-block;
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', 'DSEG7-Classic', 'Share Tech Mono', monospace;
-      font-weight: 400;
+      font-weight: 500;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -155,12 +158,12 @@
       letter-spacing: 0.01em;
       padding-right: 0px;
     }
-    .font-seg-digit {
-      font-family: 'Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
+    .digital-readout-think {
+      font-family: 'Digital Readout Thick','GD-Digit13LED-OTF','Digital Numbers','DSEG7-Classic','Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
       font-style: normal !important;
-      font-size: 58px !important;
+      font-size: 65px !important;
       letter-spacing: 0.05em;
-      padding-right: 12px;
+      padding-right: 0px;
     }
     .font-seg-alarm {
       font-family: 'alarm clock', 'Digital-7 Mono Custom', 'DSEG7-Classic', monospace !important;
@@ -334,7 +337,7 @@
       justify-content: center;
       gap: 0;
       line-height: 1;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       max-width: 100%;
@@ -344,7 +347,7 @@
       display: inline-block;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      line-height: 0.35;
+      line-height: 0.45;
       color: #f8fafc;
       text-shadow: 0 0 28px rgba(248, 250, 252, 0.25);
       transition: color 0.2s ease, text-shadow 0.2s ease;
@@ -435,11 +438,11 @@
     <div id="elevator-digits-grid" class="elevator-digits-grid" aria-live="off"></div>
 
     <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
-    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4">
-      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
+    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-0 sm:py-1">
+      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w20 sm:h-20 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
         <polygon points="60,14 110,104 10,104"></polygon>
       </svg>
-      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
+      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
         <polygon points="10,16 110,16 60,106"></polygon>
       </svg>
     </div>
@@ -604,8 +607,8 @@
             <select id="digital-font-select" onchange="onDigitalFontChange(this.value)"
               class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-medium text-emerald-300 focus:outline-none focus:border-emerald-400 cursor-pointer">
               <option value="digital7_mono">1. Digital-7 Mono</option>
-              <option value="digit">2. Digit</option>
-              <option value="alarm">3. Alarm Clock</option>
+              <option value="alarm">2. Alarm Clock</option>
+              <option value="digital_readout_think">3. Digital Readout Think</option>
               <option value="dseg7_classic">4. DSEG7 Classic</option>
               <option value="dseg7_modern">5. DSEG7 Modern</option>
               <option value="dseg14">6. DSEG14 Classic</option>
@@ -1029,12 +1032,12 @@
         widthFactor: 1.02,
         svgHudScale: 1.00
       },
-      digit: {
-        className: 'font-seg-digit',
-        svgFamily: "'Digit', 'Digital-7 Mono', 'alarm clock', monospace",
+      digital_readout_think: {
+        className: 'digital-readout-think',
+        svgFamily: "'Digital Readout Thick','GD-Digit13LED-OTF','Digital Numbers','DSEG7-Classic','Digit', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
-        widthFactor: 0.95,
-        svgHudScale: 0.99
+        widthFactor: 0.85,
+        svgHudScale: 0.89
       },
       alarm: {
         className: 'font-seg-alarm',
