@@ -2046,7 +2046,7 @@
         // ใช้ฐานความกว้างแบบ 3 หลักเสมอ เพื่อให้ 4 หลักใหญ่สะใจเท่ากับ 3 หลัก
         const effectiveDigitsForCap = Math.min(3, digitCount);
         const widthCap = (w / Math.max(1.8, effectiveDigitsForCap * 0.56)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.45;
+        const heightCap = h * 1.475;
         let finalPx = Math.max(36, Math.floor(Math.min(widthCap, heightCap) * eScale));
         group.style.fontSize = `${finalPx}px`;
 
