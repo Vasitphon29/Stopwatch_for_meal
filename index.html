@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>นาฬิกาโภชนาการและการย่อยอาหาร (Meal, Buffet, Digestion & Utility Cluster)</title>
 
   <!-- Tailwind CSS -->
@@ -304,6 +305,100 @@
       animation: softPulse 1.6s infinite ease-in-out;
     }
 
+    /* =========================================================================
+       ELEVATOR DISPLAY MODE STYLES (PURE BLACK #000000, NO CLUTTER)
+       ========================================================================= */
+    .elevator-overlay {
+      background-color: #000000;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .elevator-digits-grid {
+      display: flex;
+      width: 100%;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .elevator-digits-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .elevator-digit-slot {
+      display: inline-block;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: #f8fafc;
+      text-shadow: 0 0 28px rgba(248, 250, 252, 0.25);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .elevator-digit-slot.slot-empty {
+      visibility: hidden;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .elevator-arrow-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.25rem;
+      width: 100%;
+      flex: 0 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .elevator-arrow-wrap {
+        gap: 4rem;
+      }
+    }
+
+    @keyframes elevatorArrowGlowGreen {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.9)) drop-shadow(0 0 28px rgba(34, 197, 94, 0.55)); opacity: 1; }
+      50% { filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.45)); opacity: 0.65; }
+    }
+
+    @keyframes elevatorArrowGlowRed {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.9)) drop-shadow(0 0 28px rgba(239, 68, 68, 0.55)); opacity: 1; }
+      50% { filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.45)); opacity: 0.65; }
+    }
+
+    .elevator-arrow-active-up {
+      color: #22c55e;
+      animation: elevatorArrowGlowGreen 1.6s ease-in-out infinite;
+    }
+
+    .elevator-arrow-idle-up {
+      color: #166534;
+      opacity: 0.5;
+    }
+
+    .elevator-arrow-active-down {
+      color: #ef4444;
+      animation: elevatorArrowGlowRed 1.6s ease-in-out infinite;
+    }
+
+    .elevator-arrow-idle-down {
+      color: #7f1d1d;
+      opacity: 0.5;
+    }
+
     .workspace-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -331,6 +426,43 @@
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- FULLSCREEN ELEVATOR DISPLAY OVERLAY (PURE BLACK #000000, ZERO DESCRIPTIONS) -->
+  <div id="elevator-overlay" class="elevator-overlay hidden fixed inset-0 z-50 bg-black flex flex-col justify-between items-center overflow-hidden p-2 sm:p-4" aria-hidden="true">
+    <!-- 1. Centered Natural-Width Floor Digits (3 slots for eating/buffet, 4 slots for others, right-aligned units) -->
+    <div id="elevator-digits-grid" class="elevator-digits-grid" aria-live="off"></div>
+
+    <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
+    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4">
+      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
+        <polygon points="60,14 110,104 10,104"></polygon>
+      </svg>
+      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
+        <polygon points="10,16 110,16 60,106"></polygon>
+      </svg>
+    </div>
+
+    <!-- 3. Strictly 3 Minimal Control Buttons -->
+    <div class="w-full max-w-2xl grid grid-cols-3 gap-3 sm:gap-5 pb-3 sm:pb-5 pt-2 shrink-0">
+      <button type="button" id="btn-elevator-start-pause" onclick="toggleTimer()"
+        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white border border-zinc-700/80 transition cursor-pointer">
+        <span id="elevator-start-icon">▶</span>
+        <span id="elevator-start-label">เริ่ม</span>
+      </button>
+
+      <button type="button" id="btn-elevator-wakelock" onclick="toggleElevatorWakeLock()"
+        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-400 border border-zinc-700/80 transition cursor-pointer">
+        <span id="elevator-wakelock-icon">🌙</span>
+        <span id="elevator-wakelock-label">จอดับ</span>
+      </button>
+
+      <button type="button" id="btn-elevator-exit" onclick="exitElevatorMode()"
+        class="flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-200 border border-zinc-700/80 transition cursor-pointer">
+        <span>✕</span>
+        <span>ออก</span>
+      </button>
+    </div>
+  </div>
 
   <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6">
 
@@ -505,14 +637,23 @@
           </div>
         </div>
 
-        <!-- Display Options Bar: Toggle Digital Readout & Zen Focus Hide Mode -->
+        <!-- Display Options Bar: Toggle Digital Readout, Elevator Mode & Zen Focus Hide Mode -->
         <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-800/90">
-          <!-- Toggle Digital Box Visibility -->
-          <button type="button" id="btn-toggle-digital" onclick="toggleDigitalDisplay()"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer">
-            <span id="digital-toggle-icon">📟</span>
-            <span id="digital-toggle-label">จอดิจิตอล: แสดง</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Toggle Digital Box Visibility -->
+            <button type="button" id="btn-toggle-digital" onclick="toggleDigitalDisplay()"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 transition cursor-pointer">
+              <span id="digital-toggle-icon">📟</span>
+              <span id="digital-toggle-label">จอดิจิตอล: แสดง</span>
+            </button>
+
+            <!-- Elevator Display Mode Button (Only visible in eating, buffet, postmeal, stopwatch, countdown) -->
+            <button type="button" id="btn-enter-elevator" onclick="enterElevatorMode()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-400/35 hover:bg-indigo-500/25 transition cursor-pointer">
+              <span>🛗</span>
+              <span>จอลิฟต์</span>
+            </button>
+          </div>
 
           <!-- Focus / Zen Hide Mode Checkbox (Only visible in Eating & Buffet modes) -->
           <label id="zen-hide-option-label" for="chk-hide-while-running"
@@ -873,8 +1014,8 @@
     const endYellowPost2 = 15;
     const endOrangePost2 = 16;
 
-
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
+    const ELEVATOR_SUPPORTED_MODES = ['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
 
     // 12 Digital Fonts
@@ -965,7 +1106,7 @@
       }
     };
 
-    // 10 Dial Scale Fonts
+    // 11 Dial Scale Fonts
     const VALID_DIAL_FONTS = {
       gill: {
         family: "'Gill Sans', 'Gill Sans 2', 'Titillium Web', 'Exo 2', 'Prompt', sans-serif",
@@ -1016,10 +1157,9 @@
         family: "'Cascadia Code', 'Kanit', sans-serif",
         scale: 1.05,
         weight: '400'
-      }
-      ,
+      },
       saira: {
-        family: "'Saira', sans-serif;",
+        family: "'Saira', sans-serif",
         scale: 1.10,
         weight: '500'
       }
@@ -1119,12 +1259,8 @@
         label: 'สีชมพู'
       }
     };
-    
-    
-    
 
-
-    // Mode 1: Normal Meal Zones (0 - 100 Minutes, Major ticks every 5 minutes)
+    // Mode 1: Normal Meal Zones (0 - 100 Minutes)
     const EATING_ZONES = [
       {
         start: 0, end: endRedEat, color: 'red', icon: '🛑',
@@ -1170,14 +1306,14 @@
       },
       {
         start: endPurpleEat, end: MAX_NORMAL_EATING_TIME, color: 'pink', icon: '✋',
-        statusText: 'endPurpleEat • แนะนำให้หยุดกิน',
+        statusText: 'สีชมพู • แนะนำให้หยุดกิน',
         rangeText: `${endPurpleEat} – ${MAX_NORMAL_EATING_TIME} นาที`,
         heading: 'นานเกินไปสำหรับมื้อปกติ',
         description: `สำหรับมื้ออาหารปกติ ${endPurpleEat}–${MAX_NORMAL_EATING_TIME} นาทีถือว่านานเกินไป หากอิ่มแล้วควรหยุดทาน เก็บจาน และเปลี่ยนเป็นโหมด "หลังกินข้าว" เพื่อดูแลการย่อยต่อ`
       }
     ];
 
-    // Mode 2: Buffet / Feast Zones (0 - 200 Minutes, Major ticks every 10 minutes)
+    // Mode 2: Buffet / Feast Zones (0 - 200 Minutes)
     const BUFFET_ZONES = [
       {
         start: 0, end: endRedBuffet, color: 'red', icon: '🛑',
@@ -1429,6 +1565,28 @@
 
     const state = JSON.parse(JSON.stringify(defaultState));
 
+    // Elevator Display Mode runtime state
+    const elevatorState = {
+      active: false,
+      wakeLockDesired: false,
+      wakeLockSentinel: null,
+      lastFloorByMode: {
+        eating: -1,
+        buffet: -1,
+        postmeal: -1,
+        stopwatch: -1,
+        countdown: -1
+      },
+      lastBellBlockByMode: {
+        eating: -1,
+        buffet: -1,
+        postmeal: -1,
+        stopwatch: -1,
+        countdown: -1
+      },
+      lastRenderedSignature: ''
+    };
+
     // Track previous hidden state to trigger smooth slide-in animation ONLY on transition from hidden -> visible
     let wasZenHiddenLastFrame = false;
 
@@ -1592,6 +1750,10 @@
       return state.currentMode === 'eating' || state.currentMode === 'buffet';
     }
 
+    function isElevatorModeSupported(mode = state.currentMode) {
+      return ELEVATOR_SUPPORTED_MODES.includes(mode);
+    }
+
     function shouldHideInZenMode() {
       if (!isZenModeSupported()) return false;
       if (!state.displayOptions.hideWhileRunning) return false;
@@ -1614,7 +1776,6 @@
         targets.forEach(({ el, cls }) => {
           if (!el || el.classList.contains('hidden')) return;
           el.classList.remove('animate-slide-in-left', 'animate-slide-in-left-delay-1', 'animate-slide-in-left-delay-2');
-          // Force reflow so browser restarts CSS keyframe animation cleanly every time
           void el.offsetWidth;
           el.classList.add(cls);
         });
@@ -1635,6 +1796,7 @@
         const btnDig = document.getElementById('btn-toggle-digital');
         const digIcon = document.getElementById('digital-toggle-icon');
         const digLabel = document.getElementById('digital-toggle-label');
+        const btnElevator = document.getElementById('btn-enter-elevator');
 
         // 1. Update Digital Readout Toggle Button
         const showDig = Boolean(state.displayOptions.showDigitalBox);
@@ -1650,7 +1812,12 @@
           }
         }
 
-        // 2. Show/hide Zen Focus option checkbox depending on mode (only eating & buffet)
+        // 2. Show/hide Elevator Mode button depending on supported mode
+        if (btnElevator) {
+          btnElevator.classList.toggle('hidden', !isElevatorModeSupported());
+        }
+
+        // 3. Show/hide Zen Focus option checkbox depending on mode (only eating & buffet)
         if (zenLabel) {
           zenLabel.classList.toggle('hidden', !isZenModeSupported());
         }
@@ -1658,7 +1825,7 @@
           zenChk.checked = Boolean(state.displayOptions.hideWhileRunning);
         }
 
-        // 3. Apply Zen Hide vs Visible State
+        // 4. Apply Zen Hide vs Visible State
         const hideNow = shouldHideInZenMode();
 
         if (hideNow) {
@@ -1670,12 +1837,10 @@
           if (dialVisualWrapper) dialVisualWrapper.classList.remove('hidden');
           if (statusCard) statusCard.classList.remove('hidden');
 
-          // Respect user's digital box toggle when dial wrapper is visible
           if (digBox) {
             digBox.classList.toggle('hidden', !showDig);
           }
 
-          // If transitioning from hidden -> visible (e.g. timer paused/stopped or checkbox unchecked), run smooth left slide-in animation!
           if (wasZenHiddenLastFrame || forceAnimateReveal) {
             triggerSmoothLeftSlideIn();
           }
@@ -1716,6 +1881,294 @@
         persistState();
         const willBeHidden = shouldHideInZenMode();
         syncDisplayVisibilityUI(wasHidden && !willBeHidden);
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    // =========================================================================
+    // 4B. ELEVATOR DISPLAY MODE (FULLSCREEN, 3/4 DIGITS, G/L FLOOR, WAKE LOCK)
+    // =========================================================================
+    function getElevatorDigitCount(mode = state.currentMode) {
+      return (mode === 'eating' || mode === 'buffet') ? 3 : 4;
+    }
+
+    function getElevatorMaxMinutes(mode = state.currentMode) {
+      return (mode === 'eating' || mode === 'buffet') ? 999 : 9999;
+    }
+
+    function getElevatorBellInterval(mode = state.currentMode) {
+      return (mode === 'eating' || mode === 'buffet') ? 10 : 30;
+    }
+
+    function getElevatorFloorMinutes(mode = state.currentMode) {
+      const maxMin = getElevatorMaxMinutes(mode);
+      if (mode === 'countdown') {
+        const remMs = getCountdownRemainingMs();
+        if (remMs <= 0) return 0;
+        return Math.min(maxMin, Math.max(0, Math.floor(remMs / 60000)));
+      }
+      const ms = getElapsedMs(mode);
+      return Math.min(maxMin, Math.max(0, Math.floor(ms / 60000)));
+    }
+
+    function formatElevatorFloorChars(minutes, digitCount) {
+      const maxVal = digitCount === 3 ? 999 : 9999;
+      const m = Math.max(0, Math.min(maxVal, Math.floor(clampFinite(minutes, 0, maxVal, 0))));
+      let label = '';
+      if (m === 0) {
+        label = 'G';
+      } else if (m === 1) {
+        label = 'L';
+      } else {
+        label = String(m);
+      }
+      const chars = Array(digitCount).fill('');
+      const startIdx = digitCount - label.length;
+      for (let i = 0; i < label.length; i++) {
+        if (startIdx + i >= 0 && startIdx + i < digitCount) {
+          chars[startIdx + i] = label[i];
+        }
+      }
+      return chars;
+    }
+
+    function syncElevatorBaselineForCurrentMode() {
+      const mode = state.currentMode;
+      if (!isElevatorModeSupported(mode)) return;
+      const floor = getElevatorFloorMinutes(mode);
+      const bellInterval = getElevatorBellInterval(mode);
+      elevatorState.lastFloorByMode[mode] = floor;
+      elevatorState.lastBellBlockByMode[mode] = Math.floor(floor / bellInterval);
+    }
+
+    function enterElevatorMode() {
+      try {
+        if (!isElevatorModeSupported()) return;
+        getAudioContext();
+        elevatorState.active = true;
+        elevatorState.lastRenderedSignature = '';
+        syncElevatorBaselineForCurrentMode();
+
+        const overlay = document.getElementById('elevator-overlay');
+        if (overlay) {
+          overlay.classList.remove('hidden');
+          overlay.setAttribute('aria-hidden', 'false');
+        }
+        document.body.style.overflow = 'hidden';
+
+        renderElevatorDisplay(true);
+        fitElevatorDigits();
+        updateElevatorWakeLockButtonUI();
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function exitElevatorMode() {
+      try {
+        elevatorState.active = false;
+        elevatorState.lastRenderedSignature = '';
+
+        // Sync normal mode tick baseline so exiting elevator mode doesn't fire a delayed tick immediately
+        const mode = state.currentMode;
+        if (mode === 'countdown') {
+          lastTickSeconds.countdown = state.countdown.isRunning ? Math.ceil(getCountdownRemainingMs() / 1000) : -1;
+        } else if (['eating', 'buffet', 'postmeal', 'stopwatch'].includes(mode)) {
+          lastTickSeconds[mode] = state[mode].isRunning ? Math.floor(getElapsedMs(mode) / 1000) : -1;
+        }
+
+        // Release wake lock when exiting elevator mode
+        releaseElevatorWakeLock();
+
+        const overlay = document.getElementById('elevator-overlay');
+        if (overlay) {
+          overlay.classList.add('hidden');
+          overlay.setAttribute('aria-hidden', 'true');
+        }
+        document.body.style.overflow = '';
+
+        updateDialAndDigital();
+        scheduleDigitalFontFit();
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function fitElevatorDigits() {
+      try {
+        if (!elevatorState.active) return;
+        const grid = document.getElementById('elevator-digits-grid');
+        if (!grid) return;
+
+        const group = grid.querySelector('.elevator-digits-group');
+        if (!group) return;
+
+        const mode = state.currentMode;
+        const digitCount = getElevatorDigitCount(mode);
+        const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
+        const rect = grid.getBoundingClientRect();
+        const w = Math.max(180, rect.width || window.innerWidth);
+        const h = Math.max(120, rect.height || window.innerHeight * 0.6);
+
+        group.style.fontFamily = fontCfg.svgFamily;
+        group.style.fontStyle = fontCfg.svgStyle === 'italic' ? 'italic' : 'normal';
+
+        // Start from a generous estimate based on container height and width
+        const widthCap = (w / Math.max(2.2, digitCount * 0.88)) * (fontCfg.widthFactor || 1.0);
+        const heightCap = h * 1.28;
+        let finalPx = Math.max(60, Math.floor(Math.min(widthCap, heightCap)));
+        group.style.fontSize = `${finalPx}px`;
+
+        // Refine using actual rendered width so natural character widths fit cleanly without clipping
+        const maxAllowedWidth = Math.max(160, w - 16);
+        const maxAllowedHeight = Math.max(100, h - 8);
+        for (let step = 0; step < 6; step++) {
+          const measuredW = group.scrollWidth;
+          const measuredH = group.scrollHeight;
+          if (measuredW <= maxAllowedWidth && measuredH <= maxAllowedHeight) break;
+          const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
+          const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
+          const shrink = Math.min(ratioW, ratioH) * 0.94;
+          const nextPx = Math.max(32, Math.floor(finalPx * shrink));
+          if (nextPx >= finalPx) {
+            finalPx = Math.max(32, finalPx - 4);
+          } else {
+            finalPx = nextPx;
+          }
+          group.style.fontSize = `${finalPx}px`;
+        }
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    function renderElevatorDisplay(forceRebuild = false) {
+      try {
+        if (!elevatorState.active) return;
+        const mode = state.currentMode;
+        if (!isElevatorModeSupported(mode)) return;
+
+        const digitCount = getElevatorDigitCount(mode);
+        const floorMinutes = getElevatorFloorMinutes(mode);
+        const chars = formatElevatorFloorChars(floorMinutes, digitCount);
+        const isRunning = Boolean(state[mode] && state[mode].isRunning);
+        const isCountdown = (mode === 'countdown');
+        const signature = `${mode}|${digitCount}|${chars.join(',')}|${state.digitalFont}`;
+
+        const grid = document.getElementById('elevator-digits-grid');
+        if (grid && (forceRebuild || elevatorState.lastRenderedSignature !== signature)) {
+          elevatorState.lastRenderedSignature = signature;
+          const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
+          const slotsHtml = chars.map(ch => {
+            const isEmpty = ch === '';
+            return `<span class="elevator-digit-slot${isEmpty ? ' slot-empty' : ''}"${isEmpty ? ' aria-hidden="true"' : ''}>${isEmpty ? '0' : ch}</span>`;
+          }).join('');
+          grid.innerHTML = `<div class="elevator-digits-group" style="font-family: ${fontCfg.svgFamily}; font-style: ${fontCfg.svgStyle === 'italic' ? 'italic' : 'normal'};">${slotsHtml}</div>`;
+          fitElevatorDigits();
+        }
+
+        // Horizontal directional triangles: left = upward green (▲), right = downward red (▼)
+        const arrowUpSvg = document.getElementById('elevator-arrow-up-svg');
+        const arrowDownSvg = document.getElementById('elevator-arrow-down-svg');
+        if (arrowUpSvg && arrowDownSvg) {
+          const baseArrowCls = 'w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300';
+          const isUpActive = isRunning && !isCountdown;
+          const isDownActive = isRunning && isCountdown;
+
+          arrowUpSvg.setAttribute(
+            'class',
+            `${baseArrowCls} ${isUpActive ? 'elevator-arrow-active-up' : 'elevator-arrow-idle-up'}`
+          );
+          arrowDownSvg.setAttribute(
+            'class',
+            `${baseArrowCls} ${isDownActive ? 'elevator-arrow-active-down' : 'elevator-arrow-idle-down'}`
+          );
+        }
+
+        // Button 1: Start / Pause
+        const startIcon = document.getElementById('elevator-start-icon');
+        const startLabel = document.getElementById('elevator-start-label');
+        const startBtn = document.getElementById('btn-elevator-start-pause');
+        if (startIcon && startLabel && startBtn) {
+          if (isRunning) {
+            startIcon.textContent = '⏸';
+            startLabel.textContent = 'หยุด';
+            startBtn.className = 'flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 border border-amber-500/50 transition cursor-pointer';
+          } else {
+            startIcon.textContent = '▶';
+            startLabel.textContent = 'เริ่ม';
+            startBtn.className = 'flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-emerald-500/20 hover:bg-emerald-500/30 active:scale-95 text-emerald-300 border border-emerald-500/50 transition cursor-pointer';
+          }
+        }
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    // Wake Lock API helpers for Elevator Mode
+    async function requestElevatorWakeLock() {
+      try {
+        if (!('wakeLock' in navigator) || !navigator.wakeLock) return false;
+        if (elevatorState.wakeLockSentinel && !elevatorState.wakeLockSentinel.released) return true;
+        const sentinel = await navigator.wakeLock.request('screen');
+        elevatorState.wakeLockSentinel = sentinel;
+        sentinel.addEventListener('release', () => {
+          if (elevatorState.wakeLockSentinel === sentinel) {
+            elevatorState.wakeLockSentinel = null;
+            updateElevatorWakeLockButtonUI();
+          }
+        });
+        updateElevatorWakeLockButtonUI();
+        return true;
+      } catch (err) {
+        updateElevatorWakeLockButtonUI();
+        return false;
+      }
+    }
+
+    function releaseElevatorWakeLock() {
+      try {
+        elevatorState.wakeLockDesired = false;
+        if (elevatorState.wakeLockSentinel) {
+          const s = elevatorState.wakeLockSentinel;
+          elevatorState.wakeLockSentinel = null;
+          s.release().catch(() => {});
+        }
+        updateElevatorWakeLockButtonUI();
+      } catch (err) {
+        // Safe ignore
+      }
+    }
+
+    async function toggleElevatorWakeLock() {
+      getAudioContext();
+      if (elevatorState.wakeLockDesired) {
+        releaseElevatorWakeLock();
+      } else {
+        elevatorState.wakeLockDesired = true;
+        await requestElevatorWakeLock();
+        updateElevatorWakeLockButtonUI();
+      }
+    }
+
+    function updateElevatorWakeLockButtonUI() {
+      try {
+        const btn = document.getElementById('btn-elevator-wakelock');
+        const icon = document.getElementById('elevator-wakelock-icon');
+        const label = document.getElementById('elevator-wakelock-label');
+        if (!btn || !icon || !label) return;
+
+        const isActive = Boolean(elevatorState.wakeLockDesired);
+        if (isActive) {
+          btn.className = 'flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 text-sky-300 border border-sky-400/50 transition cursor-pointer';
+          icon.textContent = '☀️';
+          label.textContent = 'จอติด';
+        } else {
+          btn.className = 'flex items-center justify-center gap-2 py-4 px-3 rounded-2xl font-semibold text-base sm:text-lg bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-zinc-400 border border-zinc-700/80 transition cursor-pointer';
+          icon.textContent = '🌙';
+          label.textContent = 'จอดับ';
+        }
       } catch (err) {
         // Safe ignore
       }
@@ -1793,6 +2246,9 @@
         buildDialStaticSVG();
         updateDialAndDigital();
         scheduleDigitalFontFit();
+        if (elevatorState.active) {
+          renderElevatorDisplay(true);
+        }
       } catch (err) {
         // Safe ignore
       }
@@ -1836,13 +2292,25 @@
       }
     }
 
-    window.addEventListener('resize', scheduleDigitalFontFit);
+    window.addEventListener('resize', () => {
+      scheduleDigitalFontFit();
+      if (elevatorState.active) fitElevatorDigits();
+    });
+    window.addEventListener('orientationchange', () => {
+      window.setTimeout(() => {
+        scheduleDigitalFontFit();
+        if (elevatorState.active) fitElevatorDigits();
+      }, 150);
+    });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(scheduleDigitalFontFit).catch(() => {});
+      document.fonts.ready.then(() => {
+        scheduleDigitalFontFit();
+        if (elevatorState.active) fitElevatorDigits();
+      }).catch(() => {});
     }
 
     // =========================================================================
-    // 6. WEB AUDIO API ENGINE (1-SECOND TICK + ALERTS)
+    // 6. WEB AUDIO API ENGINE (NORMAL TICK/ALERTS + ELEVATOR AUDIO)
     // =========================================================================
     let sharedAudioCtx = null;
 
@@ -1875,7 +2343,7 @@
       try {
         if (!state.sound.masterEnabled) return;
         if (type === 'tick' && !state.sound.tickEnabled) return;
-        if ((type === 'chew_done' || type === 'five_min' || type === 'ten_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min') && !state.sound.alertEnabled) return;
+        if ((type === 'chew_done' || type === 'five_min' || type === 'ten_min' || type === 'countdown_done' || type === 'click' || type === 'sixty_min' || type === 'elevator_floor' || type === 'elevator_bell') && !state.sound.alertEnabled) return;
 
         const ctx = getAudioContext();
         if (!ctx) return;
@@ -1897,6 +2365,46 @@
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.035);
+
+        } else if (type === 'elevator_floor') {
+          // Subtle soft elevator floor-change chime
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5 soft ping
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.06);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+
+        } else if (type === 'elevator_bell') {
+          // Classic two-tone Elevator Bell ("Ding-Dong")
+          const tones = [
+            { freq: 1046.5, delay: 0.0, dur: 0.65, vol: 0.28 }, // C6
+            { freq: 783.99, delay: 0.34, dur: 0.95, vol: 0.25 } // G5
+          ];
+          tones.forEach(t => {
+            const startAt = now + t.delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(t.freq, startAt);
+
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.exponentialRampToValueAtTime(t.vol, startAt + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + t.dur);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + t.dur + 0.02);
+          });
 
         } else if (type === 'click') {
           const osc = ctx.createOscillator();
@@ -2050,18 +2558,69 @@
       window.setTimeout(() => playTimerSound('chew_done'), 260);
     }
 
+    function processElevatorAudio() {
+      if (!elevatorState.active) return;
+      const mode = state.currentMode;
+      if (!isElevatorModeSupported(mode)) return;
+
+      const isRunning = Boolean(state[mode] && state[mode].isRunning);
+      const currentFloor = getElevatorFloorMinutes(mode);
+      const prevFloor = elevatorState.lastFloorByMode[mode];
+      const bellInterval = getElevatorBellInterval(mode);
+      const currentBellBlock = Math.floor(currentFloor / bellInterval);
+      const prevBellBlock = elevatorState.lastBellBlockByMode[mode];
+
+      if (prevFloor === -1) {
+        elevatorState.lastFloorByMode[mode] = currentFloor;
+        elevatorState.lastBellBlockByMode[mode] = currentBellBlock;
+        return;
+      }
+
+      if (isRunning && currentFloor !== prevFloor) {
+        elevatorState.lastFloorByMode[mode] = currentFloor;
+
+        let shouldBell = false;
+        if (mode === 'countdown') {
+          if (currentFloor > 0 && currentFloor % bellInterval === 0 && currentFloor < prevFloor) {
+            shouldBell = true;
+          }
+        } else {
+          if (currentFloor > 0 && currentBellBlock > prevBellBlock) {
+            shouldBell = true;
+          }
+        }
+        elevatorState.lastBellBlockByMode[mode] = currentBellBlock;
+
+        if (shouldBell) {
+          playTimerSound('elevator_bell');
+        } else {
+          playTimerSound('elevator_floor');
+        }
+      } else if (!isRunning) {
+        elevatorState.lastFloorByMode[mode] = currentFloor;
+        elevatorState.lastBellBlockByMode[mode] = currentBellBlock;
+      }
+    }
+
     function processSecondTicks() {
       try {
+        const inElevator = elevatorState.active;
+
+        // If inside Elevator Mode: STRICTLY NO 1-second ticks, only floor-change & elevator bell audio
+        if (inElevator) {
+          processElevatorAudio();
+        }
+
         // Mode 1: Normal Eating (alert every 5 mins)
         if (state.eating.isRunning) {
           const ms = getElapsedMs('eating');
-          soundAlertNormalEating(ms);
+          if (!inElevator) soundAlertNormalEating(ms);
           const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.eating === -1) {
             lastTickSeconds.eating = sec;
           } else if (sec > lastTickSeconds.eating) {
             lastTickSeconds.eating = sec;
-            if (state.currentMode === 'eating') playTimerSound('tick');
+            if (!inElevator && state.currentMode === 'eating') playTimerSound('tick');
           }
         } else {
           lastTickSeconds.eating = -1;
@@ -2070,13 +2629,13 @@
         // Mode 2: Buffet / Feast (alert every 10 mins)
         if (state.buffet.isRunning) {
           const ms = getElapsedMs('buffet');
-          soundAlertBuffetEating(ms);
+          if (!inElevator) soundAlertBuffetEating(ms);
           const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.buffet === -1) {
             lastTickSeconds.buffet = sec;
           } else if (sec > lastTickSeconds.buffet) {
             lastTickSeconds.buffet = sec;
-            if (state.currentMode === 'buffet') playTimerSound('tick');
+            if (!inElevator && state.currentMode === 'buffet') playTimerSound('tick');
           }
         } else {
           lastTickSeconds.buffet = -1;
@@ -2085,13 +2644,13 @@
         // Mode 3: Postmeal (alert every 60 mins)
         if (state.postmeal.isRunning) {
           const ms = getElapsedMs('postmeal');
-          soundAlertEveryHours(ms);
+          if (!inElevator) soundAlertEveryHours(ms);
           const sec = Math.floor(ms / 1000);
           if (lastTickSeconds.postmeal === -1) {
             lastTickSeconds.postmeal = sec;
           } else if (sec > lastTickSeconds.postmeal) {
             lastTickSeconds.postmeal = sec;
-            if (state.currentMode === 'postmeal') playTimerSound('tick');
+            if (!inElevator && state.currentMode === 'postmeal') playTimerSound('tick');
           }
         } else {
           lastTickSeconds.postmeal = -1;
@@ -2104,7 +2663,7 @@
             lastTickSeconds.stopwatch = sec;
           } else if (sec > lastTickSeconds.stopwatch) {
             lastTickSeconds.stopwatch = sec;
-            if (state.currentMode === 'stopwatch') playTimerSound('tick');
+            if (!inElevator && state.currentMode === 'stopwatch') playTimerSound('tick');
           }
         } else {
           lastTickSeconds.stopwatch = -1;
@@ -2120,22 +2679,23 @@
             state.countdown.isCompleted = true;
             lastTickSeconds.countdown = -1;
             persistState();
-            playTimerSound('countdown_done');
+            playTimerSound(inElevator ? 'elevator_bell' : 'countdown_done');
             updatePersistenceIndicator(true);
+            if (inElevator) renderElevatorDisplay(false);
           } else {
             const remSecCeil = Math.ceil(remMs / 1000);
             if (lastTickSeconds.countdown === -1) {
               lastTickSeconds.countdown = remSecCeil;
             } else if (remSecCeil < lastTickSeconds.countdown) {
               lastTickSeconds.countdown = remSecCeil;
-              if (state.currentMode === 'countdown') playTimerSound('tick');
+              if (!inElevator && state.currentMode === 'countdown') playTimerSound('tick');
             }
           }
         } else {
           lastTickSeconds.countdown = -1;
         }
 
-        // Chewing 30s helper
+        // Chewing 30s helper (muted when in Elevator mode)
         if (typeof state.chew.biteStartMs === 'number' && Number.isFinite(state.chew.biteStartMs)) {
           const chewSec = Math.floor(Math.max(0, Date.now() - state.chew.biteStartMs) / 1000);
           if (lastTickSeconds.chew === -1) {
@@ -2143,7 +2703,7 @@
           } else if (chewSec > lastTickSeconds.chew && chewSec < CHEW_SECONDS) {
             lastTickSeconds.chew = chewSec;
             const activeMealRunning = (state.currentMode === 'eating' && state.eating.isRunning) || (state.currentMode === 'buffet' && state.buffet.isRunning);
-            if ((state.currentMode === 'eating' || state.currentMode === 'buffet') && !activeMealRunning) {
+            if (!inElevator && (state.currentMode === 'eating' || state.currentMode === 'buffet') && !activeMealRunning) {
               playTimerSound('tick');
             }
           }
@@ -2230,7 +2790,7 @@
             state.chew.biteStartMs = null;
             state.chew.biteCompleted = true;
             persistState();
-            playTimerSound('chew_done');
+            if (!elevatorState.active) playTimerSound('chew_done');
             btnStart.innerHTML = `<span>▶</span><span>ครบ 30 วิ! ตักคำถัดไป (${bitesStr} คำ)</span>`;
           } else {
             const secDisplay = formatTwoDigits(Math.floor(chewElapsed));
@@ -2522,36 +3082,15 @@
           const isNormalEating = state.currentMode === 'eating';
           const isBuffet = state.currentMode === 'buffet';
           const maxVal = isNormalEating ? MAX_NORMAL_EATING_TIME : (isBuffet ? MAX_BUFFET_EATING_TIME : MAX_POSTMEAL_TIME_HOURS);
-          const zones = isNormalEating ? EATING_ZONES : (isBuffet ? BUFFET_ZONES : POSTMEAL_ZONES);
           const startDeg = START_DEGREE_FOR_ANALOG_SCALE;
           const sweepDeg = SCALE_SWEET_MAX;
 
           html += buildBezelAndFaceSVG(cx, cy, outerR, style);
 
           if (style === 'bar') {
-            zones.forEach(z => {
-              const a1 = startDeg + (z.start / maxVal) * sweepDeg;
-              const a2 = startDeg + (z.end / maxVal) * sweepDeg;
-              const d = createArcPath(cx, cy, trackR + 18, a1, a2);
-              if (d) {
-                // html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="3.5" stroke-opacity="0.85" stroke-linecap="butt" />`;
-              }
-            });
             html += buildSegmentedArcHTML(cx, cy, trackR - 2, startDeg, sweepDeg, BAR_TOTAL_SEGMENTS);
-          } else {
-            const bgArc = createArcPath(cx, cy, trackR, startDeg, startDeg + sweepDeg);
-            // html += `<path d="${bgArc}" fill="none" stroke="#1e293b" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-linecap="butt" />`;
-            zones.forEach(z => {
-              const a1 = startDeg + (z.start / maxVal) * sweepDeg;
-              const a2 = startDeg + (z.end / maxVal) * sweepDeg;
-              const d = createArcPath(cx, cy, trackR, a1, a2);
-              if (d) {
-               // html += `<path d="${d}" fill="none" stroke="${COLORS[z.color].hex}" stroke-width="${style === 'minimal' ? 12 : 20}" stroke-opacity="${style === 'hybrid' ? '0.28' : '0.92'}" stroke-linecap="butt" />`;
-              }
-            });
-            if (style === 'hybrid') {
-              html += `<path id="gauge-hybrid-arc" d="" fill="none" stroke="#38bdf8" stroke-width="18" stroke-opacity="0.85" stroke-linecap="butt" />`;
-            }
+          } else if (style === 'hybrid') {
+            html += `<path id="gauge-hybrid-arc" d="" fill="none" stroke="#38bdf8" stroke-width="18" stroke-opacity="0.85" stroke-linecap="butt" />`;
           }
 
           if (style !== 'minimal') {
@@ -2559,14 +3098,9 @@
             html += `<path d="${outerRingArc}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-linecap="round" />`;
           }
 
-          // Tick & Label Configuration per Mode:
-          // - Normal Eating (0-90m): Major numbers EVERY 5 minutes (0, 5, 10, ..., 90), 1-minute minor ticks
-          // - Buffet (0-120m): Major numbers EVERY 10 minutes (0, 10, 20, ..., 120), 5-minute mid ticks, 1-minute minor ticks
-          // - Post-Meal (0-20h): Major numbers EVERY 2 hours, mid numbers every 1 hour, 10-minute minor ticks
           const totalSteps = isNormalEating ? MAX_NORMAL_EATING_TIME : (isBuffet ? MAX_BUFFET_EATING_TIME : MAX_POSTMEAL_TIME_HOURS * 6);
           for (let i = 0; i <= totalSteps; i++) {
             const val = (i / totalSteps) * maxVal;
-            const val2 = (i / totalSteps) * maxVal;
             const deg = startDeg + (i / totalSteps) * sweepDeg;
             const isMajor = isNormalEating
               ? (i % stepEat === 0)
@@ -2575,15 +3109,12 @@
               ? (i % (stepEatMid) === 0)
               : (isBuffet ? (i % (stepBuffetMid) === 0 && !isMajor) : (i % (stepPostMealMid*6) === 0 && !isMajor));
 
-            
-
             const tickLen = isMajor ? 15 : (isMid ? 12.5 : 10);
-            const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
             const tickWidth = isMajor ? 2.4 : (isMid ? 2.3 : 0.9);
             const p1 = polarToCartesian(cx, cy, tickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, tickOuterR - tickLen, deg);
-            const labelNum1 = Math.round(val2);
-            const labelNum2 = Math.round(val2 * 10);
+            const labelNum1 = Math.round(val);
+            const labelNum2 = Math.round(val * 10);
             const color_num_line_buffet = (labelNum1 >= endPurpleBuffet ? '#f472b6' : labelNum1 >= endBlueBuffet ? '#c084fc' : labelNum1 >= endGreenBuffet ? '#38bdf8' : labelNum1 >= endOrangeBuffet ? '#22c55e' : labelNum1 >= endRedBuffet ? '#f97316' : '#ef4444');
             const color_num_line_eat = (labelNum1 >= endPurpleEat ? '#f472b6' : labelNum1 >= endBlueEat ? '#c084fc' : labelNum1 >= endGreenEat ? '#38bdf8' : labelNum1 >= endYellowEat ? '#22c55e' : labelNum1 >= endOrangeEat ? '#eab308' : labelNum1 >= endRedEat ? '#f97316' : '#ef4444');
             const color_num_post_meal = (labelNum2 >= endOrangePost2 * 10 ? '#ef4444' : labelNum2 >= endYellowPost2 * 10 ? '#f97316' : labelNum2 >= endGreenPost2 * 10 ? '#eab308' : labelNum2 >= endBluePost * 10 ? '#22c55e' : labelNum2 >= endGreenPost * 10 ? '#38bdf8' : labelNum2 >= endYellowPost * 10 ? '#22c55e' : labelNum2 >= endOrangePost * 10 ? '#eab308' : labelNum2 >= endRedPost * 10 ? '#f97316' : '#ef4444');
@@ -2597,12 +3128,11 @@
               const majorSize = fSize((isNormalEating || isBuffet) ? 22.5 : 23.0);
 
               html += `<text x="${pText.x.toFixed(1)}" y="${pText.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${majorSize}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${labelNum}</text>`;
-            } else if (isNormalEating && isMid && style !== 'minimal' && (showEatMid)) {
+            } else if (isNormalEating && isMid && style !== 'minimal' && showEatMid) {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 140, deg);
               html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(17.0)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
-            }
-            else if (isBuffet && isMid && style !== 'minimal' && (showBuffetMid)) {
+            } else if (isBuffet && isMid && style !== 'minimal' && showBuffetMid) {
               const subNum = Math.round(val);
               const pSub = polarToCartesian(cx, cy, 140, deg);
               html += `<text x="${pSub.x.toFixed(1)}" y="${pSub.y.toFixed(1)}" fill="${check_zone_mode}" font-size="${fSize(16.0)}" font-weight="${dfWeight}" text-anchor="middle" dominant-baseline="central" class="exo-dial-text" style="font-family: ${dfFamily};">${subNum}</text>`;
@@ -2633,7 +3163,6 @@
                 <text id="gauge-center-hud-val" x="${cx}" y="${cy + 72}" fill="#38bdf8" font-size="${hybFontSize * 1.40}" font-weight="400" font-style="${hudStyleAttr}" text-anchor="middle" style="font-family: ${fontCfg.svgFamily};">0.0</text>
               `;
             } else {
-              const hybFontSize2 = Math.max(16, Math.round(30 * hudScale));
               html += `
                 <text x="${cx}" y="${cy - 64}" fill="#e2e8f0" font-size="12" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${gaugeTopLabel}</text>
                 <text x="${cx}" y="${cy - 48}" fill="#38bdf8" font-size="10.5" font-weight="400" text-anchor="middle" class="exo-dial-subtext">${gaugeSubLabel}</text>
@@ -2834,12 +3363,11 @@
             if (style === 'minimal' && !isMajor && !isMid) continue;
 
             const tickLen = isMajor ? 15 : (isMid ? 10 : 5);
-            const tickColor = isMajor ? '#ffffff' : (isMid ? '#cbd5e1' : '#64748b');
             const tickWidth = isMajor ? 2.3 : (isMid ? 1.4 : 0.85);
             const p1 = polarToCartesian(cx, cy, cntTickOuterR, deg);
             const p2 = polarToCartesian(cx, cy, cntTickOuterR - tickLen, deg);
 
-            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"  stroke="${pct === 100 ? '#38bdf8' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
+            html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${pct === 100 ? '#38bdf8' : '#f8fafc'}" stroke-width="${tickWidth}" stroke-linecap="round" />`;
 
             if (isMajor) {
               const pText = polarToCartesian(cx, cy, 135, deg);
@@ -2960,11 +3488,15 @@
 
     function updateDialAndDigital() {
       try {
+        if (elevatorState.active) {
+          renderElevatorDisplay(false);
+          return;
+        }
+
         const cx = 210;
         const cy = 210;
         const style = VALID_GAUGE_STYLES.includes(state.gaugeStyle) ? state.gaugeStyle : 'classic';
 
-        // Sync Zen/Focus visibility state every frame so transitions (start -> pause/reset) animate seamlessly
         syncDisplayVisibilityUI(false);
 
         const digBox = document.getElementById('dial-digital-box');
@@ -3514,7 +4046,7 @@
           if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 10 นาที (0, 5, 10, ..., ${MAX_NORMAL_EATING_TIME}) ตัวเลขย่อยทุก 5 นาที (5, 15, 25, ..., ${MAX_NORMAL_EATING_TIME-5})`;
           if (dialBadge) dialBadge.textContent = `NORMAL • 0–${MAX_NORMAL_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดมื้อปกติ • แจ้งเตือนทุก 5 นาที';
-          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดระหว่างกิน';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดและจอลิฟต์ 3 หลัก';
           if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลามื้อปกติ การเคี้ยว 30 วิ และปรับเวลา';
 
           if (dialLegend) {
@@ -3564,7 +4096,7 @@
           if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ ตัวเลขหลักทุก 10 นาที (0, 10, 20, ..., ${MAX_BUFFET_EATING_TIME})`;
           if (dialBadge) dialBadge.textContent = `BUFFET • 0–${MAX_BUFFET_EATING_TIME}m`;
           if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดมื้อบุฟเฟต์ • แจ้งเตือนทุก 10 นาที';
-          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดระหว่างกิน';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดซ่อนหน้าปัดและจอลิฟต์ 3 หลัก';
           if (controlsSub) controlsSub.textContent = 'ปุ่มจับเวลากินเลี้ยง/บุฟเฟต์ การเคี้ยว 30 วิ และปรับเวลา';
 
           if (dialLegend) {
@@ -3612,15 +4144,15 @@
           if (dialTitle) dialTitle.textContent = `มาตรวัดจับเวลาหลังกินข้าว (0 – ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง)`;
           if (dialSub) dialSub.textContent = `เรือนไมล์รถยนต์ เริ่มเลข 0 ถึง ${MAX_POSTMEAL_TIME_HOURS} ชั่วโมง`;
           if (dialBadge) dialBadge.textContent = `GAUGE • 0–${MAX_POSTMEAL_TIME_HOURS}h`;
-          if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive Gauge)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
-          if (controlsSub) controlsSub.textContent = 'ปุ่มเริ่ม/หยุด รีเซ็ต และปรับเวลาหลังกินข้าว';
+          if (dialFooterLeft) dialFooterLeft.textContent = 'มาตรวัดติดตามการย่อยอาหาร (0–20 ชม.)';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดจอลิฟต์ 4 หลัก';
+          if (controlsSub) controlsSub.textContent = 'ปุ่มควบคุมการจับเวลาหลังอาหารและปุ่มลัดปรับชั่วโมง';
 
           if (dialLegend) {
-            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs';
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้ามทำ</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: ระวัง</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: ห้าม</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-orange-500 shrink-0"></span><span>สีส้ม: อย่านอนและออกกำลังกายหนัก</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: ไม่แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: แนะนำ</span></div>
               <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: ดีที่สุด</span></div>
@@ -3628,13 +4160,14 @@
           }
 
           if (timerControls) timerControls.classList.remove('hidden');
+          if (btnTestSound) btnTestSound.classList.remove('hidden');
           if (quickAdjustRow) {
             quickAdjustRow.classList.remove('hidden');
             quickAdjustRow.innerHTML = `
+              <button type="button" onclick="adjustElapsedMs('postmeal', -3600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-1 H.</button>
               <button type="button" onclick="adjustElapsedMs('postmeal', -1800000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-30 M.</button>
-              <button type="button" onclick="adjustElapsedMs('postmeal', -600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-10 M.</button>
-              <button type="button" onclick="adjustElapsedMs('postmeal', 600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+10 M.</button>
               <button type="button" onclick="adjustElapsedMs('postmeal', 1800000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+30 M.</button>
+              <button type="button" onclick="adjustElapsedMs('postmeal', 3600000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+1 H.</button>
             `;
           }
 
@@ -3654,12 +4187,12 @@
           }
 
         } else if (state.currentMode === 'clock24') {
-          if (dialTitle) dialTitle.textContent = 'มาตรวัดนาฬิกาปกติ 24 ชั่วโมง (ช่วงมื้ออาหาร)';
-          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ 360° แสดงเวลา 24 ชั่วโมงและแถบสีแนะนำการกิน';
-          if (dialBadge) dialBadge.textContent = 'GAUGE • 24H';
-          if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Automotive 24H Cluster)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติ • ไม่มีเสียงติ๊ก 1 วิ';
-          if (controlsSub) controlsSub.textContent = 'สลับเวลาจริงหรือจำลองเวลา 00:00–23:59';
+          if (dialTitle) dialTitle.textContent = 'มาตรวัดนาฬิกา 24 ชั่วโมง (ช่วงเวลาที่ควรทานอาหาร)';
+          if (dialSub) dialSub.textContent = 'แบ่งโซนเวลาตามนาฬิกาชีวภาพ (Circadian Rhythm) พร้อมเข็มชั่วโมง นาที วินาที';
+          if (dialBadge) dialBadge.textContent = '24H • GAUGE';
+          if (dialFooterLeft) dialFooterLeft.textContent = 'โหมดนาฬิกา 24 ชม. (ไม่มีเสียงติ๊กทุก 1 วินาที)';
+          if (dialFooterRight) dialFooterRight.textContent = 'มีโหมดจำลองเวลา 00:00–23:59';
+          if (controlsSub) controlsSub.textContent = 'เปิด/ปิดโหมดจำลองเวลาเพื่อดูคำแนะนำแต่ละช่วงชั่วโมง';
 
           if (dialLegend) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
@@ -3671,6 +4204,8 @@
           }
 
           if (clock24Controls) clock24Controls.classList.remove('hidden');
+          const simSlider = document.getElementById('sim-slider');
+          if (simSlider) simSlider.value = String(state.clock24.simMinutes);
           syncSimulatorUI();
 
           if (breakdownList) {
@@ -3689,42 +4224,40 @@
           }
 
         } else if (state.currentMode === 'stopwatch') {
-          if (dialTitle) dialTitle.textContent = 'นาฬิกาจับเวลาปกติ (Classic Chronograph Stopwatch)';
-          if (dialSub) dialSub.textContent = 'หน้าปัดโครโนกราฟ 60 วินาที พร้อมหน้าปัดย่อยนับนาที 0–30 นาที';
-          if (dialBadge) dialBadge.textContent = 'CHRONO • 60s';
-          if (dialFooterLeft) dialFooterLeft.textContent = 'หน้าปัดโครโนกราฟคลาสสิก (Classic Stopwatch)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติ • เสียงติ๊ก 1 วิ';
-          if (controlsSub) controlsSub.textContent = 'ปุ่มเริ่ม/หยุด จับรอบ (Lap) และรีเซ็ต';
+          if (dialTitle) dialTitle.textContent = 'นาฬิกาจับเวลาปกติ (Chronograph Stopwatch)';
+          if (dialSub) dialSub.textContent = 'หน้าปัดโครโนกราฟสากล เข็มวินาทีความละเอียดสูง + หน้าปัดย่อยนาที (30 นาที)';
+          if (dialBadge) dialBadge.textContent = 'CHRONO • 1/100s';
+          if (dialFooterLeft) dialFooterLeft.textContent = 'หน้าปัดโครโนกราฟสากล';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดจอลิฟต์ 4 หลัก';
+          if (controlsSub) controlsSub.textContent = 'ควบคุมการเริ่ม/หยุด การจับรอบ (Lap) และล้างรายการรอบ';
 
           if (dialLegend) {
-            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 flex flex-wrap gap-3 text-xs text-slate-300';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span><span>เข็มหลัก: วินาที (0–60s)</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>หน้าปัดย่อยบน: นาที (0–30m)</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-indigo-400 shrink-0"></span><span>ปุ่ม Lap: บันทึกรอบเวลา</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span><span>เข็มยาว (สีแดงชมพู): วินาที (0–60 วิ)</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>หน้าปัดย่อยด้านบน: นาที (0–30 นาที)</span></div>
             `;
           }
 
           if (timerControls) timerControls.classList.remove('hidden');
-          if (stopwatchLapsBox) stopwatchLapsBox.classList.remove('hidden');
           if (stopwatchActionsRow) stopwatchActionsRow.classList.remove('hidden');
+          if (stopwatchLapsBox) stopwatchLapsBox.classList.remove('hidden');
           if (breakdownWrapper) breakdownWrapper.classList.add('hidden');
           renderStopwatchLaps();
 
         } else if (state.currentMode === 'counter') {
-          if (dialTitle) dialTitle.textContent = 'มาตรวัดนับจำนวน (Counter Gauge 0% – 100%)';
-          if (dialSub) dialSub.textContent = 'เรือนไมล์รถยนต์ แสดงสัดส่วนจำนวนนับเทียบกับเป้าหมาย';
-          if (dialBadge) dialBadge.textContent = 'COUNTER';
-          if (dialFooterLeft) dialFooterLeft.textContent = 'สไตล์มาตรวัดรถยนต์ (Counter Gauge)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
-          if (controlsSub) controlsSub.textContent = 'ปุ่มเพิ่ม/ลดจำนวน ตั้งชื่อ และตั้งเป้าหมาย';
+          if (dialTitle) dialTitle.textContent = 'มาตรวัดนับจำนวน (Counter Gauge)';
+          if (dialSub) dialSub.textContent = 'เข็มและแถบความคืบหน้าแสดงเปอร์เซ็นต์เทียบกับเป้าหมาย (0% – 100%)';
+          if (dialBadge) dialBadge.textContent = 'COUNTER • %';
+          if (dialFooterLeft) dialFooterLeft.textContent = 'โหมดนับจำนวนอเนกประสงค์';
+          if (dialFooterRight) dialFooterRight.textContent = 'บันทึกข้อมูลอัตโนมัติในเครื่อง';
+          if (controlsSub) controlsSub.textContent = 'กดเพิ่ม/ลดจำนวน ตั้งชื่อรายการ และกำหนดเป้าหมายหน้าปัด';
 
           if (dialLegend) {
-            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-3 gap-2 text-xs';
+            dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 flex flex-wrap gap-3 text-xs text-slate-300';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-400 shrink-0"></span><span>ปุ่ม +1 / +5 / +10: นับเพิ่ม</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span><span>ปุ่ม −1 / −5: ลดจำนวน</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>ครบเป้าหมาย 100%: เปลี่ยนเป็นสีฟ้า</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>กำลังสะสมจำนวนสู่เป้าหมาย</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>บรรลุเป้าหมายแล้ว (≥ 100%)</span></div>
             `;
           }
 
@@ -3737,39 +4270,27 @@
           if (goalInput) goalInput.value = String(state.counter.goal || 100);
 
         } else if (state.currentMode === 'countdown') {
-          if (dialTitle) dialTitle.textContent = 'มาตรวัดจับเวลานับถอยหลัง (0% – 100%)';
-          if (dialSub) dialSub.textContent = 'เริ่ม 0% (เวลาเต็มที่ตั้งไว้) กวาดเข็มตามความคืบหน้าถึง 100% (หมดเวลา)';
-          if (dialBadge) dialBadge.textContent = 'PROGRESS • 0–100%';
-          if (dialFooterLeft) dialFooterLeft.textContent = 'เกจความคืบหน้าการนับถอยหลัง (0% → 100%)';
-          if (dialFooterRight) dialFooterRight.textContent = 'ปรับขนาดฟอนต์อัตโนมัติพอดีกรอบ';
-          if (controlsSub) controlsSub.textContent = 'ตั้งเวลา ปุ่มลัด และควบคุมการนับถอยหลัง';
+          if (dialTitle) dialTitle.textContent = 'มาตรวัดนับถอยหลัง (Countdown Progress 0% → 100%)';
+          if (dialSub) dialSub.textContent = 'สเกล 0%–100% จากซ้ายไปขวา พร้อมตั้งเวลา ชม.:นาที:วินาที';
+          if (dialBadge) dialBadge.textContent = 'TIMER • 0→100%';
+          if (dialFooterLeft) dialFooterLeft.textContent = 'โหมดนับถอยหลังแบบ Progress Gauge';
+          if (dialFooterRight) dialFooterRight.textContent = 'รองรับโหมดจอลิฟต์ 4 หลัก';
+          if (controlsSub) controlsSub.textContent = 'ตั้งเวลานับถอยหลังหรือเลือกเวลาด่วนแล้วกดเริ่มนับ';
 
           if (dialLegend) {
             dialLegend.className = 'w-full pb-4 mb-4 border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs';
             dialLegend.innerHTML = `
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>0% – 50%: ช่วงแรก</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>50% – 70%: ครึ่งทาง</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>70% – 90%: ใกล้หมดเวลา</span></div>
-              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>90% – 100%: ใกล้หมดเวลามาก / หมดเวลา</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span><span>สีฟ้า: 0% – 50%</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span><span>สีเขียว: 50% – 70%</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-yellow-500 shrink-0"></span><span>สีเหลือง: 70% – 90%</span></div>
+              <div class="flex items-center gap-1.5 text-slate-300"><span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span><span>สีแดง: 90% – 100%</span></div>
             `;
           }
 
           if (timerControls) timerControls.classList.remove('hidden');
           if (countdownSetupBox) countdownSetupBox.classList.remove('hidden');
           if (countdownPresetsRow) countdownPresetsRow.classList.remove('hidden');
-          if (btnTestSound) btnTestSound.classList.remove('hidden');
           if (breakdownWrapper) breakdownWrapper.classList.add('hidden');
-
-          if (quickAdjustRow) {
-            quickAdjustRow.classList.remove('hidden');
-            quickAdjustRow.innerHTML = `
-              <button type="button" onclick="adjustCountdownDurationMs(-60000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-1 M.</button>
-              <button type="button" onclick="adjustCountdownDurationMs(-10000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">-10 S.</button>
-              <button type="button" onclick="adjustCountdownDurationMs(10000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+10 S.</button>
-              <button type="button" onclick="adjustCountdownDurationMs(60000)" class="py-2 px-2 rounded-lg font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition cursor-pointer" style="font-family: 'Prompt'; font-size: 18px;">+1 M.</button>
-            `;
-          }
-
           syncCountdownInputsFromState();
         }
 
@@ -3777,500 +4298,384 @@
         buildDialStaticSVG();
         syncDisplayVisibilityUI(false);
         updateChewButtonLabel();
-        updateSoundButtonsUI();
         updateDialAndDigital();
-        scheduleDigitalFontFit();
-        updatePersistenceIndicator(true);
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function switchMode(mode) {
-      try {
-        if (!VALID_MODES.includes(mode)) return;
-        const wasHidden = shouldHideInZenMode();
-        state.currentMode = mode;
-        persistState();
-        renderModeStaticUI();
-        const willBeHidden = shouldHideInZenMode();
-        if (wasHidden && !willBeHidden) {
-          triggerSmoothLeftSlideIn();
-        }
       } catch (err) {
         // Safe ignore
       }
     }
 
     // =========================================================================
-    // 13. ACTIONS
+    // 13. ACTIONS & EVENT HANDLERS
     // =========================================================================
-    function formatDurationLabel(ms) {
-      const totalSec = Math.max(0, Math.round(clampFinite(ms, 0, MAX_COUNTDOWN_MS, 0) / 1000));
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-      if (h > 0) {
-        return `${formatTwoDigits(h)}:${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
+    function switchMode(newMode) {
+      if (!VALID_MODES.includes(newMode)) return;
+      // Exit elevator mode if switching to unsupported mode (clock24, counter)
+      if (elevatorState.active && !isElevatorModeSupported(newMode)) {
+        exitElevatorMode();
       }
-      return `${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
-    }
-
-    function syncCountdownInputsFromState() {
-      try {
-        const durMs = Math.max(1000, clampFinite(state.countdown.durationMs, 1000, MAX_COUNTDOWN_MS, 300000));
-        const totalSec = Math.round(durMs / 1000);
-        const h = Math.floor(totalSec / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-
-        const inH = document.getElementById('cd-input-hours');
-        const inM = document.getElementById('cd-input-minutes');
-        const inS = document.getElementById('cd-input-seconds');
-        const badge = document.getElementById('countdown-total-badge');
-
-        if (inH) inH.value = String(h);
-        if (inM) inM.value = String(m);
-        if (inS) inS.value = String(s);
-        if (badge) badge.textContent = `ตั้งไว้: ${formatDurationLabel(durMs)}`;
-      } catch (err) {
-        // Safe ignore
+      state.currentMode = newMode;
+      persistState();
+      if (elevatorState.active) {
+        syncElevatorBaselineForCurrentMode();
+        renderElevatorDisplay(true);
       }
-    }
-
-    function applyNewCountdownDuration(newDurationMs) {
-      try {
-        const clampedMs = Math.max(1000, Math.min(MAX_COUNTDOWN_MS, Math.round(clampFinite(newDurationMs, 1000, MAX_COUNTDOWN_MS, 300000))));
-        state.countdown.isRunning = false;
-        state.countdown.endTimestamp = null;
-        state.countdown.durationMs = clampedMs;
-        state.countdown.remainingMs = clampedMs;
-        state.countdown.isCompleted = false;
-        lastTickSeconds.countdown = -1;
-        persistState();
-        syncCountdownInputsFromState();
-        updateDialAndDigital();
-        updatePersistenceIndicator(true);
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function onCountdownInputChange() {
-      try {
-        const inH = document.getElementById('cd-input-hours');
-        const inM = document.getElementById('cd-input-minutes');
-        const inS = document.getElementById('cd-input-seconds');
-        const h = Math.max(0, Math.min(99, parseInt(inH && inH.value, 10) || 0));
-        const m = Math.max(0, Math.min(59, parseInt(inM && inM.value, 10) || 0));
-        const s = Math.max(0, Math.min(59, parseInt(inS && inS.value, 10) || 0));
-        const totalMs = Math.max(1000, (h * 3600 + m * 60 + s) * 1000);
-        applyNewCountdownDuration(totalMs);
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function setCountdownPreset(seconds) {
-      try {
-        getAudioContext();
-        playTimerSound('click');
-        const secNum = clampFinite(seconds, 1, 359999, 60);
-        applyNewCountdownDuration(secNum * 1000);
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function adjustCountdownDurationMs(deltaMs) {
-      try {
-        getAudioContext();
-        playTimerSound('click');
-        const delta = clampFinite(deltaMs, -MAX_COUNTDOWN_MS, MAX_COUNTDOWN_MS, 0);
-        if (state.countdown.isRunning) {
-          const rem = getCountdownRemainingMs();
-          const nextRem = Math.max(1000, Math.min(MAX_COUNTDOWN_MS, rem + delta));
-          const nextDur = Math.max(nextRem, Math.min(MAX_COUNTDOWN_MS, state.countdown.durationMs + delta));
-          state.countdown.durationMs = nextDur;
-          state.countdown.endTimestamp = Date.now() + nextRem;
-          state.countdown.remainingMs = nextRem;
-          lastTickSeconds.countdown = Math.ceil(nextRem / 1000);
-          persistState();
-          syncCountdownInputsFromState();
-          updateDialAndDigital();
-        } else {
-          const nextDur = Math.max(1000, Math.min(MAX_COUNTDOWN_MS, state.countdown.durationMs + delta));
-          applyNewCountdownDuration(nextDur);
-        }
-      } catch (err) {
-        // Safe ignore
-      }
+      renderModeStaticUI();
     }
 
     function toggleTimer() {
-      try {
-        const key = state.currentMode;
-        if (!['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+      const mode = state.currentMode;
+      if (mode === 'clock24' || mode === 'counter') return;
 
-        getAudioContext();
-        const now = Date.now();
-        const wasHidden = shouldHideInZenMode();
+      getAudioContext();
+      if (!elevatorState.active) playTimerSound('click');
 
-        if (key === 'countdown') {
-          const cd = state.countdown;
-          if (cd.isRunning) {
-            cd.remainingMs = getCountdownRemainingMs();
-            cd.endTimestamp = null;
-            cd.isRunning = false;
-            lastTickSeconds.countdown = -1;
-          } else {
-            let startRem = getCountdownRemainingMs();
-            if (cd.isCompleted || startRem <= 0) {
-              startRem = Math.max(1000, clampFinite(cd.durationMs, 1000, MAX_COUNTDOWN_MS, 300000));
-              cd.isCompleted = false;
-            }
-            cd.remainingMs = startRem;
-            cd.endTimestamp = now + startRem;
-            cd.isRunning = true;
-            lastTickSeconds.countdown = Math.ceil(startRem / 1000);
-          }
-          persistState();
-          updateDialAndDigital();
-          updatePersistenceIndicator(true);
-          return;
-        }
-
-        const t = state[key];
-
-        if (t.isRunning) {
-          t.accumulatedMs = Math.max(0, clampFinite(t.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (now - clampFinite(t.startTimestamp, 0, now, now)));
-          t.startTimestamp = null;
-          t.isRunning = false;
-          lastTickSeconds[key] = -1;
+      if (mode === 'countdown') {
+        const cd = state.countdown;
+        if (cd.isRunning) {
+          const rem = getCountdownRemainingMs();
+          cd.remainingMs = rem;
+          cd.endTimestamp = null;
+          cd.isRunning = false;
+          lastTickSeconds.countdown = -1;
         } else {
-          const currentMs = Math.max(0, clampFinite(t.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0));
-          if (key === 'eating') {
-            t.last5MinBlock = Math.floor(currentMs / FIVE_MIN_MS);
-          } else if (key === 'buffet') {
-            t.last10MinBlock = Math.floor(currentMs / TEN_MIN_MS);
+          if (cd.isCompleted || cd.remainingMs <= 0) {
+            cd.remainingMs = cd.durationMs;
+            cd.isCompleted = false;
           }
-          lastTickSeconds[key] = Math.floor(currentMs / 1000);
-          t.startTimestamp = now;
-          t.isRunning = true;
+          cd.endTimestamp = Date.now() + cd.remainingMs;
+          cd.isRunning = true;
+          lastTickSeconds.countdown = Math.ceil(cd.remainingMs / 1000);
         }
-
         persistState();
-        const willBeHidden = shouldHideInZenMode();
-        updateDialAndDigital();
-        if (wasHidden && !willBeHidden) {
-          triggerSmoothLeftSlideIn();
-        }
         updatePersistenceIndicator(true);
-      } catch (err) {
-        // Safe ignore
+        syncDisplayVisibilityUI(false);
+        if (elevatorState.active) {
+          syncElevatorBaselineForCurrentMode();
+          renderElevatorDisplay(false);
+        } else {
+          updateDialAndDigital();
+        }
+        return;
+      }
+
+      const t = state[mode];
+      if (!t) return;
+
+      const wasHidden = shouldHideInZenMode();
+
+      if (t.isRunning) {
+        t.accumulatedMs = getElapsedMs(mode);
+        t.startTimestamp = null;
+        t.isRunning = false;
+        lastTickSeconds[mode] = -1;
+      } else {
+        t.startTimestamp = Date.now();
+        t.isRunning = true;
+        lastTickSeconds[mode] = Math.floor(t.accumulatedMs / 1000);
+      }
+      persistState();
+      updatePersistenceIndicator(true);
+
+      const willBeHidden = shouldHideInZenMode();
+      syncDisplayVisibilityUI(wasHidden && !willBeHidden);
+      if (elevatorState.active) {
+        syncElevatorBaselineForCurrentMode();
+        renderElevatorDisplay(false);
+      } else {
+        updateDialAndDigital();
       }
     }
 
     function resetTimer() {
-      try {
-        const key = state.currentMode;
-        if (!['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'].includes(key)) return;
+      const mode = state.currentMode;
+      if (mode === 'clock24' || mode === 'counter') return;
 
-        const wasHidden = shouldHideInZenMode();
-
-        if (key === 'countdown') {
-          state.countdown.isRunning = false;
-          state.countdown.endTimestamp = null;
-          state.countdown.remainingMs = Math.max(1000, clampFinite(state.countdown.durationMs, 1000, MAX_COUNTDOWN_MS, 300000));
-          state.countdown.isCompleted = false;
-          lastTickSeconds.countdown = -1;
-          persistState();
-          updateDialAndDigital();
-          updatePersistenceIndicator(true);
-          return;
-        }
-
-        state[key].isRunning = false;
-        state[key].startTimestamp = null;
-        state[key].accumulatedMs = 0;
-        lastTickSeconds[key] = -1;
-
-        if (key === 'eating') {
-          state.eating.last5MinBlock = 0;
-        } else if (key === 'buffet') {
-          state.buffet.last10MinBlock = 0;
-        } else if (key === 'stopwatch') {
-          state.stopwatch.laps = [];
-          renderStopwatchLaps();
-        }
-
+      if (mode === 'countdown') {
+        state.countdown.isRunning = false;
+        state.countdown.endTimestamp = null;
+        state.countdown.remainingMs = state.countdown.durationMs;
+        state.countdown.isCompleted = false;
+        lastTickSeconds.countdown = -1;
         persistState();
-        const willBeHidden = shouldHideInZenMode();
-        updateDialAndDigital();
-        if (wasHidden && !willBeHidden) {
-          triggerSmoothLeftSlideIn();
-        }
         updatePersistenceIndicator(true);
-      } catch (err) {
-        // Safe ignore
-      }
-    }
-
-    function adjustElapsedMs(key, deltaMs) {
-      try {
-        if (key !== 'eating' && key !== 'buffet' && key !== 'postmeal') return;
-        const maxMs = key === 'eating'
-          ? MAX_NORMAL_EATING_TIME * 60000
-          : (key === 'buffet' ? MAX_BUFFET_EATING_TIME * 60000 : MAX_POSTMEAL_TIME_HOURS * 3600000);
-        const currentMs = getElapsedMs(key);
-        const safeDelta = clampFinite(deltaMs, -maxMs, maxMs, 0);
-        const nextMs = Math.max(0, Math.min(maxMs, currentMs + safeDelta));
-
-        state[key].accumulatedMs = nextMs;
-        if (state[key].isRunning) {
-          state[key].startTimestamp = Date.now();
-          lastTickSeconds[key] = Math.floor(nextMs / 1000);
-        }
-        if (key === 'eating') {
-          state.eating.last5MinBlock = Math.floor(nextMs / FIVE_MIN_MS);
-        } else if (key === 'buffet') {
-          state.buffet.last10MinBlock = Math.floor(nextMs / TEN_MIN_MS);
-        }
-
-        persistState();
         updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
+        return;
       }
-    }
 
-    function recordStopwatchLap() {
-      try {
-        if (state.currentMode !== 'stopwatch') return;
-        const ms = getElapsedMs('stopwatch');
-        if (ms <= 0) return;
-        getAudioContext();
-        playTimerSound('click');
-        if (!Array.isArray(state.stopwatch.laps)) state.stopwatch.laps = [];
-        state.stopwatch.laps.push(ms);
-        persistState();
+      const wasHidden = shouldHideInZenMode();
+      const t = state[mode];
+      t.isRunning = false;
+      t.startTimestamp = null;
+      t.accumulatedMs = 0;
+      lastTickSeconds[mode] = -1;
+      if (mode === 'eating') {
+        t.last5MinBlock = 0;
+      } else if (mode === 'buffet') {
+        t.last10MinBlock = 0;
+      } else if (mode === 'stopwatch') {
+        t.laps = [];
         renderStopwatchLaps();
-      } catch (err) {
-        // Safe ignore
+      } else if (mode === 'postmeal') {
+        t.alertEveryHour = 0;
       }
+      persistState();
+      updatePersistenceIndicator(true);
+      syncDisplayVisibilityUI(wasHidden);
+      updateDialAndDigital();
     }
 
-    function clearStopwatchLaps() {
-      try {
-        state.stopwatch.laps = [];
-        persistState();
-        renderStopwatchLaps();
-      } catch (err) {
-        // Safe ignore
-      }
-    }
+    function adjustElapsedMs(modeKey, deltaMs) {
+      if (!['eating', 'buffet', 'postmeal', 'stopwatch'].includes(modeKey)) return;
+      const t = state[modeKey];
+      const maxMs = modeKey === 'eating'
+        ? (MAX_NORMAL_EATING_TIME * 60000)
+        : (modeKey === 'buffet'
+          ? (MAX_BUFFET_EATING_TIME * 60000)
+          : (modeKey === 'postmeal' ? (MAX_POSTMEAL_TIME_HOURS * 3600000) : Number.MAX_SAFE_INTEGER));
 
-    function adjustCounter(delta) {
-      try {
-        getAudioContext();
-        playTimerSound('click');
-        const safeDelta = Math.trunc(clampFinite(delta, -100000, 100000, 0));
-        state.counter.count = Math.max(-999999999, Math.min(999999999, Math.trunc(state.counter.count || 0) + safeDelta));
-        persistState();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
-      }
-    }
+      const currentMs = getElapsedMs(modeKey);
+      const nextMs = Math.max(0, Math.min(maxMs, currentMs + deltaMs));
 
-    function resetCounter() {
-      try {
-        getAudioContext();
-        playTimerSound('click');
-        state.counter.count = 0;
-        persistState();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
+      if (t.isRunning) {
+        t.accumulatedMs = nextMs;
+        t.startTimestamp = Date.now();
+        lastTickSeconds[modeKey] = Math.floor(nextMs / 1000);
+      } else {
+        t.accumulatedMs = nextMs;
+        lastTickSeconds[modeKey] = -1;
       }
-    }
 
-    function onCounterLabelChange(val) {
-      try {
-        const clean = String(val || '').trim().slice(0, 32);
-        state.counter.label = clean || 'ตัวนับจำนวนทั่วไป';
-        persistState();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
+      if (modeKey === 'eating') {
+        t.last5MinBlock = Math.floor(nextMs / FIVE_MIN_MS);
+      } else if (modeKey === 'buffet') {
+        t.last10MinBlock = Math.floor(nextMs / TEN_MIN_MS);
       }
-    }
 
-    function onCounterGoalChange(val) {
-      try {
-        const parsed = parseInt(val, 10);
-        state.counter.goal = Number.isFinite(parsed) && parsed > 0 ? Math.min(999999, parsed) : 100;
-        persistState();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
-      }
+      persistState();
+      updateDialAndDigital();
     }
 
     function finishEatingAndStartPostMeal() {
-      try {
-        getAudioContext();
-        const now = Date.now();
-        const wasHidden = shouldHideInZenMode();
-
-        // Pause both normal eating & buffet timers cleanly
-        if (state.eating.isRunning) {
-          state.eating.accumulatedMs = Math.max(0, clampFinite(state.eating.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (now - clampFinite(state.eating.startTimestamp, 0, now, now)));
-          state.eating.startTimestamp = null;
-          state.eating.isRunning = false;
-        }
-        if (state.buffet.isRunning) {
-          state.buffet.accumulatedMs = Math.max(0, clampFinite(state.buffet.accumulatedMs, 0, Number.MAX_SAFE_INTEGER, 0) + (now - clampFinite(state.buffet.startTimestamp, 0, now, now)));
-          state.buffet.startTimestamp = null;
-          state.buffet.isRunning = false;
-        }
+      getAudioContext();
+      if (state.eating.isRunning) {
+        state.eating.accumulatedMs = getElapsedMs('eating');
+        state.eating.startTimestamp = null;
+        state.eating.isRunning = false;
         lastTickSeconds.eating = -1;
-        lastTickSeconds.buffet = -1;
-
-        state.postmeal.accumulatedMs = 0;
-        state.postmeal.startTimestamp = now;
-        state.postmeal.isRunning = true;
-        lastTickSeconds.postmeal = 0;
-        state.currentMode = 'postmeal';
-
-        persistState();
-        renderModeStaticUI();
-        if (wasHidden) {
-          triggerSmoothLeftSlideIn();
-        }
-      } catch (err) {
-        // Safe ignore
       }
+      if (state.buffet.isRunning) {
+        state.buffet.accumulatedMs = getElapsedMs('buffet');
+        state.buffet.startTimestamp = null;
+        state.buffet.isRunning = false;
+        lastTickSeconds.buffet = -1;
+      }
+      state.postmeal.accumulatedMs = 0;
+      state.postmeal.startTimestamp = Date.now();
+      state.postmeal.isRunning = true;
+      lastTickSeconds.postmeal = 0;
+      state.currentMode = 'postmeal';
+      persistState();
+      updatePersistenceIndicator(true);
+      renderModeStaticUI();
+    }
+
+    function recordStopwatchLap() {
+      const ms = getElapsedMs('stopwatch');
+      if (ms <= 0) return;
+      getAudioContext();
+      playTimerSound('click');
+      if (!Array.isArray(state.stopwatch.laps)) state.stopwatch.laps = [];
+      state.stopwatch.laps.push(ms);
+      persistState();
+      renderStopwatchLaps();
+    }
+
+    function clearStopwatchLaps() {
+      state.stopwatch.laps = [];
+      persistState();
+      renderStopwatchLaps();
+    }
+
+    function adjustCounter(delta) {
+      getAudioContext();
+      playTimerSound('click');
+      state.counter.count = Math.floor(clampFinite(state.counter.count + delta, -999999999, 999999999, 0));
+      persistState();
+      updateDialAndDigital();
+    }
+
+    function resetCounter() {
+      state.counter.count = 0;
+      persistState();
+      updateDialAndDigital();
+    }
+
+    function onCounterLabelChange(val) {
+      state.counter.label = String(val || '').trim().slice(0, 32) || 'ตัวนับจำนวนทั่วไป';
+      persistState();
+      updateDialAndDigital();
+    }
+
+    function onCounterGoalChange(val) {
+      const parsed = Math.floor(Number(val));
+      state.counter.goal = (Number.isFinite(parsed) && parsed >= 1) ? Math.min(999999, parsed) : 100;
+      persistState();
+      updateDialAndDigital();
+    }
+
+    function syncCountdownInputsFromState() {
+      const totalSec = Math.max(1, Math.round(state.countdown.durationMs / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      const inH = document.getElementById('cd-input-hours');
+      const inM = document.getElementById('cd-input-minutes');
+      const inS = document.getElementById('cd-input-seconds');
+      const badge = document.getElementById('countdown-total-badge');
+
+      if (inH) inH.value = String(h);
+      if (inM) inM.value = String(m);
+      if (inS) inS.value = String(s);
+      if (badge) {
+        badge.textContent = h > 0
+          ? `ตั้งไว้: ${formatTwoDigits(h)}:${formatTwoDigits(m)}:${formatTwoDigits(s)}`
+          : `ตั้งไว้: ${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
+      }
+    }
+
+    function onCountdownInputChange() {
+      const inH = document.getElementById('cd-input-hours');
+      const inM = document.getElementById('cd-input-minutes');
+      const inS = document.getElementById('cd-input-seconds');
+
+      const h = Math.floor(clampFinite(inH ? inH.value : 0, 0, 99, 0));
+      const m = Math.floor(clampFinite(inM ? inM.value : 0, 0, 59, 0));
+      const s = Math.floor(clampFinite(inS ? inS.value : 0, 0, 59, 0));
+
+      const totalSec = Math.max(1, h * 3600 + m * 60 + s);
+      const newDurMs = Math.min(MAX_COUNTDOWN_MS, totalSec * 1000);
+
+      state.countdown.isRunning = false;
+      state.countdown.endTimestamp = null;
+      state.countdown.durationMs = newDurMs;
+      state.countdown.remainingMs = newDurMs;
+      state.countdown.isCompleted = false;
+      lastTickSeconds.countdown = -1;
+
+      const badge = document.getElementById('countdown-total-badge');
+      if (badge) {
+        badge.textContent = h > 0
+          ? `ตั้งไว้: ${formatTwoDigits(h)}:${formatTwoDigits(m)}:${formatTwoDigits(s)}`
+          : `ตั้งไว้: ${formatTwoDigits(m)}:${formatTwoDigits(s)}`;
+      }
+      persistState();
+      updateDialAndDigital();
+    }
+
+    function setCountdownPreset(totalSeconds) {
+      getAudioContext();
+      playTimerSound('click');
+      const safeSec = Math.max(1, Math.min(Math.floor(MAX_COUNTDOWN_MS / 1000), Math.floor(totalSeconds)));
+      const newDurMs = safeSec * 1000;
+      state.countdown.isRunning = false;
+      state.countdown.endTimestamp = null;
+      state.countdown.durationMs = newDurMs;
+      state.countdown.remainingMs = newDurMs;
+      state.countdown.isCompleted = false;
+      lastTickSeconds.countdown = -1;
+      persistState();
+      syncCountdownInputsFromState();
+      updateDialAndDigital();
     }
 
     function toggleSimulator() {
-      try {
-        state.clock24.isSimulated = !state.clock24.isSimulated;
-        if (state.clock24.isSimulated) {
-          const now = new Date();
-          state.clock24.simMinutes = now.getHours() * 60 + now.getMinutes();
-        }
-        persistState();
-        syncSimulatorUI();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
-      }
+      state.clock24.isSimulated = !state.clock24.isSimulated;
+      persistState();
+      syncSimulatorUI();
+      updateDialAndDigital();
     }
 
     function onSimSliderInput(val) {
-      try {
-        const mins = Math.floor(clampFinite(val, 0, 1439, 720));
-        state.clock24.simMinutes = mins;
-        state.clock24.isSimulated = true;
-        persistState();
-        syncSimulatorUI();
-        updateDialAndDigital();
-      } catch (err) {
-        // Safe ignore
-      }
+      state.clock24.simMinutes = Math.floor(clampFinite(val, 0, 1439, 720));
+      persistState();
+      updateSimBadge();
+      updateDialAndDigital();
     }
 
-
-    function updateClock() {
-      const now = new Date();
-      const hours1 = String(now.getHours()).padStart(2, '0');
-      const minutes1 = String(now.getMinutes()).padStart(2, '0');
-      const seconds1 = String(now.getSeconds()).padStart(2, '0');
-      
-      document.getElementById('clock').textContent = `${hours1}:${minutes1}:${seconds1}`;
-    }
-    
     function syncSimulatorUI() {
-      try {
-        const toggleBtn = document.getElementById('sim-toggle');
-        const sliderWrap = document.getElementById('sim-slider-wrapper');
-        const slider = document.getElementById('sim-slider');
-        const badge = document.getElementById('sim-time-badge');
-        if (!toggleBtn || !sliderWrap || !slider || !badge) return;
+      const btn = document.getElementById('sim-toggle');
+      const wrap = document.getElementById('sim-slider-wrapper');
+      if (!btn || !wrap) return;
 
-        if (state.clock24.isSimulated) {
-          toggleBtn.textContent = 'กำลังจำลองเวลา (กดกลับเวลาจริง)';
-          toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition cursor-pointer shrink-0';
-          sliderWrap.classList.remove('hidden');
-          slider.value = String(state.clock24.simMinutes);
-          const h = Math.floor(state.clock24.simMinutes / 60);
-          const m = state.clock24.simMinutes % 60;
-          badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
-        } else {
-          toggleBtn.textContent = 'ใช้เวลาจริง (Live)';
-          toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition cursor-pointer shrink-0';
-          sliderWrap.classList.add('hidden');
-        }
-      } catch (err) {
-        // Safe ignore
+      if (state.clock24.isSimulated) {
+        btn.textContent = 'โหมดจำลอง (Simulation)';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/50 hover:bg-sky-500/30 transition cursor-pointer shrink-0';
+        wrap.classList.remove('hidden');
+        updateSimBadge();
+      } else {
+        btn.textContent = 'ใช้เวลาจริง (Live)';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition cursor-pointer shrink-0';
+        wrap.classList.add('hidden');
       }
     }
 
+    function updateSimBadge() {
+      const badge = document.getElementById('sim-time-badge');
+      if (!badge) return;
+      const mins = Math.floor(clampFinite(state.clock24.simMinutes, 0, 1439, 720));
+      const h = Math.floor(mins / 60) % 24;
+      const m = Math.floor(mins % 60);
+      badge.textContent = `จำลองเวลา: ${formatTwoDigits(h)}:${formatTwoDigits(m)} น.`;
+    }
+
     // =========================================================================
-    // 14. LIFECYCLE & SMOOTH REAL-TIME LOOP
+    // 14. ANIMATION LOOP & LIFECYCLE
     // =========================================================================
+    let rafId = null;
+
     function tickLoop() {
-      try {
-        updateClock();
-        processSecondTicks();
-        updateDialAndDigital();
-        updateChewButtonLabel();
-      } catch (err) {
-        // Safe ignore
-      }
-      window.requestAnimationFrame(tickLoop);
+      processSecondTicks();
+      updateChewButtonLabel();
+      updateDialAndDigital();
+      rafId = window.requestAnimationFrame(tickLoop);
     }
-
-    window.setInterval(() => {
-      try {
-        processSecondTicks();
-        if (document.hidden) {
-          updateDialAndDigital();
-          updateChewButtonLabel();
-        }
-      } catch (err) {
-        // Safe ignore
-      }
-    }, 250);
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
         processSecondTicks();
-        updateDialAndDigital();
         updateChewButtonLabel();
-        scheduleDigitalFontFit();
+        updateDialAndDigital();
         updatePersistenceIndicator(true);
+        // Re-acquire Wake Lock if user is in Elevator Mode and had Wake Lock turned on
+        if (elevatorState.active && elevatorState.wakeLockDesired) {
+          requestElevatorWakeLock();
+        }
       }
     });
 
     window.addEventListener('pageshow', () => {
       processSecondTicks();
-      updateDialAndDigital();
       updateChewButtonLabel();
-      scheduleDigitalFontFit();
+      updateDialAndDigital();
+      if (elevatorState.active) {
+        fitElevatorDigits();
+        if (elevatorState.wakeLockDesired) requestElevatorWakeLock();
+      }
     });
 
     window.addEventListener('beforeunload', () => {
       persistState();
     });
 
-    // =========================================================================
-    // 15. INITIALIZATION
-    // =========================================================================
-    hydrateStateFromStorage();
-    renderModeStaticUI();
-    window.requestAnimationFrame(tickLoop);
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStateFromStorage();
+      updateSoundButtonsUI();
+      updatePersistenceIndicator(true);
+      renderModeStaticUI();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(tickLoop);
+    });
   </script>
 </body>
 </html>
