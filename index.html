@@ -979,7 +979,7 @@
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
     const MAX_NORMAL_EATING_TIME = 100;  // Mode 1: Normal Meal 
     const MAX_BUFFET_EATING_TIME = 200; // Mode 2: Buffet / Feast 
-    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal 
+    const MAX_POSTMEAL_TIME_HOURS = 16; // Mode 3: Post-meal 
     const MAX_POWER_SCALE_SEGMENTS = 200;
     const START_DEGREE_FOR_ANALOG_SCALE = 120;
     const SCALE_SWEET_MAX = 300;
@@ -1012,7 +1012,7 @@
     const endBluePost = 8;
     const endGreenPost2 = 12;
     const endYellowPost2 = 14;
-    const endOrangePost2 = 16;
+    const endOrangePost2 = 15;
 
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
@@ -1913,11 +1913,11 @@
     // 4B. ELEVATOR DISPLAY MODE (FULLSCREEN, 3/4 DIGITS, G/L FLOOR, WAKE LOCK)
     // =========================================================================
     function getElevatorDigitCount(mode = state.currentMode) {
-      return (mode === 'eating' || mode === 'buffet') ? 3 : 4;
+      return (mode === 'eating' || mode === 'buffet') ? 3 : 3;
     }
 
     function getElevatorMaxMinutes(mode = state.currentMode) {
-      return (mode === 'eating' || mode === 'buffet') ? 999 : 9999;
+      return (mode === 'eating' || mode === 'buffet') ? 999 : 999;
     }
 
     function getElevatorBellInterval(mode = state.currentMode) {
