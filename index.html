@@ -2022,7 +2022,7 @@
         // Start from a generous estimate based on container height and width
         const widthCap = (w / Math.max(1.6, digitCount * 0.65)) * (fontCfg.widthFactor || 1.0);
         const heightCap = h * 1.0;
-        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 1.85;
+        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 1.65;
         group.style.fontSize = `${finalPx}px`;
 
         // Refine using actual rendered width so natural character widths fit cleanly without clipping
