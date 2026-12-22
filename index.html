@@ -2043,7 +2043,7 @@
         // ใช้ฐานความกว้างแบบ 3 หลักเสมอ เพื่อให้ 4 หลักใหญ่สะใจเท่ากับ 3 หลัก
         const effectiveDigitsForCap = Math.min(3, digitCount);
         const widthCap = (w / Math.max(1.8, effectiveDigitsForCap * 0.56)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.50;
+        const heightCap = h * 1.35;
         let finalPx = Math.max(36, Math.floor(Math.min(widthCap, heightCap) * eScale));
         group.style.fontSize = `${finalPx}px`;
 
@@ -2056,7 +2056,7 @@
           if (measuredW <= maxAllowedWidth && measuredH <= maxAllowedHeight) break;
           const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
           const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
-          const shrink = Math.min(ratioW, ratioH) * 1.15;
+          const shrink = Math.min(ratioW, ratioH) * 1.00;
           const nextPx = Math.max(28, Math.floor(finalPx * shrink));
           if (nextPx >= finalPx) {
             finalPx = Math.max(28, finalPx - 4);
