@@ -347,7 +347,7 @@
       display: inline-block;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      line-height: 0.75;
+      line-height: 0.375;
       color: #f8fafc;
       text-shadow: 0 0 28px rgba(248, 250, 252, 0.25);
       transition: color 0.2s ease, text-shadow 0.2s ease;
@@ -1029,14 +1029,14 @@
         className: 'font-seg-digital7-mono',
         svgFamily: "'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.02,
+        widthFactor: 1.22,
         svgHudScale: 1.00
       },
       digital_readout_think: {
         className: 'digital-readout-think',
         svgFamily: "'Digital Readout Thick','GD-Digit13LED-OTF','Digital Numbers','DSEG7-Classic','Digit', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
-        widthFactor: 0.85,
+        widthFactor: 0.65,
         svgHudScale: 0.89
       },
       alarm: {
@@ -1050,7 +1050,7 @@
         className: 'font-seg-dseg7-classic',
         svgFamily: "'DSEG7-Classic', 'Digital-7 Mono Custom', monospace",
         svgStyle: 'normal',
-        widthFactor: 0.74,
+        widthFactor: 0.94,
         svgHudScale: 0.75
       },
       dseg7_modern: {
@@ -2014,15 +2014,15 @@
         const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
         const rect = grid.getBoundingClientRect();
         const w = Math.max(180, rect.width || window.innerWidth);
-        const h = Math.max(120, rect.height || window.innerHeight * 0.8);
+        const h = Math.max(120, rect.height || window.innerHeight * 0.6);
 
         group.style.fontFamily = fontCfg.svgFamily;
         group.style.fontStyle = fontCfg.svgStyle === 'italic' ? 'italic' : 'normal';
 
         // Start from a generous estimate based on container height and width
         const widthCap = (w / Math.max(2.2, digitCount * 0.88)) * (fontCfg.widthFactor || 1.0) * 1.5;
-        const heightCap = h * 1.5;
-        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 2.2;
+        const heightCap = h * 1.0;
+        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 2;
         group.style.fontSize = `${finalPx}px`;
 
         // Refine using actual rendered width so natural character widths fit cleanly without clipping
