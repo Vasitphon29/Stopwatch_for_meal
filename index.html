@@ -25,9 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/digital-numbers" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/gd-digit13led-otf" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/digital-readout" rel="stylesheet">
   <style>
     /* Explicit @font-face declarations with safe multi-source fallbacks */
     @font-face {
@@ -135,7 +132,7 @@
     .pure-digital-digits {
       display: inline-block;
       font-family: 'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', 'DSEG7-Classic', 'Share Tech Mono', monospace;
-      font-weight: 500;
+      font-weight: 400;
       font-synthesis: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -158,12 +155,12 @@
       letter-spacing: 0.01em;
       padding-right: 0px;
     }
-    .digital-readout-think {
-      font-family: 'Digital Readout Thick','GD-Digit13LED-OTF','Digital Numbers','DSEG7-Classic','Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
+    .font-seg-digit {
+      font-family: 'Digit', 'alarm clock', 'Digital-7 Mono', monospace !important;
       font-style: normal !important;
-      font-size: 65px !important;
+      font-size: 58px !important;
       letter-spacing: 0.05em;
-      padding-right: 0px;
+      padding-right: 12px;
     }
     .font-seg-alarm {
       font-family: 'alarm clock', 'Digital-7 Mono Custom', 'DSEG7-Classic', monospace !important;
@@ -316,8 +313,6 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      width: 100%;
-      max-width: 100%;
     }
 
     .elevator-digits-grid {
@@ -337,7 +332,7 @@
       justify-content: center;
       gap: 0;
       line-height: 1;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       max-width: 100%;
@@ -347,7 +342,7 @@
       display: inline-block;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      line-height: 0.375;
+      line-height: 0.25;
       color: #f8fafc;
       text-shadow: 0 0 28px rgba(248, 250, 252, 0.25);
       transition: color 0.2s ease, text-shadow 0.2s ease;
@@ -438,11 +433,11 @@
     <div id="elevator-digits-grid" class="elevator-digits-grid" aria-live="off"></div>
 
     <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
-    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-0 sm:py-1">
-      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w20 sm:h-20 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
+    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4">
+      <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
         <polygon points="60,14 110,104 10,104"></polygon>
       </svg>
-      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
+      <svg id="elevator-arrow-down-svg" viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-down" fill="currentColor" aria-hidden="true">
         <polygon points="10,16 110,16 60,106"></polygon>
       </svg>
     </div>
@@ -607,8 +602,8 @@
             <select id="digital-font-select" onchange="onDigitalFontChange(this.value)"
               class="w-full px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-medium text-emerald-300 focus:outline-none focus:border-emerald-400 cursor-pointer">
               <option value="digital7_mono">1. Digital-7 Mono</option>
-              <option value="alarm">2. Alarm Clock</option>
-              <option value="digital_readout_think">3. Digital Readout Think</option>
+              <option value="digit">2. Digit</option>
+              <option value="alarm">3. Alarm Clock</option>
               <option value="dseg7_classic">4. DSEG7 Classic</option>
               <option value="dseg7_modern">5. DSEG7 Modern</option>
               <option value="dseg14">6. DSEG14 Classic</option>
@@ -1001,113 +996,136 @@
     const endOrangeEat = 15;
     const endYellowEat = 20;
     const endGreenEat = 30;
-    const endBlueEat = 50;
-    const endPurpleEat = 70;
+    const endBlueEat = 45;
+    const endPurpleEat = 60;
 
-    const endRedBuffet = 15;
-    const endOrangeBuffet = 30;
-    const endGreenBuffet = 60;
-    const endBlueBuffet = 90;
-    const endPurpleBuffet = 120;
- 
+    const endRedBuffet = 20;
+    const endOrangeBuffet = 40;
+    const endGreenBuffet = 75;
+    const endBlueBuffet = 110;
+    const endPurpleBuffet = 150;
+
     const endRedPost = 1;
     const endOrangePost = 2;
     const endYellowPost = 3;
     const endGreenPost = 4;
-    const endBluePost = 12;
-    const endGreenPost2 = 14;
-    const endYellowPost2 = 15;
+    const endBluePost = 8;
+    const endGreenPost2 = 12;
+    const endYellowPost2 = 14;
     const endOrangePost2 = 16;
 
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
-    const ELEVATOR_SUPPORTED_MODES = ['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
-
-    // 12 Digital Fonts
+    const ELEVATOR_SUPPORTED_MODES = ['eating', 'buffet', 'postmeal', 'stopwatch', 'countdown'];
+    // 12 Digital Fonts (with per-font Elevator Mode scale & tracking)
     const VALID_DIGITAL_FONTS = {
       digital7_mono: {
         className: 'font-seg-digital7-mono',
         svgFamily: "'Digital-7 Mono Custom', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.12,
-        svgHudScale: 1.00
+        widthFactor: 1.02,
+        svgHudScale: 1.00,
+        elevatorScale: 1.20,
+        elevatorTracking: '0.02em'
       },
-      digital_readout_think: {
-        className: 'digital-readout-think',
-        svgFamily: "'Digital Readout Thick','GD-Digit13LED-OTF','Digital Numbers','DSEG7-Classic','Digit', 'Digital-7 Mono', 'alarm clock', monospace",
+      digit: {
+        className: 'font-seg-digit',
+        svgFamily: "'Digit', 'Digital-7 Mono', 'alarm clock', monospace",
         svgStyle: 'normal',
-        widthFactor: 0.65,
-        svgHudScale: 0.89
+        widthFactor: 0.95,
+        svgHudScale: 0.99,
+        elevatorScale: 1.06,
+        elevatorTracking: '0.03em'
       },
       alarm: {
         className: 'font-seg-alarm',
         svgFamily: "'alarm clock', 'Digital-7 Mono', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.45,
-        svgHudScale: 1.00
+        widthFactor: 1.00,
+        svgHudScale: 1.00,
+        elevatorScale: 1.10,
+        elevatorTracking: '0.01em'
       },
       dseg7_classic: {
         className: 'font-seg-dseg7-classic',
         svgFamily: "'DSEG7-Classic', 'Digital-7 Mono Custom', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.24,
-        svgHudScale: 0.75
+        widthFactor: 0.74,
+        svgHudScale: 0.75,
+        elevatorScale: 1.00,
+        elevatorTracking: '0.04em'
       },
       dseg7_modern: {
         className: 'font-seg-dseg7-modern',
         svgFamily: "'DSEG7-Modern', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.24,
-        svgHudScale: 0.75
+        widthFactor: 0.74,
+        svgHudScale: 0.75,
+        elevatorScale: 1.00,
+        elevatorTracking: '0.03em'
       },
       dseg14: {
         className: 'font-seg-dseg14',
         svgFamily: "'DSEG14-Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.24,
-        svgHudScale: 0.72
+        widthFactor: 0.70,
+        svgHudScale: 0.72,
+        elevatorScale: 1.00,
+        elevatorTracking: '0.03em'
       },
       orbitron: {
         className: 'font-seg-orbitron',
         svgFamily: "'Orbitron', 'Share Tech Mono', monospace",
         svgStyle: 'normal',
         widthFactor: 0.76,
-        svgHudScale: 0.78
+        svgHudScale: 0.78,
+        elevatorScale: 1.15,
+        elevatorTracking: '0.02em'
       },
       sharetech: {
         className: 'font-seg-sharetech',
         svgFamily: "'Share Tech Mono', monospace",
         svgStyle: 'normal',
         widthFactor: 0.88,
-        svgHudScale: 0.90
+        svgHudScale: 0.90,
+        elevatorScale: 1.16,
+        elevatorTracking: '0.00em'
       },
       register: {
         className: 'font-seg-register',
         svgFamily: "'Register', 'Share Tech Mono', monospace",
         svgStyle: 'normal',
         widthFactor: 0.88,
-        svgHudScale: 0.90
+        svgHudScale: 0.90,
+        elevatorScale: 1.09,
+        elevatorTracking: '-0.02em'
       },
       taxi_meter: {
         className: 'font-seg-taxi-meter',
         svgFamily: "'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
         widthFactor: 0.70,
-        svgHudScale: 0.72
+        svgHudScale: 0.72,
+        elevatorScale: 1.50,
+        elevatorTracking: '0.02em'
       },
       kanit: {
         className: 'font-seg-kanit',
         svgFamily: "'Kanit', 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
         widthFactor: 0.70,
-        svgHudScale: 0.72
+        svgHudScale: 0.72,
+        elevatorScale: 1.55,
+        elevatorTracking: '0.00em'
       },
       cascadia_code: {
         className: 'font-seg-cascadia-code',
         svgFamily: "'Cascadia Code', 'Taxi Meter', 'DSEG14 Classic', 'DSEG7-Classic', monospace",
         svgStyle: 'normal',
         widthFactor: 0.70,
-        svgHudScale: 0.72
+        svgHudScale: 0.72,
+        elevatorScale: 1.45,
+        elevatorTracking: '-0.01em'
       }
     };
 
@@ -2012,32 +2030,35 @@
         const mode = state.currentMode;
         const digitCount = getElevatorDigitCount(mode);
         const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
+        const eScale = clampFinite(fontCfg.elevatorScale, 0.4, 1.8, 1.0);
+        const eTracking = typeof fontCfg.elevatorTracking === 'string' ? fontCfg.elevatorTracking : '0.02em';
         const rect = grid.getBoundingClientRect();
         const w = Math.max(180, rect.width || window.innerWidth);
         const h = Math.max(120, rect.height || window.innerHeight * 0.6);
 
         group.style.fontFamily = fontCfg.svgFamily;
         group.style.fontStyle = fontCfg.svgStyle === 'italic' ? 'italic' : 'normal';
+        group.style.letterSpacing = eTracking;
 
-        // Start from a generous estimate based on container height and width
-        const widthCap = (w / Math.max(1.6, digitCount * 0.65)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.0;
-        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 1.65;
+        // Calculate base size normalized by each font's elevatorScale
+        const widthCap = (w / Math.max(2.2, digitCount * 0.68)) * (fontCfg.widthFactor || 1.0);
+        const heightCap = h * 1.20;
+        let finalPx = Math.max(36, Math.floor(Math.min(widthCap, heightCap) * eScale));
         group.style.fontSize = `${finalPx}px`;
 
-        // Refine using actual rendered width so natural character widths fit cleanly without clipping
-        const maxAllowedWidth = Math.max(160, w - 16);
-        const maxAllowedHeight = Math.max(100, h - 8);
-        for (let step = 0; step < 6; step++) {
+        // Refine using actual rendered width/height so natural character widths fit cleanly without clipping
+        const maxAllowedWidth = Math.max(160, w - 4);
+        const maxAllowedHeight = Math.max(100, h - 2);
+        for (let step = 0; step < 8; step++) {
           const measuredW = group.scrollWidth;
           const measuredH = group.scrollHeight;
           if (measuredW <= maxAllowedWidth && measuredH <= maxAllowedHeight) break;
           const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
           const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
           const shrink = Math.min(ratioW, ratioH) * 0.94;
-          const nextPx = Math.max(32, Math.floor(finalPx * shrink));
+          const nextPx = Math.max(28, Math.floor(finalPx * shrink));
           if (nextPx >= finalPx) {
-            finalPx = Math.max(32, finalPx - 4);
+            finalPx = Math.max(28, finalPx - 4);
           } else {
             finalPx = nextPx;
           }
@@ -2065,11 +2086,12 @@
         if (grid && (forceRebuild || elevatorState.lastRenderedSignature !== signature)) {
           elevatorState.lastRenderedSignature = signature;
           const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
+          const eTracking = typeof fontCfg.elevatorTracking === 'string' ? fontCfg.elevatorTracking : '0.02em';
           const slotsHtml = chars.map(ch => {
             const isEmpty = ch === '';
             return `<span class="elevator-digit-slot${isEmpty ? ' slot-empty' : ''}"${isEmpty ? ' aria-hidden="true"' : ''}>${isEmpty ? '0' : ch}</span>`;
           }).join('');
-          grid.innerHTML = `<div class="elevator-digits-group" style="font-family: ${fontCfg.svgFamily}; font-style: ${fontCfg.svgStyle === 'italic' ? 'italic' : 'normal'};">${slotsHtml}</div>`;
+          grid.innerHTML = `<div class="elevator-digits-group" style="font-family: ${fontCfg.svgFamily}; font-style: ${fontCfg.svgStyle === 'italic' ? 'italic' : 'normal'}; letter-spacing: ${eTracking};">${slotsHtml}</div>`;
           fitElevatorDigits();
         }
 
