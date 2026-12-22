@@ -342,7 +342,7 @@
       display: inline-block;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      line-height: 0.25;
+      line-height: 1;
       color: #f8fafc;
       text-shadow: 0 0 28px rgba(248, 250, 252, 0.25);
       transition: color 0.2s ease, text-shadow 0.2s ease;
@@ -979,7 +979,7 @@
     const STORAGE_KEY = 'meal_digestion_timer_v2_7modes';
     const MAX_NORMAL_EATING_TIME = 100;  // Mode 1: Normal Meal 
     const MAX_BUFFET_EATING_TIME = 200; // Mode 2: Buffet / Feast 
-    const MAX_POSTMEAL_TIME_HOURS = 16; // Mode 3: Post-meal 
+    const MAX_POSTMEAL_TIME_HOURS = 20; // Mode 3: Post-meal 
     const MAX_POWER_SCALE_SEGMENTS = 200;
     const START_DEGREE_FOR_ANALOG_SCALE = 120;
     const SCALE_SWEET_MAX = 300;
@@ -1012,7 +1012,7 @@
     const endBluePost = 8;
     const endGreenPost2 = 12;
     const endYellowPost2 = 14;
-    const endOrangePost2 = 15;
+    const endOrangePost2 = 16;
 
     const VALID_MODES = ['eating', 'buffet', 'postmeal', 'clock24', 'stopwatch', 'counter', 'countdown'];
     const VALID_GAUGE_STYLES = ['classic', 'hybrid', 'bar', 'sport', 'cyber', 'minimal'];
@@ -1025,7 +1025,7 @@
         svgStyle: 'normal',
         widthFactor: 1.02,
         svgHudScale: 1.00,
-        elevatorScale: 1.20,
+        elevatorScale: 1.00,
         elevatorTracking: '0.02em'
       },
       digit: {
@@ -1034,8 +1034,8 @@
         svgStyle: 'normal',
         widthFactor: 0.95,
         svgHudScale: 0.99,
-        elevatorScale: 1.06,
-        elevatorTracking: '0.03em'
+        elevatorScale: 0.86,
+        elevatorTracking: '0.00em'
       },
       alarm: {
         className: 'font-seg-alarm',
@@ -1043,7 +1043,7 @@
         svgStyle: 'normal',
         widthFactor: 1.00,
         svgHudScale: 1.00,
-        elevatorScale: 1.10,
+        elevatorScale: 1.15,
         elevatorTracking: '0.01em'
       },
       dseg7_classic: {
@@ -1052,7 +1052,7 @@
         svgStyle: 'normal',
         widthFactor: 0.74,
         svgHudScale: 0.75,
-        elevatorScale: 1.00,
+        elevatorScale: 0.80,
         elevatorTracking: '0.04em'
       },
       dseg7_modern: {
@@ -1061,7 +1061,7 @@
         svgStyle: 'normal',
         widthFactor: 0.74,
         svgHudScale: 0.75,
-        elevatorScale: 1.00,
+        elevatorScale: 0.80,
         elevatorTracking: '0.03em'
       },
       dseg14: {
@@ -1070,7 +1070,7 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72,
-        elevatorScale: 1.00,
+        elevatorScale: 0.78,
         elevatorTracking: '0.03em'
       },
       orbitron: {
@@ -1079,7 +1079,7 @@
         svgStyle: 'normal',
         widthFactor: 0.76,
         svgHudScale: 0.78,
-        elevatorScale: 1.15,
+        elevatorScale: 0.82,
         elevatorTracking: '0.02em'
       },
       sharetech: {
@@ -1088,7 +1088,7 @@
         svgStyle: 'normal',
         widthFactor: 0.88,
         svgHudScale: 0.90,
-        elevatorScale: 1.16,
+        elevatorScale: 0.96,
         elevatorTracking: '0.00em'
       },
       register: {
@@ -1097,7 +1097,7 @@
         svgStyle: 'normal',
         widthFactor: 0.88,
         svgHudScale: 0.90,
-        elevatorScale: 1.09,
+        elevatorScale: 0.84,
         elevatorTracking: '-0.02em'
       },
       taxi_meter: {
@@ -1106,7 +1106,7 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72,
-        elevatorScale: 1.50,
+        elevatorScale: 0.88,
         elevatorTracking: '0.02em'
       },
       kanit: {
@@ -1115,7 +1115,7 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72,
-        elevatorScale: 1.55,
+        elevatorScale: 0.92,
         elevatorTracking: '0.00em'
       },
       cascadia_code: {
@@ -1124,7 +1124,7 @@
         svgStyle: 'normal',
         widthFactor: 0.70,
         svgHudScale: 0.72,
-        elevatorScale: 1.45,
+        elevatorScale: 0.86,
         elevatorTracking: '-0.01em'
       }
     };
@@ -1913,11 +1913,11 @@
     // 4B. ELEVATOR DISPLAY MODE (FULLSCREEN, 3/4 DIGITS, G/L FLOOR, WAKE LOCK)
     // =========================================================================
     function getElevatorDigitCount(mode = state.currentMode) {
-      return (mode === 'eating' || mode === 'buffet') ? 3 : 3;
+      return (mode === 'eating' || mode === 'buffet') ? 3 : 4;
     }
 
     function getElevatorMaxMinutes(mode = state.currentMode) {
-      return (mode === 'eating' || mode === 'buffet') ? 999 : 999;
+      return (mode === 'eating' || mode === 'buffet') ? 999 : 9999;
     }
 
     function getElevatorBellInterval(mode = state.currentMode) {
@@ -2040,13 +2040,14 @@
         group.style.fontStyle = fontCfg.svgStyle === 'italic' ? 'italic' : 'normal';
         group.style.letterSpacing = eTracking;
 
-        // Calculate base size normalized by each font's elevatorScale
-        const widthCap = (w / Math.max(2.2, digitCount * 0.68)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.20;
+        // ใช้ฐานความกว้างแบบ 3 หลักเสมอ เพื่อให้ 4 หลักใหญ่สะใจเท่ากับ 3 หลัก
+        const effectiveDigitsForCap = Math.min(3, digitCount);
+        const widthCap = (w / Math.max(1.8, effectiveDigitsForCap * 0.56)) * (fontCfg.widthFactor || 1.0);
+        const heightCap = h * 1.50;
         let finalPx = Math.max(36, Math.floor(Math.min(widthCap, heightCap) * eScale));
         group.style.fontSize = `${finalPx}px`;
 
-        // Refine using actual rendered width/height so natural character widths fit cleanly without clipping
+        // ขยับขอบกันล้นให้ชิดขอบจอมากขึ้น
         const maxAllowedWidth = Math.max(160, w - 4);
         const maxAllowedHeight = Math.max(100, h - 2);
         for (let step = 0; step < 8; step++) {
@@ -2055,7 +2056,7 @@
           if (measuredW <= maxAllowedWidth && measuredH <= maxAllowedHeight) break;
           const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
           const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
-          const shrink = Math.min(ratioW, ratioH) * 0.94;
+          const shrink = Math.min(ratioW, ratioH) * 1.20;
           const nextPx = Math.max(28, Math.floor(finalPx * shrink));
           if (nextPx >= finalPx) {
             finalPx = Math.max(28, finalPx - 4);
