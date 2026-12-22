@@ -313,6 +313,8 @@
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
+      width: 100%;
+      max-width: 100%;
     }
 
     .elevator-digits-grid {
@@ -2009,15 +2011,15 @@
         const fontCfg = VALID_DIGITAL_FONTS[state.digitalFont] || VALID_DIGITAL_FONTS.digital7_mono;
         const rect = grid.getBoundingClientRect();
         const w = Math.max(180, rect.width || window.innerWidth);
-        const h = Math.max(120, rect.height || window.innerHeight * 0.6);
+        const h = Math.max(120, rect.height || window.innerHeight * 0.8);
 
         group.style.fontFamily = fontCfg.svgFamily;
         group.style.fontStyle = fontCfg.svgStyle === 'italic' ? 'italic' : 'normal';
 
         // Start from a generous estimate based on container height and width
-        const widthCap = (w / Math.max(2.2, digitCount * 0.88)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.28;
-        let finalPx = Math.max(60, Math.floor(Math.min(widthCap, heightCap)));
+        const widthCap = (w / Math.max(2.2, digitCount * 0.88)) * (fontCfg.widthFactor || 1.0) * 1.5;
+        const heightCap = h * 1.5;
+        let finalPx = Math.max(120, Math.floor(Math.min(widthCap, heightCap))) * 2.2;
         group.style.fontSize = `${finalPx}px`;
 
         // Refine using actual rendered width so natural character widths fit cleanly without clipping
