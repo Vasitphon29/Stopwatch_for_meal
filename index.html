@@ -433,10 +433,10 @@
   <!-- FULLSCREEN ELEVATOR DISPLAY OVERLAY (PURE BLACK #000000, ZERO DESCRIPTIONS) -->
   <div id="elevator-overlay" class="elevator-overlay hidden fixed inset-0 z-50 bg-black flex flex-col justify-between items-center overflow-hidden p-2 sm:p-4" aria-hidden="true">
     <!-- 1. Centered Natural-Width Floor Digits (3 slots for eating/buffet, 4 slots for others, right-aligned units) -->
-    <div id="elevator-digits-grid" class="elevator-digits-grid" aria-live="off"></div>
+    
 
     <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
-    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4" style="display: none;">
+    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap py-2 sm:py-4" >
       <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-4 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
         <polygon points="60,14 110,104 10,104"></polygon>
       </svg>
@@ -444,7 +444,7 @@
         <polygon points="10,16 110,16 60,106"></polygon>
       </svg>
     </div>
-
+      <div id="elevator-digits-grid" class="elevator-digits-grid" aria-live="off"></div>
     <!-- 3. Strictly 3 Minimal Control Buttons -->
     <div class="w-full max-w-1xl grid grid-cols-3 gap-3">
       <button type="button" id="btn-elevator-start-pause" onclick="toggleTimer()"
