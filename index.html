@@ -1025,7 +1025,7 @@
         svgStyle: 'normal',
         widthFactor: 1.02,
         svgHudScale: 1.00,
-        elevatorScale: 1.00,
+        elevatorScale: 1.10,
         elevatorTracking: '0.02em'
       },
       digit: {
@@ -2056,7 +2056,7 @@
           if (measuredW <= maxAllowedWidth && measuredH <= maxAllowedHeight) break;
           const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
           const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
-          const shrink = Math.min(ratioW, ratioH) * 1.20;
+          const shrink = Math.min(ratioW, ratioH) * 1.15;
           const nextPx = Math.max(28, Math.floor(finalPx * shrink));
           if (nextPx >= finalPx) {
             finalPx = Math.max(28, finalPx - 4);
