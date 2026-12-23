@@ -1786,11 +1786,11 @@
         const cx = 500;
         const cy = 500;
         const arcR = 398;
-        const tickOuter = 382;
-        const majorLen = 30;
+        const tickOuter = 482;
+        const majorLen = 50;
         const mediumLen = 20;
         const minorLen = 11;
-        const numR = 302;
+        const numR = type === 'aftermeal' ? 370 : (type === 'eating' ? 355 : 350);
 
         const arcsGroup = document.getElementById('analog-dial-arcs');
         const ticksGroup = document.getElementById('analog-dial-ticks');
@@ -1822,7 +1822,7 @@
         // 3. Large Readable Numerals (Google Font: Saira, regular weight 400)
         let numsHtml = '';
         const majorCount = Math.round(cfg.max / cfg.majorStep);
-        const fontSize = type === 'aftermeal' ? 54 : (type === 'eating' ? 50 : 56);
+        const fontSize = type === 'aftermeal' ? 65 : (type === 'eating' ? 75 : 80);
         for (let i = 0; i <= majorCount; i++) {
           const val = Math.round(i * cfg.majorStep);
           const frac = val / cfg.max;
@@ -1838,7 +1838,7 @@
             <!-- Glowing Tapered Needle Blade -->
             <polygon points="-58,-11 -26,-13 356,-2.8 378,0 356,2.8 -26,13 -58,11" fill="url(#needle-blade-grad)" filter="url(#needle-glow)" />
             <!-- Bright Inner Highlight Core -->
-            <line x1="-22" y1="0" x2="366" y2="0" stroke="#FFE4E6" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <line x1="-22" y1="0" x2="480" y2="0" stroke="#ff4a4a" stroke-width="5.6" stroke-linecap="round" opacity="0.85" />
             <!-- Multi-Layer Metallic Center Hub Cap -->
             <circle cx="0" cy="0" r="34" fill="#000000" />
             <circle cx="0" cy="0" r="32" fill="url(#hub-ring-grad)" stroke="#3F3F46" stroke-width="2" />
