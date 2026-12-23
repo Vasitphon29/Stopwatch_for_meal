@@ -116,7 +116,7 @@
       background: linear-gradient(180deg, #030712 0%, #050b15 100%);
       border: 1.5px solid rgba(11, 21, 26, 0.35);
       border-radius: 1.25rem;
-      padding: 0.65rem 1rem;
+      padding: 0.35rem 1rem;
       box-shadow:
         inset 0 2px 16px rgba(0, 0, 0, 0.92),
         0 8px 24px rgba(2, 4, 17, 0.7);
@@ -138,7 +138,7 @@
       -moz-osx-font-smoothing: grayscale;
       font-size: 60px;
       line-height: 1.00;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.00em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       text-align: center;
@@ -360,16 +360,17 @@
       align-items: center;
       justify-content: center;
       gap: 4rem;
-      width: 180px;
-      height: 40px;
+      transform: translateY(10px);
+      width: 200px;
+      height: 10px;
       flex: 0 0 auto;
     }
 
     @media (max-width: 460px) or (max-height: 960px) {
       .elevator-arrow-wrap {
         gap: 4rem;
-        width: 180px;
-        height: 40px;
+        width: 200px;
+        height: 10px;
       }
     }
 
@@ -1045,10 +1046,10 @@
         className: 'font-seg-alarm',
         svgFamily: "'alarm clock', 'Digital-7 Mono', monospace",
         svgStyle: 'normal',
-        widthFactor: 1.00,
-        svgHudScale: 1.00,
-        elevatorScale: 0.93,
-        elevatorTracking: '-0.05em'
+        widthFactor: 1.09,
+        svgHudScale: 1.20,
+        elevatorScale: 1.17,
+        elevatorTracking: '-0.08em'
       },
       dseg7_classic: {
         className: 'font-seg-dseg7-classic',
@@ -2046,13 +2047,13 @@
 
         // ใช้ฐานความกว้างแบบ 3 หลักเสมอ เพื่อให้ 4 หลักใหญ่สะใจเท่ากับ 3 หลัก
         const effectiveDigitsForCap = Math.min(3, digitCount);
-        const widthCap = (w / Math.max(1.8, effectiveDigitsForCap * 0.56)) * (fontCfg.widthFactor || 1.0);
-        const heightCap = h * 1.475;
-        let finalPx = Math.max(36, Math.floor(Math.min(widthCap, heightCap) * eScale));
+        const widthCap = (w / Math.max(1.8, effectiveDigitsForCap * 0.45)) * (fontCfg.widthFactor || 1.0);
+        const heightCap = h * 1.5;
+        let finalPx = Math.max(40, Math.floor(Math.min(widthCap, heightCap) * eScale));
         group.style.fontSize = `${finalPx}px`;
 
         // ขยับขอบกันล้นให้ชิดขอบจอมากขึ้น
-        const maxAllowedWidth = Math.max(160, w - 4);
+        const maxAllowedWidth = Math.max(180, w - 4);
         const maxAllowedHeight = Math.max(100, h - 2);
         for (let step = 0; step < 8; step++) {
           const measuredW = group.scrollWidth;
@@ -2061,7 +2062,7 @@
           const ratioW = measuredW > 0 ? maxAllowedWidth / measuredW : 1;
           const ratioH = measuredH > 0 ? maxAllowedHeight / measuredH : 1;
           const shrink = Math.min(ratioW, ratioH) * 1.00;
-          const nextPx = Math.max(28, Math.floor(finalPx * shrink));
+          const nextPx = Math.max(35, Math.floor(finalPx * shrink));
           if (nextPx >= finalPx) {
             finalPx = Math.max(28, finalPx - 4);
           } else {
@@ -2222,9 +2223,9 @@
         const boxWidth = digBox.clientWidth || 340;
         const availableWidth = Math.max(120, boxWidth - 32);
 
-        const estimatedPx = (availableWidth / (textLen * 0.56)) * (fontCfg.widthFactor || 1);
-        const maxFontPx = boxWidth < 360 ? 48 : 60;
-        let currentPx = Math.max(18, Math.min(maxFontPx, Math.floor(estimatedPx)));
+        const estimatedPx = (availableWidth / (textLen * 0.50)) * (fontCfg.widthFactor || 1);
+        const maxFontPx =  boxWidth < 400 ? 70 : 80;
+        let currentPx = Math.max(100, Math.min(maxFontPx, Math.floor(estimatedPx)));
 
         digReadout.style.fontSize = `${currentPx}px`;
 
@@ -2232,9 +2233,9 @@
           const measuredWidth = digReadout.scrollWidth;
           if (!measuredWidth || measuredWidth <= availableWidth) break;
           const shrinkRatio = availableWidth / measuredWidth;
-          const nextPx = Math.max(16, Math.floor(currentPx * shrinkRatio * 0.94));
+          const nextPx = Math.max(19, Math.floor(currentPx * shrinkRatio * 1.00));
           if (nextPx >= currentPx) {
-            currentPx = Math.max(16, currentPx - 2);
+            currentPx = Math.max(19, currentPx - 2);
           } else {
             currentPx = nextPx;
           }
