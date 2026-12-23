@@ -131,7 +131,7 @@
 
     @keyframes elevator-blink-3 {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      50% { opacity: 0.25; }
     }
 
     .animate-elevator-blink {
@@ -624,10 +624,14 @@
       </div>
 
       <!-- Controls -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full max-w-xl">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full max-w-2xl">
         <button type="button" id="m4-btn-start"
           class="flex-1 min-w-[130px] py-3.5 px-6 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm sm:text-base transition active:scale-95">
           เริ่มนับถอยหลัง
+        </button>
+        <button type="button" id="m4-btn-elevator"
+          class="py-3.5 px-5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-medium text-sm sm:text-base transition active:scale-95">
+          โหมดเลขชั้นลิฟต์
         </button>
         <button type="button" id="m4-btn-analog"
           class="py-3.5 px-5 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-medium text-sm sm:text-base transition active:scale-95">
@@ -878,7 +882,7 @@
 
   </main>
 
-  <!-- ==================== FULL-SCREEN ELEVATOR FLOOR DISPLAY OVERLAY ==================== -->
+  <!-- ==================== FULL-SCREEN ELEVATOR FLOOR DISPLAY OVERLAY (Shared for Mode 3 Up & Mode 4 Down) ==================== -->
   <div id="m3-elevator-overlay" class="hidden fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center px-2 sm:px-6 md:px-10 py-6 select-none overflow-hidden">
     <div class="w-full max-w-[96vw] flex-1 flex flex-col items-center justify-center gap-0 sm:gap-0">
 
@@ -901,12 +905,13 @@
 
         <div class="relative elevator-digit-slot flex items-center justify-center font-digital-7">
           <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true">8</span>
-          <span id="m3-elevator-ones" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300">B</span>
+          <span id="m3-elevator-ones" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300">G</span>
         </div>
       </div>
 
-      <!-- Horizontal Row of Ghost Up/Down Triangles + Active Emerald Up Triangle Directly Underneath -->
+      <!-- Horizontal Row of Ghost Up/Down Triangles + Active Emerald Up (Mode 3) / Cyan Down (Mode 4) -->
       <div class="flex flex-row items-center justify-center gap-8 sm:gap-14 shrink-0">
+        <!-- Up Arrow Slot -->
         <div class="relative elevator-arrow-svg flex items-center justify-center">
           <svg class="elevator-arrow-svg text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3l10 16H2L12 3z" />
@@ -918,15 +923,21 @@
           </svg>
         </div>
 
+        <!-- Down Arrow Slot -->
         <div class="relative elevator-arrow-svg flex items-center justify-center">
           <svg class="elevator-arrow-svg text-white/[0.06]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21L2 5h20L12 21z" />
+          </svg>
+          <svg id="m3-elevator-arrow-down"
+            class="absolute inset-0 elevator-arrow-svg text-red-400 transition-opacity duration-200 opacity-0 drop-shadow-[0_0_16px_rgba(238,68,34,0.7)]"
+            viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 21L2 5h20L12 21z" />
           </svg>
         </div>
       </div>
 
       <!-- Bottom Row: Two Bordered OLED Buttons -->
-      <div class="w-full max-w-xl flex items-center justify-center gap-4 sm:gap-6 px-2">
+      <div class="w-full max-w-xl flex items-center justify-center gap-4 sm:gap-6 px-2 mt-4">
         <button type="button" id="m3-elev-btn-toggle-run"
           class="flex-1 py-3.5 sm:py-4 px-5 rounded-xl bg-black hover:bg-zinc-900 border border-zinc-600 text-white font-medium text-base sm:text-xl transition active:scale-95">
           หยุดจับเวลา
@@ -1302,7 +1313,8 @@
           remainingMs: 15 * 60 * 1000,
           running: false,
           endTs: null,
-          alarmFired: false
+          alarmFired: false,
+          elevatorMode: false
         },
         mode5: {
           selectedIdx: 0,
@@ -1353,7 +1365,11 @@
                 aftermeal: { ...defaultState.mode3.timers.aftermeal, ...(parsed.mode3?.timers?.aftermeal || {}) }
               }
             },
-            mode4: { ...defaultState.mode4, ...(parsed.mode4 || {}) },
+            mode4: {
+              ...defaultState.mode4,
+              ...(parsed.mode4 || {}),
+              elevatorMode: Boolean(parsed.mode4?.elevatorMode)
+            },
             mode5: {
               selectedIdx: parsed.mode5?.selectedIdx ?? 0,
               events: Array.isArray(parsed.mode5?.events) && parsed.mode5.events.length === 5
@@ -1712,15 +1728,6 @@
         };
       }
 
-      function describeArc(cx, cy, r, startFrac, endFrac) {
-        const startAngle = 90 + startFrac * 270;
-        const endAngle = 90 + endFrac * 270;
-        const start = polarToCartesian(cx, cy, r, startAngle);
-        const end = polarToCartesian(cx, cy, r, endAngle);
-        const largeArc = (endAngle - startAngle) <= 180 ? '0' : '1';
-        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-      }
-
       function getAnalogDialConfig(type) {
         if (type === 'eating') {
           return {
@@ -1729,12 +1736,12 @@
             mediumStep: 5,
             minorStep: 1,
             segments: [
-              { from: 0, to: 10, color: '#EF4444' },   // แดง
-              { from: 10, to: 15, color: '#FF9500' },  // ส้ม
-              { from: 15, to: 20, color: '#F6FF00' },  // เหลือง
-              { from: 20, to: 30, color: '#00E05A' },  // เขียว
-              { from: 30, to: 60, color: '#02E8DD' },  // ฟ้า
-              { from: 60, to: 120, color: '#A78BFA' }  // ม่วง
+              { from: 0, to: 10, color: '#EF4444' },
+              { from: 10, to: 15, color: '#FF9500' },
+              { from: 15, to: 20, color: '#F6FF00' },
+              { from: 20, to: 30, color: '#00E05A' },
+              { from: 30, to: 60, color: '#02E8DD' },
+              { from: 60, to: 120, color: '#A78BFA' }
             ]
           };
         }
@@ -1745,27 +1752,26 @@
             mediumStep: 0.5,
             minorStep: 0.25,
             segments: [
-              { from: 0, to: 1, color: '#EF4444' },    // แดง
-              { from: 1, to: 2, color: '#FF9500' },    // ส้ม
-              { from: 2, to: 3, color: '#F6FF00' },    // เหลือง
-              { from: 3, to: 4, color: '#00E05A' },    // เขียว
-              { from: 4, to: 8, color: '#02E8DD' },    // ฟ้า
-              { from: 8, to: 20, color: '#A78BFA' }    // ม่วง
+              { from: 0, to: 1, color: '#EF4444' },
+              { from: 1, to: 2, color: '#FF9500' },
+              { from: 2, to: 3, color: '#F6FF00' },
+              { from: 3, to: 4, color: '#00E05A' },
+              { from: 4, to: 8, color: '#02E8DD' },
+              { from: 8, to: 20, color: '#A78BFA' }
             ]
           };
         }
-        // countdown4 & countdown5 (0-100%)
         return {
           max: 100,
           majorStep: 10,
           mediumStep: 5,
           minorStep: 1,
           segments: [
-            { from: 0, to: 30, color: '#02E8DD' },     // ฟ้า
-            { from: 30, to: 60, color: '#00E05A' },    // เขียว
-            { from: 60, to: 80, color: '#F6FF00' },    // เหลือง
-            { from: 80, to: 90, color: '#FF9500' },    // ส้ม
-            { from: 90, to: 100, color: '#EF4444' },  // แดง
+            { from: 0, to: 30, color: '#02E8DD' },
+            { from: 30, to: 60, color: '#00E05A' },
+            { from: 60, to: 80, color: '#F6FF00' },
+            { from: 80, to: 90, color: '#FF9500' },
+            { from: 90, to: 100, color: '#EF4444' }
           ]
         };
       }
@@ -1786,7 +1792,6 @@
         const cfg = getAnalogDialConfig(type);
         const cx = 500;
         const cy = 500;
-        const arcR = 398;
         const tickOuter = 482;
         const majorLen = 50;
         const mediumLen = 20;
@@ -1798,10 +1803,8 @@
         const numsGroup = document.getElementById('analog-dial-numbers');
         const needleGroup = document.getElementById('analog-dial-needle-group');
 
-        // 1. Colored zone arcs cleared (color-coding is applied directly to ticks)
         arcsGroup.innerHTML = '';
 
-        // 2. Ticks (Major, Medium & Minor - colored by 6-zone segments)
         let ticksHtml = '';
         const minorCount = Math.round(cfg.max / cfg.minorStep);
         for (let i = 0; i <= minorCount; i++) {
@@ -1820,7 +1823,6 @@
         }
         ticksGroup.innerHTML = ticksHtml;
 
-        // 3. Large Readable Numerals (Google Font: Saira, regular weight 400)
         let numsHtml = '';
         const majorCount = Math.round(cfg.max / cfg.majorStep);
         const fontSize = type === 'aftermeal' ? 65 : (type === 'eating' ? 75 : 80);
@@ -1833,14 +1835,10 @@
         }
         numsGroup.innerHTML = numsHtml;
 
-        // 4. Automotive Speedometer Needle (sleek tapered blade + glowing core + multi-layer metallic hub cap)
         needleGroup.innerHTML = `
           <g id="analog-needle-pivot" transform="translate(${cx} ${cy}) rotate(90)">
-            <!-- Glowing Tapered Needle Blade -->
             <polygon points="-58,-11 -26,-13 356,-2.8 378,0 356,2.8 -26,13 -58,11" fill="url(#needle-blade-grad)" filter="url(#needle-glow)" />
-            <!-- Bright Inner Highlight Core -->
             <line x1="-22" y1="0" x2="480" y2="0" stroke="#ff4a4a" stroke-width="5.6" stroke-linecap="round" opacity="0.85" />
-            <!-- Multi-Layer Metallic Center Hub Cap -->
             <circle cx="0" cy="0" r="34" fill="#000000" />
             <circle cx="0" cy="0" r="32" fill="url(#hub-ring-grad)" stroke="#3F3F46" stroke-width="2" />
             <circle cx="0" cy="0" r="22" fill="url(#hub-core-grad)" stroke="#18181B" stroke-width="2" />
@@ -2114,7 +2112,14 @@
         aftermealMin: 0,
         aftermeal1h: 0
       };
+      let mode4LastFloor = null;
+      let mode4FloorInitialized = false;
 
+       function getMode4FloorKey(displaySec) {
+         if (displaySec <= 0) return 'G';
+         if (displaySec <= 60) return 'L';
+        return String(Math.min(9999, Math.ceil(displaySec / 60)));
+    }
       function syncMilestonesForSub(sub, elapsedMs) {
         const totalMins = Math.floor(elapsedMs / 60000);
         if (sub === 'eating') {
@@ -2123,8 +2128,7 @@
         } else if (sub === 'aftermeal') {
           elevatorLastMilestone.aftermealMin = totalMins;
           elevatorLastMilestone.aftermeal1h = Math.floor(elapsedMs / 3600000);
-        }
-        else if (sub === 'normal') {
+        } else if (sub === 'normal') {
           elevatorLastMilestone.aftermealMin = totalMins;
         }
       }
@@ -2132,7 +2136,7 @@
       function triggerElevatorAlert() {
         playBeep('elevator');
         const floorGroup = document.getElementById('m3-elevator-floor-group');
-        if (floorGroup ) {
+        if (floorGroup) {
           floorGroup.classList.remove('animate-elevator-blink');
           void floorGroup.offsetWidth;
           floorGroup.classList.add('animate-elevator-blink');
@@ -2151,11 +2155,30 @@
         return { thou: str[0], hund: str[1], tens: str[2], ones: str[3] };
       }
 
+      // Countdown Floor Digits for Mode 4:
+      // 00:00:00 (displaySec <= 0) => 'G'
+      // 00:00:01..00:01:00 (displaySec <= 60) => 'L'
+      // > 60s => Math.ceil(displaySec / 60) (e.g. 00:04:25 -> 265s -> 5, 00:01:14 -> 74s -> 2)
+      function getCountdownFloorDigits(displaySec) {
+        if (displaySec <= 0) return { thou: '', hund: '', tens: '', ones: 'G' };
+        if (displaySec <= 60) return { thou: '', hund: '', tens: '', ones: 'L' };
+        const floorVal = Math.min(9999, Math.ceil(displaySec / 60));
+        if (floorVal < 10) return { thou: '', hund: '', tens: '', ones: String(floorVal) };
+        if (floorVal < 100) return { thou: '', hund: '', tens: String(Math.floor(floorVal / 10) % 10), ones: String(floorVal % 10) };
+        if (floorVal < 1000) return { thou: '', hund: String(Math.floor(floorVal / 100) % 10), tens: String(Math.floor(floorVal / 10) % 10), ones: String(floorVal % 10) };
+        const str = String(floorVal);
+        return { thou: str[0], hund: str[1], tens: str[2], ones: str[3] };
+      }
+
       function syncElevatorOverlayVisibility() {
         const overlay = document.getElementById('m3-elevator-overlay');
-        const sub = state.mode3.subMode;
-        const isEligible = state.activeMode === 3;
-        const isOpen = isEligible && Boolean(state.mode3.elevatorMode[sub]);
+        let isOpen = false;
+        if (state.activeMode === 3) {
+          const sub = state.mode3.subMode;
+          isOpen = Boolean(state.mode3.elevatorMode[sub]);
+        } else if (state.activeMode === 4) {
+          isOpen = Boolean(state.mode4.elevatorMode);
+        }
         overlay.classList.toggle('hidden', !isOpen);
       }
 
@@ -2205,8 +2228,7 @@
             titleEl.textContent = '20–30 นาที: ช่วงเวลาทอง เหมาะสมที่สุด';
             descEl.textContent = 'ฮอร์โมนความอิ่ม (Leptin) ทำงานเต็มที่ อิ่มพอดีไม่แน่นท้อง';
             pillEl.textContent = 'เหมาะสมที่สุด';
-          }
-          else if (mins < 60) {
+          } else if (mins < 60) {
             mainEl.style.color = '#02E8DD';
             dotEl.className = 'w-3 h-3 rounded-full bg-sky-400 shrink-0';
             titleEl.textContent = '30–60 นาที: สังเกตความอิ่ม';
@@ -2238,15 +2260,13 @@
             titleEl.textContent = '2–3 ชั่วโมง: อาหารย่อยไปแล้ว 60-80 %';
             descEl.textContent = 'สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้องถ้าเป็นมื้อเบา';
             pillEl.textContent = 'ย่อยใกล้เสร็จแล้ว';
-          }
-          else if (mins < 240) {
+          } else if (mins < 240) {
             mainEl.style.color = '#00E05A';
             dotEl.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
             titleEl.textContent = '3–4 ชั่วโมง: อาหารย่อยใกล้สมบูรณ์แล้ว';
             descEl.textContent = 'สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้องถ้าเป็นมื้อปกติ';
             pillEl.textContent = 'ย่อยเสร็จแล้ว';
-          }
-          else if (mins < 480) {
+          } else if (mins < 480) {
             mainEl.style.color = '#02E8DD';
             dotEl.className = 'w-3 h-3 rounded-full bg-sky-500 shrink-0';
             titleEl.textContent = '4–8 ชั่วโมง: อาหารย่อยสมบูรณ์แล้ว';
@@ -2294,8 +2314,7 @@
             elevatorLastMilestone.aftermealMin = totalMins;
             playSynthesizedSound();
           }
-        }
-        else if(t.running){
+        } else if (t.running) {
           const totalMins = Math.floor(elapsedMs / 60000);
           if (totalMins > elevatorLastMilestone.aftermealMin && totalMins > 0) {
             elevatorLastMilestone.aftermealMin = totalMins;
@@ -2303,12 +2322,13 @@
           }
         }
 
-        if (sub === 'normal' || sub === 'eating' || sub === 'aftermeal') {
+        if (state.activeMode === 3) {
           const thouEl = document.getElementById('m3-elevator-thou');
           const hundEl = document.getElementById('m3-elevator-hund');
           const tensEl = document.getElementById('m3-elevator-tens');
           const onesEl = document.getElementById('m3-elevator-ones');
-          const arrowEl = document.getElementById('m3-elevator-arrow');
+          const arrowUpEl = document.getElementById('m3-elevator-arrow');
+          const arrowDownEl = document.getElementById('m3-elevator-arrow-down');
           const elevRunBtn = document.getElementById('m3-elev-btn-toggle-run');
 
           const digits = getElevatorFloorDigits(elapsedMs);
@@ -2322,15 +2342,19 @@
           tensEl.style.color = stageColor;
           onesEl.style.color = stageColor;
 
+          // Mode 3 is stopwatch (going UP) -> keep Down arrow off
+          arrowDownEl.classList.remove('opacity-100');
+          arrowDownEl.classList.add('opacity-0');
+
           if (t.running) {
-            arrowEl.classList.remove('opacity-0');
-            arrowEl.classList.add('opacity-100');
+            arrowUpEl.classList.remove('opacity-0');
+            arrowUpEl.classList.add('opacity-100');
             elevRunBtn.textContent = 'หยุดจับเวลา';
             elevRunBtn.className = 'flex-1 py-3.5 sm:py-4 px-5 rounded-xl bg-black hover:bg-zinc-900 border border-amber-500/70 text-amber-300 font-medium text-base sm:text-xl transition active:scale-95';
           } else {
-            arrowEl.classList.remove('opacity-100');
-            arrowEl.classList.add('opacity-0');
-            elevRunBtn.textContent = 'จับเวลาต่อ';
+            arrowUpEl.classList.remove('opacity-100');
+            arrowUpEl.classList.add('opacity-0');
+            elevRunBtn.textContent = elapsedMs > 0 ? 'จับเวลาต่อ' : 'เริ่มจับเวลา';
             elevRunBtn.className = 'flex-1 py-3.5 sm:py-4 px-5 rounded-xl bg-black hover:bg-zinc-900 border border-emerald-500/70 text-emerald-300 font-medium text-base sm:text-xl transition active:scale-95';
           }
         }
@@ -2361,7 +2385,7 @@
       }
 
       // =========================================================================
-      // 8. MODE 4 RENDERING (H:M:S Countdown with Large Progress)
+      // 8. MODE 4 RENDERING (H:M:S Countdown with Large Progress & Elevator Down)
       // =========================================================================
       function updateMode4(nowMs) {
         const m4 = state.mode4;
@@ -2375,7 +2399,7 @@
             m4.endTs = null;
             if (!m4.alarmFired) {
               m4.alarmFired = true;
-              playBeep('alarm');
+              triggerElevatorAlert();
               showToast('หมดเวลานับถอยหลังแล้ว!', 'bg-emerald-400');
             }
             saveState();
@@ -2388,7 +2412,8 @@
         const startBtn = document.getElementById('m4-btn-start');
         const setupBox = document.getElementById('m4-setup-box');
 
-        const displayMs = (m4.running && remMs > 0) ? Math.ceil(remMs / 1000) * 1000 : remMs;
+        const displaySec = remMs > 0 ? Math.ceil(remMs / 1000) : 0;
+        const displayMs = displaySec * 1000;
         displayEl.textContent = formatHMS(displayMs);
 
         const total = Math.max(1000, m4.totalMs);
@@ -2398,17 +2423,33 @@
         pctEl.textContent = `${pct.toFixed(1)}%`;
         elapsedLabel.textContent = `ผ่านไปแล้ว ${formatHMS(elapsed)} / ${formatHMS(total)}`;
 
+        let stageColor = '#22D3EE';
         if (remMs === 0 && total > 0 && !m4.running) {
+          stageColor = '#10B981';
           displayEl.style.color = '#10B981';
           pctEl.style.color = '#10B981';
         } else if (pct >= 80) {
+          stageColor = '#F59E0B';
           displayEl.style.color = '#F59E0B';
           pctEl.style.color = '#F59E0B';
         } else {
+          stageColor = '#22D3EE';
           displayEl.style.color = '#22D3EE';
           pctEl.style.color = '#34D399';
         }
+const currentFloorKey = getMode4FloorKey(displaySec);
 
+if (!mode4FloorInitialized) {
+  mode4LastFloor = currentFloorKey;
+  mode4FloorInitialized = true;
+} else if (m4.running && currentFloorKey !== mode4LastFloor) {
+  mode4LastFloor = currentFloorKey;
+  if (currentFloorKey === 'G') {
+    playBeep('elevator');
+  } else {
+    playBeep('elevator-change-floor');
+  }
+}
         if (m4.running) {
           startBtn.textContent = 'หยุดชั่วคราว';
           startBtn.className = 'flex-1 min-w-[130px] py-3.5 px-6 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-medium text-sm sm:text-base transition active:scale-95';
@@ -2418,6 +2459,44 @@
           startBtn.className = 'flex-1 min-w-[130px] py-3.5 px-6 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm sm:text-base transition active:scale-95';
           setupBox.classList.remove('opacity-50', 'pointer-events-none');
         }
+
+        // Sync shared Elevator Floor Overlay when Mode 4 is active
+        if (state.activeMode === 4) {
+          const thouEl = document.getElementById('m3-elevator-thou');
+          const hundEl = document.getElementById('m3-elevator-hund');
+          const tensEl = document.getElementById('m3-elevator-tens');
+          const onesEl = document.getElementById('m3-elevator-ones');
+          const arrowUpEl = document.getElementById('m3-elevator-arrow');
+          const arrowDownEl = document.getElementById('m3-elevator-arrow-down');
+          const elevRunBtn = document.getElementById('m3-elev-btn-toggle-run');
+
+          const digits = getCountdownFloorDigits(displaySec);
+          thouEl.textContent = digits.thou;
+          hundEl.textContent = digits.hund;
+          tensEl.textContent = digits.tens;
+          onesEl.textContent = digits.ones;
+          thouEl.style.color = "#ffffff";
+          hundEl.style.color = "#ffffff";
+          tensEl.style.color = "#ffffff";
+          onesEl.style.color = "#ffffff";
+
+          // Mode 4 is countdown (going DOWN) -> keep Up arrow off
+          arrowUpEl.classList.remove('opacity-100');
+          arrowUpEl.classList.add('opacity-0');
+
+          if (m4.running) {
+            arrowDownEl.classList.remove('opacity-0');
+            arrowDownEl.classList.add('opacity-100');
+            elevRunBtn.textContent = 'หยุดนับเวลา';
+            elevRunBtn.className = 'flex-1 py-3.5 sm:py-4 px-5 rounded-xl bg-black hover:bg-zinc-900 border border-amber-500/70 text-amber-300 font-medium text-base sm:text-xl transition active:scale-95';
+          } else {
+            arrowDownEl.classList.remove('opacity-100');
+            arrowDownEl.classList.add('opacity-0');
+            elevRunBtn.textContent = remMs > 0 && remMs < m4.totalMs ? 'นับต่อ' : 'เริ่มนับถอยหลัง';
+            elevRunBtn.className = 'flex-1 py-3.5 sm:py-4 px-5 rounded-xl bg-black hover:bg-zinc-900 border border-cyan-500/70 text-cyan-300 font-medium text-base sm:text-xl transition active:scale-95';
+          }
+        }
+        syncElevatorOverlayVisibility();
       }
 
       // =========================================================================
@@ -2835,9 +2914,7 @@
 
         document.getElementById('m3-eating-legend').classList.toggle('hidden', sub !== 'eating');
         document.getElementById('m3-aftermeal-legend').classList.toggle('hidden', sub !== 'aftermeal');
-        // FIX: Always keep the Elevator Floor button visible in Mode 3 across all sub-modes
         document.getElementById('m3-btn-elevator').classList.remove('hidden');
-        // Show Analog Dial button in 3.2 (eating) and 3.3 (aftermeal)
         document.getElementById('m3-btn-analog').classList.toggle('hidden', sub === 'normal');
         document.getElementById('m3-audio-hint').classList.toggle('hidden', sub === 'normal');
         syncElevatorOverlayVisibility();
@@ -2907,7 +2984,7 @@
             syncMilestonesForSub(sub, t.accumulatedMs);
             saveState();
             updateMode3(now);
-            if (sub === 'normal' || sub === 'eating' || sub === 'aftermeal' ) {
+            if (sub === 'normal' || sub === 'eating' || sub === 'aftermeal') {
               triggerElevatorAlert();
             } else {
               playBeep('click');
@@ -2949,7 +3026,15 @@
         }
 
         document.getElementById('m3-btn-start').addEventListener('click', toggleMode3Run);
-        document.getElementById('m3-elev-btn-toggle-run').addEventListener('click', toggleMode3Run);
+
+        // Shared Elevator Overlay Bottom Controls (works for both Mode 3 and Mode 4)
+        document.getElementById('m3-elev-btn-toggle-run').addEventListener('click', () => {
+          if (state.activeMode === 4) {
+            toggleMode4Run();
+          } else {
+            toggleMode3Run();
+          }
+        });
 
         document.getElementById('m3-btn-elevator').addEventListener('click', () => {
           unlockAudio();
@@ -2960,9 +3045,21 @@
           updateMode3(Date.now());
         });
 
+        document.getElementById('m4-btn-elevator').addEventListener('click', () => {
+          unlockAudio();
+          state.mode4.elevatorMode = true;
+          saveState();
+          syncElevatorOverlayVisibility();
+          updateMode4(Date.now());
+        });
+
         document.getElementById('m3-elev-btn-close').addEventListener('click', () => {
-          const sub = state.mode3.subMode;
-          state.mode3.elevatorMode[sub] = false;
+          if (state.activeMode === 4) {
+            state.mode4.elevatorMode = false;
+          } else {
+            const sub = state.mode3.subMode;
+            state.mode3.elevatorMode[sub] = false;
+          }
           saveState();
           syncElevatorOverlayVisibility();
         });
