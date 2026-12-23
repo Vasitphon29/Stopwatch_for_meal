@@ -359,7 +359,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4rem;
+      gap: 20rem;
       transform: translateY(10px);
       width: 200px;
       height: 10px;
@@ -368,7 +368,7 @@
 
     @media (max-width: 460px) or (max-height: 960px) {
       .elevator-arrow-wrap {
-        gap: 4rem;
+        gap: 5rem;
         width: 200px;
         height: 10px;
       }
@@ -438,7 +438,7 @@
     
 
     <!-- 2. Horizontal Up / Down Triangle Arrows Directly Below Digits -->
-    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap" >
+    <div id="elevator-arrow-wrap" class="elevator-arrow-wrap" style="display: none;">
       <svg id="elevator-arrow-up-svg" viewBox="0 0 120 120" class="w-4 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 transition-all duration-300 elevator-arrow-idle-up" fill="currentColor" aria-hidden="true">
         <polygon points="60,14 110,104 10,104"></polygon>
       </svg>
