@@ -7,12 +7,12 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+   
   <!-- Google Fonts: Prompt (Thai Word Clock & UI) + JetBrains Mono fallback + Saira (Analog Dial Numerals) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@200;300;400;500;600;700&family=Saira:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.cdnfonts.com/css/d-din" rel="stylesheet">
   <!-- 8 Digital 7-Segment & 14-Segment Font CDNs -->
   <link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/digital-7-mono" rel="stylesheet" />
@@ -24,7 +24,7 @@
   <link href="https://fonts.cdnfonts.com/css/digit" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
   <link href="https://fonts.cdnfonts.com/css/digital-numbers" rel="stylesheet">
-
+  <link href="https://fonts.cdnfonts.com/css/dint" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -78,33 +78,39 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: var(--digital-tracking);
       line-height: var(--digital-line-height);
-      font-weight: normal;
+      font-weight: var(--digital-weight);
     }
 
     /* Fluid Responsive Typography via clamp() * per-font scale */
     .clock-hero-digital {
       font-size: calc(clamp(3.2rem, 15vw, 9.2rem) * var(--digital-scale));
+      font-weight: var(--digital-weight);
     }
 
     .clock-medium-digital {
       font-size: calc(clamp(2.4rem, 10.5vw, 6.2rem) * var(--digital-scale));
+      font-weight: var(--digital-weight);
     }
 
     .clock-countdown-unit {
       font-size: calc(clamp(1.9rem, 8.2vw, 4.6rem) * var(--digital-scale));
+      font-weight: var(--digital-weight);
     }
 
     .thai-word-hero {
       font-size: clamp(1.85rem, 6.2vw, 4.1rem);
+      font-weight: var(--digital-weight);
       line-height: 1.35;
     }
 
     .progress-hero-number {
       font-size: calc(clamp(2.2rem, 7.6vw, 4.4rem) * var(--digital-scale));
+      font-weight: var(--digital-weight);
     }
 
     .calc-display-number {
       font-size: calc(clamp(2.1rem, 8.8vw, 3.9rem) * var(--digital-scale));
+      font-weight: var(--digital-weight);
     }
 
     /* Elevator Floor Display (Full-screen OLED) with per-font slot width, scale & gap */
@@ -115,6 +121,7 @@
     .elevator-digit-slot {
       font-size: calc(clamp(5.2rem, min(29vw, 52vh), 33rem) * var(--elev-scale));
       line-height: var(--digital-line-height);
+      font-weight: var(--digital-weight);
       width: var(--elev-slot-width);
       height: var(--elev-height);
     }
@@ -145,8 +152,9 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+  
     }
-
+    
     .thin-scrollbar::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -1056,6 +1064,7 @@
           type: '7-Segment',
           family: "'alarm clock', 'Digital-7 Mono', 'JetBrains Mono', monospace",
           scale: 1.0,
+          weightFonts: 'normal',
           tracking: '0.00em',
           lineHeight: 0.7,
           elevSlotWidth: '0.55em',
@@ -1069,6 +1078,7 @@
           type: '7-Segment Mono',
           family: "'Digital-7 Mono', 'JetBrains Mono', monospace",
           scale: 1.08,
+          weightFonts: 'normal',
           tracking: '0.04em',
           lineHeight: 0.68,
           elevSlotWidth: '0.45em',
@@ -1082,6 +1092,7 @@
           type: '7-Segment',
           family: "'Digit', 'Digital-7', 'Digital-7 Mono', monospace",
           scale: 1.0,
+          weightFonts: 'normal',
           tracking: '0.05em',
           lineHeight: 0.78,
           elevSlotWidth: '0.55em',
@@ -1090,11 +1101,26 @@
           heightElevator: '0.90em'
         },
         {
-          id: 'DSEG7-Modern',
-          name: 'DSEG7-Modern',
+          id: 'DSEG7-Modern-Bold',
+          name: 'DSEG7-Modern Bold',
           type: '7-Segment',
           family: "'DSEG7-Modern', 'Seven Segment', 'Digital-7 Mono', monospace",
           scale: 0.75,
+          weightFonts: 'bold',
+          tracking: '0.02em',
+          lineHeight: 1.02,
+          elevSlotWidth: '0.75em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'DSEG7-Modern-Normal',
+          name: 'DSEG7-Modern Normal',
+          type: '7-Segment',
+          family: "'DSEG7-Modern', 'Seven Segment', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'normal',
           tracking: '0.02em',
           lineHeight: 1.02,
           elevSlotWidth: '0.75em',
@@ -1108,6 +1134,7 @@
           type: '7-Segment',
           family: "'Digital Numbers', 'DS-Digital', 'Digital-7 Mono', monospace",
           scale: 0.76,
+          weightFonts: 'normal',
           tracking: '-0.02em',
           lineHeight: 0.98,
           elevSlotWidth: '0.73em',
@@ -1116,11 +1143,12 @@
           heightElevator: '1.15em'
         },
         {
-          id: 'DSEG7-Classic',
-          name: 'DSEG7-Classic',
+          id: 'DSEG7-Classic-Bold',
+          name: 'DSEG7-Classic Bold',
           type: '7-Segment Classic',
           family: "'DSEG7-Classic', 'LED Digital-7', 'Digital-7 Mono', monospace",
           scale: 0.82,
+          weightFonts: 'bold',
           tracking: '0.02em',
           lineHeight: 1.05,
           elevSlotWidth: '0.78em',
@@ -1129,11 +1157,26 @@
           heightElevator: '1.10em'
         },
         {
-          id: 'dseg14-classic',
-          name: 'DSEG14 Classic',
+          id: 'DSEG7-Classic-Normal',
+          name: 'DSEG7-Classic Normal',
+          type: '7-Segment Classic Normal',
+          family: "'DSEG7-Classic', 'LED Digital-7', 'Digital-7 Mono', monospace",
+          scale: 0.82,
+          weightFonts: 'normal',
+          tracking: '0.02em',
+          lineHeight: 1.05,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.08em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'dseg14-classic-Bold',
+          name: 'DSEG14 Classic Bold',
           type: '14-Segment',
           family: "'DSEG14-Classic', 'Digital-7 Mono', monospace",
           scale: 0.75,
+          weightFonts: 'bold',
           tracking: '0.04em',
           lineHeight: 1.08,
           elevSlotWidth: '0.78em',
@@ -1142,11 +1185,27 @@
           heightElevator: '1.10em'
         },
         {
+          id: 'dseg14-classic-Normal',
+          name: 'DSEG14 Classic Normal',
+          type: '14-Segment',
+          family: "'DSEG14-Classic', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'normal',
+          tracking: '0.04em',
+          lineHeight: 1.08,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+
+        },
+        {
           id: 'quartz-ms',
           name: 'Quartz MS',
           type: '14-Segment Retro',
           family: "'Quartz MS', 'Digital-7 Mono', monospace",
           scale: 0.90,
+          weightFonts: 'normal',
           tracking: '0.03em',
           lineHeight: 1.08,
           elevSlotWidth: '0.54em',
@@ -1167,6 +1226,7 @@
         root.style.setProperty('--digital-scale', String(font.scale));
         root.style.setProperty('--digital-tracking', font.tracking);
         root.style.setProperty('--digital-line-height', String(font.lineHeight));
+        root.style.setProperty('--digital-weight',font.weightFonts);
         root.style.setProperty('--elev-slot-width', font.elevSlotWidth);
         root.style.setProperty('--elev-height', font.heightElevator);
         root.style.setProperty('--elev-scale', String(font.elevScale));
@@ -1210,7 +1270,7 @@
                 </span>
               </div>
               <div class="w-full py-2.5 px-3 rounded-xl bg-zinc-950 border border-zinc-900 flex items-center justify-between gap-2 overflow-hidden">
-                <span style="font-family: ${font.family}; font-size: calc(1.55rem * ${font.scale}); letter-spacing: ${font.tracking}; line-height: ${font.lineHeight};"
+                <span style="font-family: ${font.family}; font-size: calc(1.55rem * ${font.scale}); letter-spacing: ${font.tracking}; line-height: ${font.lineHeight}; font-weight:${font.weightFonts}"
                   class="${isActive ? 'text-emerald-400' : 'text-cyan-400'} tabular-nums select-none">
                   12:34:56
                 </span>
@@ -1831,7 +1891,7 @@
           const frac = val / cfg.max;
           const angle = 90 + frac * 270;
           const p = polarToCartesian(cx, cy, numR, angle);
-          numsHtml += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#FFFFFF" font-family="'Saira', sans-serif" font-weight="400" font-size="${fontSize}" text-anchor="middle" dominant-baseline="central">${val}</text>`;
+          numsHtml += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#FFFFFF" font-family="'DIN[T]','Saira', sans-serif" font-weight="400" font-size="${fontSize}" text-anchor="middle" dominant-baseline="central">${val}</text>`;
         }
         numsGroup.innerHTML = numsHtml;
 
