@@ -2117,7 +2117,7 @@
 
        function getMode4FloorKey(displaySec) {
          if (displaySec <= 0) return 'G';
-         if (displaySec <= 60) return 'L';
+         if (displaySec <= 60) return '1';
         return String(Math.min(9999, Math.ceil(displaySec / 60)));
     }
       function syncMilestonesForSub(sub, elapsedMs) {
@@ -2146,7 +2146,7 @@
       function getElevatorFloorDigits(elapsedMs) {
         const unitVal = Math.floor(elapsedMs / 60000);
         if (unitVal <= 0) return { thou: '', hund: '', tens: '', ones: 'G' };
-        if (unitVal === 1) return { thou: '', hund: '', tens: '', ones: 'L' };
+        if (unitVal === 1) return { thou: '', hund: '', tens: '', ones: '1' };
         const clamped = Math.min(9999, unitVal);
         if (clamped < 10) return { thou: '', hund: '', tens: '', ones: String(clamped) };
         if (clamped < 100) return { thou: '', hund: '', tens: String(Math.floor(clamped / 10) % 10), ones: String(clamped % 10) };
@@ -2157,11 +2157,11 @@
 
       // Countdown Floor Digits for Mode 4:
       // 00:00:00 (displaySec <= 0) => 'G'
-      // 00:00:01..00:01:00 (displaySec <= 60) => 'L'
+      // 00:00:01..00:01:00 (displaySec <= 60) => '1'
       // > 60s => Math.ceil(displaySec / 60) (e.g. 00:04:25 -> 265s -> 5, 00:01:14 -> 74s -> 2)
       function getCountdownFloorDigits(displaySec) {
         if (displaySec <= 0) return { thou: '', hund: '', tens: '', ones: 'G' };
-        if (displaySec <= 60) return { thou: '', hund: '', tens: '', ones: 'L' };
+        if (displaySec <= 60) return { thou: '', hund: '', tens: '', ones: '1' };
         const floorVal = Math.min(9999, Math.ceil(displaySec / 60));
         if (floorVal < 10) return { thou: '', hund: '', tens: '', ones: String(floorVal) };
         if (floorVal < 100) return { thou: '', hund: '', tens: String(Math.floor(floorVal / 10) % 10), ones: String(floorVal % 10) };
