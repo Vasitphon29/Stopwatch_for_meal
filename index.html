@@ -1891,7 +1891,7 @@
           const frac = val / cfg.max;
           const angle = 90 + frac * 270;
           const p = polarToCartesian(cx, cy, numR, angle);
-          numsHtml += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#FFFFFF" font-family="'DIN[T]','Saira', sans-serif" font-weight="400" font-size="${fontSize}" text-anchor="middle" dominant-baseline="central">${val}</text>`;
+          numsHtml += `<text x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" fill="#FFFFFF" font-family="'DIN[T]','Saira', sans-serif" font-weight="500" font-size="${fontSize}" text-anchor="middle" dominant-baseline="central">${val}</text>`;
         }
         numsGroup.innerHTML = numsHtml;
 
