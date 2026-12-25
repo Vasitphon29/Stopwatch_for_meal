@@ -152,7 +152,6 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
-  
     }
     
     .thin-scrollbar::-webkit-scrollbar {
@@ -194,13 +193,13 @@
     </div>
   </div>
 
-  <!-- Font Selector Modal (8 Fonts: 7-Segment & 14-Segment) -->
+  <!-- Font Selector Modal (11 Fonts: 7-Segment & 14-Segment) -->
   <div id="font-modal-backdrop" class="hidden fixed inset-0 z-[130] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div id="font-modal-panel" class="w-full max-w-2xl max-h-[88dvh] bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-zinc-900 flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-semibold text-white">เลือกฟอนต์ดิจิตอล (8 แบบ)</h2>
+          <h2 class="text-base sm:text-lg font-semibold text-white">เลือกฟอนต์ดิจิตอล (11 แบบ)</h2>
           <p class="text-xs text-zinc-400 mt-0.5">ปรับขนาด ระยะห่าง และช่องเลขชั้นลิฟต์ให้อัตโนมัติตามแต่ละฟอนต์</p>
         </div>
         <button id="btn-close-font-modal" type="button" title="ปิดหน้าต่าง"
@@ -243,7 +242,7 @@
     <!-- Hardware / Font / Audio Utility Toggles -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <!-- Font Selector Button -->
-      <button id="btn-open-fonts" type="button" title="เปลี่ยนฟอนต์ตัวเลขดิจิตอล (8 ฟอนต์)"
+      <button id="btn-open-fonts" type="button" title="เปลี่ยนฟอนต์ตัวเลขดิจิตอล"
         class="px-2.5 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-emerald-500/50 text-xs text-emerald-300 flex items-center gap-1.5 transition active:scale-95">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="4 7 4 4 20 4 20 7"></polyline>
@@ -484,7 +483,7 @@
     </section>
 
     <!-- ==================== MODE 3: STOPWATCH (3 SUB-MODES) ==================== -->
-    <section id="view-mode-3" class="mode-view hidden w-full flex flex-col items-center space-y-4 sm:space-y-6">
+    <section id="view-mode-3" class="mode-view hidden w-full flex flex-col items-center space-y-4 sm:space-y-5">
       <!-- Sub-mode Tabs -->
       <div class="w-full max-w-2xl grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-zinc-950 border border-zinc-800/90">
         <button type="button" data-m3-sub="normal"
@@ -503,9 +502,9 @@
 
       <!-- Dynamic Guidance Card -->
       <div id="m3-status-card" class="w-full max-w-2xl px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 min-w-0">
           <span id="m3-status-dot" class="w-3 h-3 rounded-full bg-cyan-400 shrink-0"></span>
-          <div>
+          <div class="min-w-0">
             <div id="m3-status-title" class="text-sm sm:text-base font-medium text-white">จับเวลาทั่วไป</div>
             <div id="m3-status-desc" class="text-xs text-zinc-400">กดเริ่มเพื่อจับเวลา บันทึกอัตโนมัติแม้ปิดแอป</div>
           </div>
@@ -550,6 +549,33 @@
         </button>
       </div>
 
+      <!-- After-Meal Food Type Selector Panel (Sub-mode 3.3 ONLY, NOT inside Elevator/Analog overlays) -->
+      <div id="m3-food-selector-panel" class="hidden w-full max-w-2xl rounded-2xl bg-zinc-950 border border-zinc-800/90 p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <h3 class="text-xs sm:text-sm font-medium text-zinc-100">เลือกประเภทอาหารที่กินไป (คำนวณโซนสีอัตโนมัติ)</h3>
+          </div>
+          <span id="m3-food-selected-badge" class="px-2.5 py-0.5 rounded-lg text-[11px] bg-zinc-900 border border-zinc-800 text-zinc-300">
+            อาหารจานเดียว / มื้อปกติ
+          </span>
+        </div>
+
+        <!-- Locked Notice (Shown when aftermeal timer has started or paused with elapsedMs > 0) -->
+        <div id="m3-food-lock-notice" class="hidden px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/35 text-amber-300 text-xs flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>ล็อกประเภทอาหารแล้ว — กดรีเซ็ตเพื่อเปลี่ยนประเภทอาหาร</span>
+        </div>
+
+        <!-- Food Type Buttons Grid (Populated via JS) -->
+        <div id="m3-food-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- Buttons inserted dynamically -->
+        </div>
+      </div>
+
       <!-- Sub-mode Legends or Lap History -->
       <div id="m3-eating-legend" class="hidden w-full max-w-2xl grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-[11px]">
         <div class="p-2 rounded-xl bg-zinc-950 border border-red-500/30 text-red-400">0-10 นาที: เริ่มทาน ค่อยๆ เคี้ยว</div>
@@ -560,13 +586,9 @@
         <div class="p-2 rounded-xl bg-zinc-950 border border-violet-500/30 text-violet-400 col-span-2 sm:col-span-1">60+ นาที: ควรหยุดพัก</div>
       </div>
 
+      <!-- Dynamic After-Meal Legend (Updated automatically from selected Food Type) -->
       <div id="m3-aftermeal-legend" class="hidden w-full max-w-2xl grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-[11px]">
-        <div class="p-2 rounded-xl bg-zinc-950 border border-red-500/30 text-red-400">0-1 ชม.: ห้ามนอนราบ เดินเบาๆ</div>
-        <div class="p-2 rounded-xl bg-zinc-950 border border-orange-500/30 text-orange-400">1-2 ชม.: กำลังย่อยอาหาร</div>
-        <div class="p-2 rounded-xl bg-zinc-950 border border-yellow-500/30 text-yellow-400">2-3 ชม.: ย่อยใกล้เสร็จ</div>
-        <div class="p-2 rounded-xl bg-zinc-950 border border-emerald-500/30 text-emerald-400">3-4 ชม.: ออกกำลังกายได้ นอนได้ถ้าเป็นมื้อเบา</div>
-        <div class="p-2 rounded-xl bg-zinc-950 border border-sky-500/30 text-sky-400">4-8 ชม.: ดีที่สุดสำหรับการนอน ออกกำลังกาย</div>
-        <div class="p-2 rounded-xl bg-zinc-950 border border-violet-500/30 text-violet-400">8+ ชม.: ช่วงพักท้อง</div>
+        <!-- Populated dynamically via JS -->
       </div>
 
       <!-- Laps List -->
@@ -917,7 +939,7 @@
         </div>
       </div>
 
-      <!-- Horizontal Row of Ghost Up/Down Triangles + Active Emerald Up (Mode 3) / Cyan Down (Mode 4) -->
+      <!-- Horizontal Row of Ghost Up/Down Triangles + Active Emerald Up (Mode 3) / Red Down (Mode 4) -->
       <div class="flex flex-row items-center justify-center gap-8 sm:gap-14 shrink-0">
         <!-- Up Arrow Slot -->
         <div class="relative elevator-arrow-svg flex items-center justify-center">
@@ -1055,7 +1077,7 @@
       'use strict';
 
       // =========================================================================
-      // 0. 8 DIGITAL FONTS CATALOG (7-Segment & 14-Segment with Auto-Normalization)
+      // 0. 11 DIGITAL FONTS CATALOG (7-Segment & 14-Segment with Auto-Normalization)
       // =========================================================================
       const DIGITAL_FONTS = [
         {
@@ -1197,7 +1219,6 @@
           elevScale: 1.05,
           elevGap: '0.06em',
           heightElevator: '1.10em'
-
         },
         {
           id: 'quartz-ms',
@@ -1215,6 +1236,183 @@
         }
       ];
 
+      // =========================================================================
+      // 0.5 AFTER-MEAL FOOD TYPES CATALOG (8 Types: Easy -> Hardest to Digest)
+      // =========================================================================
+      const AFTERMEAL_FOOD_TYPES = [
+        {
+          id: 'liquid',
+          name: 'น้ำ / เครื่องดื่มใส',
+          shortName: 'น้ำ/เครื่องดื่มใส',
+          tag: 'ย่อยเร็วมาก',
+          desc: 'น้ำซุปใส น้ำผลไม้คั้น เครื่องดื่มไม่มีกาก',
+          dialMax: 8,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          // Thresholds in hours: [endS1, endS2, endS3, endS4, endS5]
+          thresholds: [0.25, 0.5, 1.0, 1.5, 3.0]
+        },
+        {
+          id: 'fruit_veg',
+          name: 'ผลไม้ / ผักต้ม',
+          shortName: 'ผลไม้/ผักต้ม',
+          tag: 'ย่อยง่าย',
+          desc: 'ผลไม้สด สลัดเบาๆ ผักนึ่ง หรือโยเกิร์ต',
+          dialMax: 12,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [0.5, 1.0, 1.5, 2.5, 4.5]
+        },
+        {
+          id: 'soft',
+          name: 'ข้าวต้ม / โจ๊ก / อาหารอ่อน',
+          shortName: 'ข้าวต้ม/อาหารอ่อน',
+          tag: 'ย่อยง่าย-ปานกลาง',
+          desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
+          dialMax: 12,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [0.75, 1.5, 2.0, 3.0, 5.5]
+        },
+        {
+          id: 'lean_protein',
+          name: 'ปลา / ไข่ / อกไก่',
+          shortName: 'ปลา/ไข่/อกไก่',
+          tag: 'โปรตีนย่อยง่าย',
+          desc: 'เนื้อปลา ไข่ต้ม อกไก่ย่าง/ต้ม ไขมันต่ำ',
+          dialMax: 16,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [1.0, 2.0, 3.0, 4.0, 6.5]
+        },
+        {
+          id: 'normal',
+          name: 'อาหารจานเดียว / มื้อปกติ',
+          shortName: 'มื้อปกติ (สมดุล)',
+          tag: 'สมดุล',
+          desc: 'ข้าว + เนื้อสัตว์ + ผัก ปริมาณพอเหมาะ',
+          dialMax: 20,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [1.0, 2.0, 3.0, 4.0, 8.0]
+        },
+        {
+          id: 'red_meat',
+          name: 'เนื้อแดง / หมู / บุฟเฟต์',
+          shortName: 'เนื้อแดง/บุฟเฟต์',
+          tag: 'ย่อยยาก',
+          desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
+          dialMax: 24,
+          dialMajorStep: 2,
+          dialMediumStep: 1,
+          dialMinorStep: 0.5,
+          thresholds: [1.5, 3.0, 4.5, 6.0, 10.0]
+        },
+        {
+          id: 'fried',
+          name: 'ของทอด / อาหารมันจัด',
+          shortName: 'ของทอด/มันจัด',
+          tag: 'ย่อยยากมาก',
+          desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
+          dialMax: 24,
+          dialMajorStep: 2,
+          dialMediumStep: 1,
+          dialMinorStep: 0.5,
+          thresholds: [2.0, 4.0, 5.5, 7.0, 12.0]
+        },
+        {
+          id: 'processed',
+          name: 'อาหารแปรรูป / ขนมหวานจัด',
+          shortName: 'อาหารแปรรูป',
+          tag: 'ย่อยยากที่สุด',
+          desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ เบเกอรี่ไขมันทรานส์',
+          dialMax: 24,
+          dialMajorStep: 2,
+          dialMediumStep: 1,
+          dialMinorStep: 0.5,
+          thresholds: [2.5, 4.5, 6.5, 8.5, 14.0]
+        }
+      ];
+
+      function formatHrLabel(hr) {
+        if (hr < 1) {
+          return `${Math.round(hr * 60)} น.`;
+        }
+        const whole = Math.floor(hr);
+        const remMins = Math.round((hr - whole) * 60);
+        if (remMins === 0) return `${whole} ชม.`;
+        return `${whole}.${remMins === 30 ? '5' : remMins} ชม.`;
+      }
+
+      function getAftermealFoodById(foodId) {
+        return AFTERMEAL_FOOD_TYPES.find(f => f.id === foodId) || AFTERMEAL_FOOD_TYPES[4]; // default 'normal'
+      }
+
+      function getAftermealStagesForFood(food) {
+        const [t1, t2, t3, t4, t5] = food.thresholds;
+        return [
+          {
+            from: 0, to: t1, color: '#EF4444', dotClass: 'bg-red-400',
+            borderClass: 'border-red-500/30', textClass: 'text-red-400',
+            rangeLabel: `0–${formatHrLabel(t1)}`,
+            title: `${formatHrLabel(0)}–${formatHrLabel(t1)}หลังทาน: ห้ามนอนราบ ป้องกันกรดไหลย้อน`,
+            desc: `(${food.shortName}) นั่งตัวตรงหรือเดินช้าๆ เบาๆ ช่วยย่อย ห้ามนอนราบ ห้ามอาบน้ำ และห้ามออกกำลังกายหนัก`,
+            pill: 'ห้ามนอนราบ',
+            shortDesc: 'ห้ามนอนราบ เดินเบาๆ'
+          },
+          {
+            from: t1, to: t2, color: '#FF9500', dotClass: 'bg-orange-400',
+            borderClass: 'border-orange-500/30', textClass: 'text-orange-400',
+            rangeLabel: `${formatHrLabel(t1)}–${formatHrLabel(t2)}`,
+            title: `${formatHrLabel(t1)}–${formatHrLabel(t2)}: กระเพาะกำลังย่อยอาหาร`,
+            desc: `(${food.shortName}) หลีกเลี่ยงการออกกำลังกายหนัก เลือดกำลังไปเลี้ยงระบบย่อย`,
+            pill: 'กำลังย่อย',
+            shortDesc: 'กำลังย่อยอาหาร'
+          },
+          {
+            from: t2, to: t3, color: '#F6FF00', dotClass: 'bg-yellow-500',
+            borderClass: 'border-yellow-500/30', textClass: 'text-yellow-400',
+            rangeLabel: `${formatHrLabel(t2)}–${formatHrLabel(t3)}`,
+            title: `${formatHrLabel(t2)}–${formatHrLabel(t3)}: อาหารย่อยไปแล้ว 60–80%`,
+            desc: `(${food.shortName}) ย่อยใกล้เสร็จ สามารถออกกำลังกายเบาๆ หรือพักผ่อนได้`,
+            pill: 'ย่อยใกล้เสร็จ',
+            shortDesc: 'ย่อยใกล้เสร็จ'
+          },
+          {
+            from: t3, to: t4, color: '#00E05A', dotClass: 'bg-emerald-500',
+            borderClass: 'border-emerald-500/40', textClass: 'text-emerald-400',
+            rangeLabel: `${formatHrLabel(t3)}–${formatHrLabel(t4)}`,
+            title: `${formatHrLabel(t3)}–${formatHrLabel(t4)}: อาหารย่อยใกล้สมบูรณ์แล้ว`,
+            desc: `(${food.shortName}) สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้อง`,
+            pill: 'ย่อยเสร็จแล้ว',
+            shortDesc: 'ออกกำลังกาย/นอนได้'
+          },
+          {
+            from: t4, to: t5, color: '#02E8DD', dotClass: 'bg-sky-500',
+            borderClass: 'border-sky-500/30', textClass: 'text-sky-400',
+            rangeLabel: `${formatHrLabel(t4)}–${formatHrLabel(t5)}`,
+            title: `${formatHrLabel(t4)}–${formatHrLabel(t5)}: อาหารย่อยสมบูรณ์แล้ว`,
+            desc: `(${food.shortName}) ดีที่สุดสำหรับการนอนหลับหรือออกกำลังกาย หรือพร้อมสำหรับมื้อถัดไป`,
+            pill: 'พร้อมมื้อถัดไป',
+            shortDesc: 'ดีที่สุดสำหรับนอน'
+          },
+          {
+            from: t5, to: Math.max(food.dialMax, t5 + 4), color: '#A78BFA', dotClass: 'bg-violet-400',
+            borderClass: 'border-violet-500/30', textClass: 'text-violet-400',
+            rangeLabel: `${formatHrLabel(t5)}+`,
+            title: `${formatHrLabel(t5)}+: กระเพาะว่าง เข้าสู่ช่วงพักระบบย่อย`,
+            desc: `(${food.shortName}) ช่วงพักท้อง และพร้อมสำหรับมื้อถัดไปหากอยู่ในช่วงเวลาที่เหมาะสม`,
+            pill: 'ช่วงพักท้อง',
+            shortDesc: 'ช่วงพักท้อง'
+          }
+        ];
+      }
+
       function getFontById(fontId) {
         return DIGITAL_FONTS.find(f => f.id === fontId) || DIGITAL_FONTS[0];
       }
@@ -1226,7 +1424,7 @@
         root.style.setProperty('--digital-scale', String(font.scale));
         root.style.setProperty('--digital-tracking', font.tracking);
         root.style.setProperty('--digital-line-height', String(font.lineHeight));
-        root.style.setProperty('--digital-weight',font.weightFonts);
+        root.style.setProperty('--digital-weight', font.weightFonts);
         root.style.setProperty('--elev-slot-width', font.elevSlotWidth);
         root.style.setProperty('--elev-height', font.heightElevator);
         root.style.setProperty('--elev-scale', String(font.elevScale));
@@ -1357,6 +1555,7 @@
         },
         mode3: {
           subMode: 'normal',
+          aftermealFoodType: 'normal',
           elevatorMode: {
             normal: false,
             eating: false,
@@ -1415,6 +1614,7 @@
             mode3: {
               ...defaultState.mode3,
               ...(parsed.mode3 || {}),
+              aftermealFoodType: parsed.mode3?.aftermealFoodType || 'normal',
               elevatorMode: {
                 ...defaultState.mode3.elevatorMode,
                 ...(parsed.mode3?.elevatorMode || {})
@@ -1806,19 +2006,18 @@
           };
         }
         if (type === 'aftermeal') {
+          const food = getAftermealFoodById(state.mode3.aftermealFoodType);
+          const stages = getAftermealStagesForFood(food);
           return {
-            max: 20,
-            majorStep: 1,
-            mediumStep: 0.5,
-            minorStep: 0.25,
-            segments: [
-              { from: 0, to: 1, color: '#EF4444' },
-              { from: 1, to: 2, color: '#FF9500' },
-              { from: 2, to: 3, color: '#F6FF00' },
-              { from: 3, to: 4, color: '#00E05A' },
-              { from: 4, to: 8, color: '#02E8DD' },
-              { from: 8, to: 20, color: '#A78BFA' }
-            ]
+            max: food.dialMax,
+            majorStep: food.dialMajorStep,
+            mediumStep: food.dialMediumStep,
+            minorStep: food.dialMinorStep,
+            segments: stages.map(s => ({
+              from: s.from,
+              to: Math.min(s.to, food.dialMax),
+              color: s.color
+            })).filter(s => s.from < food.dialMax)
           };
         }
         return {
@@ -1939,8 +2138,9 @@
           }
         } else if (activeAnalogDial === 'aftermeal') {
           const t = state.mode3.timers.aftermeal;
+          const food = getAftermealFoodById(state.mode3.aftermealFoodType);
           const hrs = getStopwatchElapsedMs('aftermeal', nowMs) / 3600000;
-          frac = Math.min(1, Math.max(0, hrs / 20));
+          frac = Math.min(1, Math.max(0, hrs / food.dialMax));
           toggleBtn.classList.remove('hidden');
           if (t.running) {
             toggleBtn.textContent = 'หยุดเวลา';
@@ -2166,6 +2366,114 @@
         return t.accumulatedMs + (t.running && t.startTs ? Math.max(0, nowMs - t.startTs) : 0);
       }
 
+      function isAftermealFoodLocked(nowMs = Date.now()) {
+        const t = state.mode3.timers.aftermeal;
+        if (!t) return false;
+        return Boolean(t.running) || getStopwatchElapsedMs('aftermeal', nowMs) > 0;
+      }
+
+      let lastRenderedFoodLock = null;
+      let lastRenderedFoodId = null;
+
+      function renderAftermealFoodSelector(force = false) {
+        const grid = document.getElementById('m3-food-grid');
+        const notice = document.getElementById('m3-food-lock-notice');
+        const badge = document.getElementById('m3-food-selected-badge');
+        if (!grid) return;
+
+        const locked = isAftermealFoodLocked();
+        const activeId = state.mode3.aftermealFoodType || 'normal';
+        const activeFood = getAftermealFoodById(activeId);
+
+        if (!force && lastRenderedFoodLock === locked && lastRenderedFoodId === activeId) {
+          return;
+        }
+        lastRenderedFoodLock = locked;
+        lastRenderedFoodId = activeId;
+
+        if (badge) {
+          badge.textContent = `${activeFood.shortName} • ${activeFood.tag}`;
+        }
+        if (notice) {
+          notice.classList.toggle('hidden', !locked);
+        }
+
+        grid.innerHTML = AFTERMEAL_FOOD_TYPES.map(food => {
+          const isSelected = food.id === activeId;
+          const isDisabled = locked;
+          return `
+            <button type="button" data-food-id="${food.id}" ${isDisabled ? 'disabled' : ''}
+              class="m3-food-btn w-full text-left p-2.5 sm:p-3 rounded-xl border transition flex items-start justify-between gap-2 ${
+                isSelected
+                  ? 'bg-emerald-500/10 border-emerald-500/70 text-white shadow-lg shadow-emerald-950/30'
+                  : (locked
+                      ? 'bg-black/60 border-zinc-900 text-zinc-600 opacity-40 cursor-not-allowed'
+                      : 'bg-black border-zinc-800 hover:border-zinc-600 text-zinc-300 active:scale-[0.98]')
+              } ${isSelected && locked ? 'cursor-not-allowed' : ''}">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs sm:text-sm font-medium ${isSelected ? 'text-emerald-300' : (locked ? 'text-zinc-500' : 'text-zinc-200')}">${food.name}</span>
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] border ${
+                    isSelected
+                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-500'
+                  }">${food.tag}</span>
+                </div>
+                <p class="text-[11px] mt-0.5 ${isSelected ? 'text-zinc-300' : 'text-zinc-500'} truncate">${food.desc}</p>
+              </div>
+              <div class="shrink-0 mt-0.5">
+                ${isSelected && locked
+                  ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300" title="ล็อกอยู่">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </span>`
+                  : (isSelected
+                      ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-black text-[10px] font-bold">✓</span>`
+                      : '')}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.m3-food-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (isAftermealFoodLocked()) {
+              showToast('ล็อกประเภทอาหารแล้ว กดรีเซ็ตเพื่อเปลี่ยน', 'bg-amber-400');
+              return;
+            }
+            unlockAudio();
+            const chosenId = btn.dataset.foodId;
+            state.mode3.aftermealFoodType = chosenId;
+            saveState();
+            const food = getAftermealFoodById(chosenId);
+            renderAftermealFoodSelector(true);
+            renderAftermealLegend();
+            updateMode3(Date.now());
+            if (activeAnalogDial === 'aftermeal') {
+              buildAnalogDialFace('aftermeal');
+              updateAnalogDial(Date.now());
+            }
+            playBeep('click');
+            showToast(`เลือกประเภทอาหาร: ${food.shortName} (${food.tag})`, 'bg-emerald-400');
+          });
+        });
+      }
+
+      function renderAftermealLegend() {
+        const legendEl = document.getElementById('m3-aftermeal-legend');
+        if (!legendEl) return;
+        const food = getAftermealFoodById(state.mode3.aftermealFoodType);
+        const stages = getAftermealStagesForFood(food);
+        legendEl.innerHTML = stages.map(s => `
+          <div class="p-2 rounded-xl bg-zinc-950 border ${s.borderClass} ${s.textClass}">
+            <div class="font-medium">${s.rangeLabel}</div>
+            <div class="opacity-90">${s.shortDesc}</div>
+          </div>
+        `).join('');
+      }
+
       const elevatorLastMilestone = {
         eatingMin: 0,
         eating10m: 0,
@@ -2175,11 +2483,12 @@
       let mode4LastFloor = null;
       let mode4FloorInitialized = false;
 
-       function getMode4FloorKey(displaySec) {
-         if (displaySec <= 0) return 'G';
-         if (displaySec <= 60) return '1';
+      function getMode4FloorKey(displaySec) {
+        if (displaySec <= 0) return 'G';
+        if (displaySec <= 60) return '1';
         return String(Math.min(9999, Math.ceil(displaySec / 60)));
-    }
+      }
+
       function syncMilestonesForSub(sub, elapsedMs) {
         const totalMins = Math.floor(elapsedMs / 60000);
         if (sub === 'eating') {
@@ -2215,10 +2524,6 @@
         return { thou: str[0], hund: str[1], tens: str[2], ones: str[3] };
       }
 
-      // Countdown Floor Digits for Mode 4:
-      // 00:00:00 (displaySec <= 0) => 'G'
-      // 00:00:01..00:01:00 (displaySec <= 60) => '1'
-      // > 60s => Math.ceil(displaySec / 60) (e.g. 00:04:25 -> 265s -> 5, 00:01:14 -> 74s -> 2)
       function getCountdownFloorDigits(displaySec) {
         if (displaySec <= 0) return { thou: '', hund: '', tens: '', ones: 'G' };
         if (displaySec <= 60) return { thou: '', hund: '', tens: '', ones: '1' };
@@ -2242,6 +2547,21 @@
         overlay.classList.toggle('hidden', !isOpen);
       }
 
+      function updateMode3ResetButton(isRunning) {
+        const resetBtn = document.getElementById('m3-btn-reset');
+        if (!resetBtn) return;
+        resetBtn.disabled = isRunning;
+        if (isRunning) {
+          resetBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          resetBtn.classList.remove('hover:bg-zinc-900', 'hover:text-red-400', 'active:scale-95');
+          resetBtn.title = 'ไม่สามารถรีเซ็ตได้ในระหว่างกำลังจับเวลา';
+        } else {
+          resetBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+          resetBtn.classList.add('hover:bg-zinc-900', 'hover:text-red-400', 'active:scale-95');
+          resetBtn.title = 'รีเซ็ตตัวจับเวลา';
+        }
+      }
+
       function updateMode3(nowMs) {
         const sub = state.mode3.subMode;
         const t = state.mode3.timers[sub];
@@ -2255,7 +2575,11 @@
 
         mainEl.textContent = formatHMSMS(elapsedMs);
 
+        // Lock Reset Button during active timing across ALL 3 sub-modes
+        updateMode3ResetButton(Boolean(t.running));
+
         const mins = elapsedMs / 60000;
+        const hrs = elapsedMs / 3600000;
 
         if (sub === 'normal') {
           mainEl.style.color = '#FFFFFF';
@@ -2302,43 +2626,23 @@
             pillEl.textContent = 'เกินเวลาแนะนำ';
           }
         } else if (sub === 'aftermeal') {
-          if (mins < 60) {
-            mainEl.style.color = '#EF4444';
-            dotEl.className = 'w-3 h-3 rounded-full bg-red-400 shrink-0';
-            titleEl.textContent = '0–1 ชั่วโมงหลังทาน: ห้ามนอนราบ ป้องกันกรดไหลย้อน';
-            descEl.textContent = 'นั่งตัวตรงหรือเดินช้าๆ เบาๆ 10–15 นาที ช่วยคุมระดับน้ำตาล ห้ามนอนราบ ห้ามอาบน้ำ และห้ามออกกำลังกายหนัก';
-            pillEl.textContent = 'ห้ามนอนราบ';
-          } else if (mins < 120) {
-            mainEl.style.color = '#FF9500';
-            dotEl.className = 'w-3 h-3 rounded-full bg-orange-400 shrink-0';
-            titleEl.textContent = '1 – 2 ชั่วโมง: กระเพาะกำลังย่อยอาหาร';
-            descEl.textContent = 'หลีกเลี่ยงการออกกำลังกายหนัก เลือดกำลังไปเลี้ยงระบบย่อย';
-            pillEl.textContent = 'กำลังย่อย';
-          } else if (mins < 180) {
-            mainEl.style.color = '#F6FF00';
-            dotEl.className = 'w-3 h-3 rounded-full bg-yellow-500 shrink-0';
-            titleEl.textContent = '2–3 ชั่วโมง: อาหารย่อยไปแล้ว 60-80 %';
-            descEl.textContent = 'สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้องถ้าเป็นมื้อเบา';
-            pillEl.textContent = 'ย่อยใกล้เสร็จแล้ว';
-          } else if (mins < 240) {
-            mainEl.style.color = '#00E05A';
-            dotEl.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
-            titleEl.textContent = '3–4 ชั่วโมง: อาหารย่อยใกล้สมบูรณ์แล้ว';
-            descEl.textContent = 'สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้องถ้าเป็นมื้อปกติ';
-            pillEl.textContent = 'ย่อยเสร็จแล้ว';
-          } else if (mins < 480) {
-            mainEl.style.color = '#02E8DD';
-            dotEl.className = 'w-3 h-3 rounded-full bg-sky-500 shrink-0';
-            titleEl.textContent = '4–8 ชั่วโมง: อาหารย่อยสมบูรณ์แล้ว';
-            descEl.textContent = 'ดีที่สุดสำหรับการนอนหรือออกกำลังกายช่วงนี้ หรือพร้อมสำหรับมื้อถัดไป';
-            pillEl.textContent = 'ย่อยเสร็จแล้ว พร้อมมื้อถัดไป';
-          } else {
-            mainEl.style.color = '#A78BFA';
-            dotEl.className = 'w-3 h-3 rounded-full bg-violet-400 shrink-0';
-            titleEl.textContent = '8+ ชั่วโมง: กระเพาะว่าง เข้าสู่ช่วงพักระบบย่อย';
-            descEl.textContent = 'ช่วงพักท้อง และ พร้อมสำหรับมื้อถัดไปหากอยู่ในช่วงเวลาที่เหมาะสม';
-            pillEl.textContent = 'ช่วงพักท้อง';
+          const food = getAftermealFoodById(state.mode3.aftermealFoodType);
+          const stages = getAftermealStagesForFood(food);
+          let activeStage = stages[stages.length - 1];
+          for (let i = 0; i < stages.length; i++) {
+            if (hrs < stages[i].to) {
+              activeStage = stages[i];
+              break;
+            }
           }
+          mainEl.style.color = activeStage.color;
+          dotEl.className = `w-3 h-3 rounded-full ${activeStage.dotClass} shrink-0`;
+          titleEl.textContent = activeStage.title;
+          descEl.textContent = activeStage.desc;
+          pillEl.textContent = activeStage.pill;
+
+          // Keep food selector lock state synced
+          renderAftermealFoodSelector(false);
         }
 
         const startBtn = document.getElementById('m3-btn-start');
@@ -2483,33 +2787,30 @@
         pctEl.textContent = `${pct.toFixed(1)}%`;
         elapsedLabel.textContent = `ผ่านไปแล้ว ${formatHMS(elapsed)} / ${formatHMS(total)}`;
 
-        let stageColor = '#22D3EE';
         if (remMs === 0 && total > 0 && !m4.running) {
-          stageColor = '#10B981';
           displayEl.style.color = '#10B981';
           pctEl.style.color = '#10B981';
         } else if (pct >= 80) {
-          stageColor = '#F59E0B';
           displayEl.style.color = '#F59E0B';
           pctEl.style.color = '#F59E0B';
         } else {
-          stageColor = '#22D3EE';
           displayEl.style.color = '#22D3EE';
           pctEl.style.color = '#34D399';
         }
-const currentFloorKey = getMode4FloorKey(displaySec);
 
-if (!mode4FloorInitialized) {
-  mode4LastFloor = currentFloorKey;
-  mode4FloorInitialized = true;
-} else if (m4.running && currentFloorKey !== mode4LastFloor) {
-  mode4LastFloor = currentFloorKey;
-  if (currentFloorKey === 'G') {
-    playBeep('elevator');
-  } else {
-    playBeep('elevator-change-floor');
-  }
-}
+        const currentFloorKey = getMode4FloorKey(displaySec);
+        if (!mode4FloorInitialized) {
+          mode4LastFloor = currentFloorKey;
+          mode4FloorInitialized = true;
+        } else if (m4.running && currentFloorKey !== mode4LastFloor) {
+          mode4LastFloor = currentFloorKey;
+          if (currentFloorKey === 'G') {
+            playBeep('elevator');
+          } else {
+            playBeep('elevator-change-floor');
+          }
+        }
+
         if (m4.running) {
           startBtn.textContent = 'หยุดชั่วคราว';
           startBtn.className = 'flex-1 min-w-[130px] py-3.5 px-6 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-medium text-sm sm:text-base transition active:scale-95';
@@ -2520,7 +2821,6 @@ if (!mode4FloorInitialized) {
           setupBox.classList.remove('opacity-50', 'pointer-events-none');
         }
 
-        // Sync shared Elevator Floor Overlay when Mode 4 is active
         if (state.activeMode === 4) {
           const thouEl = document.getElementById('m3-elevator-thou');
           const hundEl = document.getElementById('m3-elevator-hund');
@@ -2535,12 +2835,11 @@ if (!mode4FloorInitialized) {
           hundEl.textContent = digits.hund;
           tensEl.textContent = digits.tens;
           onesEl.textContent = digits.ones;
-          thouEl.style.color = "#ffffff";
-          hundEl.style.color = "#ffffff";
-          tensEl.style.color = "#ffffff";
-          onesEl.style.color = "#ffffff";
+          thouEl.style.color = '#ffffff';
+          hundEl.style.color = '#ffffff';
+          tensEl.style.color = '#ffffff';
+          onesEl.style.color = '#ffffff';
 
-          // Mode 4 is countdown (going DOWN) -> keep Up arrow off
           arrowUpEl.classList.remove('opacity-100');
           arrowUpEl.classList.add('opacity-0');
 
@@ -2974,9 +3273,15 @@ if (!mode4FloorInitialized) {
 
         document.getElementById('m3-eating-legend').classList.toggle('hidden', sub !== 'eating');
         document.getElementById('m3-aftermeal-legend').classList.toggle('hidden', sub !== 'aftermeal');
+        document.getElementById('m3-food-selector-panel').classList.toggle('hidden', sub !== 'aftermeal');
         document.getElementById('m3-btn-elevator').classList.remove('hidden');
         document.getElementById('m3-btn-analog').classList.toggle('hidden', sub === 'normal');
         document.getElementById('m3-audio-hint').classList.toggle('hidden', sub === 'normal');
+
+        if (sub === 'aftermeal') {
+          renderAftermealFoodSelector(true);
+          renderAftermealLegend();
+        }
         syncElevatorOverlayVisibility();
         renderMode3Laps();
         updateMode3(Date.now());
@@ -3043,6 +3348,7 @@ if (!mode4FloorInitialized) {
             t.running = false;
             syncMilestonesForSub(sub, t.accumulatedMs);
             saveState();
+            if (sub === 'aftermeal') renderAftermealFoodSelector(true);
             updateMode3(now);
             if (sub === 'normal' || sub === 'eating' || sub === 'aftermeal') {
               triggerElevatorAlert();
@@ -3056,6 +3362,7 @@ if (!mode4FloorInitialized) {
             syncMilestonesForSub(sub, currentElapsed);
             playBeep('click');
             saveState();
+            if (sub === 'aftermeal') renderAftermealFoodSelector(true);
             updateMode3(now);
           }
         }
@@ -3287,6 +3594,12 @@ if (!mode4FloorInitialized) {
         document.getElementById('m3-btn-reset').addEventListener('click', () => {
           unlockAudio();
           const sub = state.mode3.subMode;
+          const t = state.mode3.timers[sub];
+          // Guard: Never allow reset while actively running in any of the 3 sub-modes
+          if (t && t.running) {
+            showToast('กรุณาหยุดจับเวลาก่อนกดรีเซ็ต', 'bg-amber-400');
+            return;
+          }
           state.mode3.timers[sub] = { running: false, startTs: null, accumulatedMs: 0, laps: [] };
           if (sub === 'eating') {
             elevatorLastMilestone.eatingMin = 0;
@@ -3295,6 +3608,8 @@ if (!mode4FloorInitialized) {
           if (sub === 'aftermeal') {
             elevatorLastMilestone.aftermealMin = 0;
             elevatorLastMilestone.aftermeal1h = 0;
+            renderAftermealFoodSelector(true);
+            renderAftermealLegend();
           }
           if (sub === 'normal') {
             elevatorLastMilestone.aftermealMin = 0;
@@ -3303,7 +3618,7 @@ if (!mode4FloorInitialized) {
           saveState();
           renderMode3Laps();
           updateMode3(Date.now());
-          showToast('รีเซ็ตตัวจับเวลาแล้ว', 'bg-zinc-400');
+          showToast(sub === 'aftermeal' ? 'รีเซ็ตและปลดล็อกประเภทอาหารแล้ว' : 'รีเซ็ตตัวจับเวลาแล้ว', 'bg-zinc-400');
         });
 
         // Mode 4 Countdown Controls
