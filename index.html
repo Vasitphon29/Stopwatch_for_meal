@@ -2087,7 +2087,7 @@
       function getAnalogDialConfig(type) {
         if (type === 'eating') {
           return {
-            max: 120,
+            max: 90,
             majorStep: 10,
             mediumStep: 5,
             minorStep: 1,
@@ -2097,7 +2097,7 @@
               { from: 15, to: 20, color: '#F6FF00' },
               { from: 20, to: 30, color: '#00E05A' },
               { from: 30, to: 60, color: '#02E8DD' },
-              { from: 60, to: 120, color: '#A78BFA' }
+              { from: 60, to: 90, color: '#A78BFA' }
             ]
           };
         }
@@ -2107,13 +2107,13 @@
           const maxHours = 90;
           return {
             max: maxHours,
-            majorStep: 5,
-            mediumStep: 1,
-            minorStep: 0.5,
+            majorStep: 10,
+            mediumStep: 5,
+            minorStep: 1,
             segments: stages.map((s, idx) => ({
               from: s.from,
               to: idx === stages.length - 1 ? maxHours : Math.min(s.to, maxHours),
-              color: s.color
+              color: '#ffffff'
             })).filter(s => s.from < maxHours)
           };
         }
@@ -2197,7 +2197,7 @@
 
         let numsHtml = '';
         const majorCount = Math.round(cfg.max / cfg.majorStep);
-        const fontSize = type === 'submeals' ? 58 : (isAfterStyle ? 65 : (type === 'eating' ? 75 : 80));
+        const fontSize = type === 'submeals' ? 70 : (isAfterStyle ? 65 : (type === 'eating' ? 75 : 80));
         for (let i = 0; i <= majorCount; i++) {
           const val = Math.round(i * cfg.majorStep);
           const frac = val / cfg.max;
@@ -2240,7 +2240,7 @@
         if (activeAnalogDial === 'eating') {
           const t = state.mode3.timers.eating;
           const mins = getStopwatchElapsedMs('eating', nowMs) / 60000;
-          frac = Math.min(1, Math.max(0, mins / 120));
+          frac = Math.min(1, Math.max(0, mins / 90));
           toggleBtn.classList.remove('hidden');
           if (t.running) {
             toggleBtn.textContent = 'หยุดเวลา';
@@ -2256,7 +2256,7 @@
           const food = getAftermealFoodById(activeAnalogDial === 'submeals' ? t.foodType : state.mode3.aftermealFoodType);
           const hrs = getStopwatchElapsedMs(activeAnalogDial, nowMs) / 3600000;
           frac = activeAnalogDial === 'submeals'
-            ? Math.min(1, Math.max(0, hrs / 120))
+            ? Math.min(1, Math.max(0, hrs / 90))
             : Math.min(1, Math.max(0, hrs / food.dialMax));
           toggleBtn.classList.remove('hidden');
           if (t.running) {
