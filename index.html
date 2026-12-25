@@ -2104,12 +2104,12 @@
         if (type === 'submeals') {
           const food = getAftermealFoodById(getSelectedSubMeal().foodType);
           const stages = getAftermealStagesForFood(food);
-          const maxHours = 120;
+          const maxHours = 90;
           return {
             max: maxHours,
-            majorStep: 10,
-            mediumStep: 5,
-            minorStep: 1,
+            majorStep: 5,
+            mediumStep: 1,
+            minorStep: 0.5,
             segments: stages.map((s, idx) => ({
               from: s.from,
               to: idx === stages.length - 1 ? maxHours : Math.min(s.to, maxHours),
