@@ -7,13 +7,13 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+   
   <!-- Google Fonts: Prompt (Thai Word Clock & UI) + JetBrains Mono fallback + Saira (Analog Dial Numerals) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@200;300;400;500;600;700&family=Saira:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/d-din" rel="stylesheet">
-  <!-- 11 Digital 7-Segment & 14-Segment Font CDNs -->
+  <!-- 8 Digital 7-Segment & 14-Segment Font CDNs -->
   <link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/digital-7-mono" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/digital-7" rel="stylesheet" />
@@ -153,7 +153,7 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
+    
     .thin-scrollbar::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -504,6 +504,7 @@
         </button>
       </div>
 
+
       <!-- Dynamic Guidance Card -->
       <div id="m3-status-card" class="w-full max-w-2xl px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -518,14 +519,14 @@
         </span>
       </div>
 
-      <!-- Main Stopwatch Display -->
+      <!-- Main Stopwatch Display (Fixed max-w-4xl) -->
       <div class="w-full max-w-4xl py-6 sm:py-9 px-3 rounded-3xl bg-zinc-950/90 border border-zinc-900 flex flex-col items-center justify-center overflow-hidden">
         <div class="flex items-baseline justify-center flex-wrap">
           <span id="m3-time-main" class="font-digital-7 clock-hero-digital text-white transition-colors duration-300">00:00:00.00</span>
           <span id="m3-time-ms" class="font-digital-7 text-3xl sm:text-5xl text-zinc-400 ml-1 hidden">.00</span>
         </div>
         <p id="m3-audio-hint" class="hidden mt-3 text-[11px] text-zinc-500 text-center">
-          เสียงปี๊บทุก 1 นาที • เสียงลิฟต์ทุก 10 นาที (กินข้าว) / 1 ชม. (หลังกินข้าว & อาหารย่อย) • สำหรับ iPhone โปรดปิดสวิตช์เสียงเงียบด้านข้าง
+          เสียงปี๊บทุก 1 นาที • เสียงลิฟต์ทุก 10 นาที (กินข้าว) / 1 ชม. (หลังกินข้าว) • สำหรับ iPhone โปรดปิดสวิตช์เสียงเงียบด้านข้าง
         </p>
       </div>
 
@@ -552,7 +553,7 @@
           รีเซ็ต
         </button>
       </div>
-
+      
       <!-- 3.4 Sub-Meals Grid Selector (1-12 Meals) -->
       <div id="m3-submeals-grid-panel" class="hidden w-full max-w-4xl rounded-2xl bg-zinc-950 border border-zinc-800/90 p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -632,6 +633,8 @@
         </div>
       </div>
 
+      
+
       <!-- Sub-mode Legends or Lap History -->
       <div id="m3-eating-legend" class="hidden w-full max-w-2xl grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-[11px]">
         <div class="p-2 rounded-xl bg-zinc-950 border border-red-500/30 text-red-400">0-10 นาที: เริ่มทาน ค่อยๆ เคี้ยว</div>
@@ -642,8 +645,8 @@
         <div class="p-2 rounded-xl bg-zinc-950 border border-violet-500/30 text-violet-400 col-span-2 sm:col-span-1">60+ นาที: ควรหยุดพัก</div>
       </div>
 
-      <!-- Dynamic After-Meal Legend (6 Physiological Digestion Stages updated automatically from selected Food Type) -->
-      <div id="m3-aftermeal-legend" class="hidden w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-[11px]">
+      <!-- Dynamic After-Meal Legend (Updated automatically from selected Food Type) -->
+      <div id="m3-aftermeal-legend" class="hidden w-full max-w-2xl grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-[11px]">
         <!-- Populated dynamically via JS -->
       </div>
 
@@ -975,22 +978,22 @@
       <!-- Four Fixed-Width 7-Segment/14-Segment Digit Slots (Full-Width Centered) -->
       <div id="m3-elevator-floor-group" class="w-full max-w-[96vw] flex items-center justify-center mx-auto">
         <div class="relative elevator-digit-slot flex items-center justify-center font-digital-7">
-          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true"> </span>
+          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true">8</span>
           <span id="m3-elevator-thou" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300"></span>
         </div>
 
         <div class="relative elevator-digit-slot flex items-center justify-center font-digital-7">
-          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true"> </span>
+          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true">8</span>
           <span id="m3-elevator-hund" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300"></span>
         </div>
 
         <div class="relative elevator-digit-slot flex items-center justify-center font-digital-7">
-          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true"> </span>
+          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true">8</span>
           <span id="m3-elevator-tens" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300"></span>
         </div>
 
         <div class="relative elevator-digit-slot flex items-center justify-center font-digital-7">
-          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true"> </span>
+          <span class="elevator-ghost-digit select-none pointer-events-none" aria-hidden="true">8</span>
           <span id="m3-elevator-ones" class="absolute inset-0 flex items-center justify-center text-white transition-colors duration-300">G</span>
         </div>
       </div>
@@ -1133,45 +1136,204 @@
       'use strict';
 
       // =========================================================================
-      // 0.5 AFTER-MEAL FOOD TYPES CATALOG (8 Types: Full GI Transit Time)
-      // Covers esophagus/stomach -> small intestine -> colon -> rectum/anus
+      // 0. 11 DIGITAL FONTS CATALOG (7-Segment & 14-Segment with Auto-Normalization)
+      // =========================================================================
+      const DIGITAL_FONTS = [
+        {
+          id: 'alarm-clock',
+          name: 'Alarm Clock',
+          type: '7-Segment',
+          family: "'alarm clock', 'Digital-7 Mono', 'JetBrains Mono', monospace",
+          scale: 1.0,
+          weightFonts: 'normal',
+          tracking: '0.00em',
+          lineHeight: 0.7,
+          elevSlotWidth: '0.55em',
+          elevScale: 1.48,
+          elevGap: '0.00em',
+          heightElevator: '0.73em'
+        },
+        {
+          id: 'digital-7-mono',
+          name: 'Digital-7 Mono',
+          type: '7-Segment Mono',
+          family: "'Digital-7 Mono', 'JetBrains Mono', monospace",
+          scale: 1.08,
+          weightFonts: 'normal',
+          tracking: '0.04em',
+          lineHeight: 0.68,
+          elevSlotWidth: '0.45em',
+          elevScale: 1.65,
+          elevGap: '0.04em',
+          heightElevator: '0.65em'
+        },
+        {
+          id: 'Digit',
+          name: 'Digit',
+          type: '7-Segment',
+          family: "'Digit', 'Digital-7', 'Digital-7 Mono', monospace",
+          scale: 1.0,
+          weightFonts: 'normal',
+          tracking: '0.05em',
+          lineHeight: 0.78,
+          elevSlotWidth: '0.55em',
+          elevScale: 1.26,
+          elevGap: '-0.50em',
+          heightElevator: '0.90em'
+        },
+        {
+          id: 'DSEG7-Modern-Bold',
+          name: 'DSEG7-Modern Bold',
+          type: '7-Segment',
+          family: "'DSEG7-Modern', 'Seven Segment', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'bold',
+          tracking: '0.02em',
+          lineHeight: 1.02,
+          elevSlotWidth: '0.75em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'DSEG7-Modern-Normal',
+          name: 'DSEG7-Modern Normal',
+          type: '7-Segment',
+          family: "'DSEG7-Modern', 'Seven Segment', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'normal',
+          tracking: '0.02em',
+          lineHeight: 1.02,
+          elevSlotWidth: '0.75em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'Digital Numbers',
+          name: 'Digital-Numbers',
+          type: '7-Segment',
+          family: "'Digital Numbers', 'DS-Digital', 'Digital-7 Mono', monospace",
+          scale: 0.76,
+          weightFonts: 'normal',
+          tracking: '-0.02em',
+          lineHeight: 0.98,
+          elevSlotWidth: '0.73em',
+          elevScale: 0.98,
+          elevGap: '0.05em',
+          heightElevator: '1.15em'
+        },
+        {
+          id: 'DSEG7-Classic-Bold',
+          name: 'DSEG7-Classic Bold',
+          type: '7-Segment Classic',
+          family: "'DSEG7-Classic', 'LED Digital-7', 'Digital-7 Mono', monospace",
+          scale: 0.82,
+          weightFonts: 'bold',
+          tracking: '0.02em',
+          lineHeight: 1.05,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.08em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'DSEG7-Classic-Normal',
+          name: 'DSEG7-Classic Normal',
+          type: '7-Segment Classic Normal',
+          family: "'DSEG7-Classic', 'LED Digital-7', 'Digital-7 Mono', monospace",
+          scale: 0.82,
+          weightFonts: 'normal',
+          tracking: '0.02em',
+          lineHeight: 1.05,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.08em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'dseg14-classic-Bold',
+          name: 'DSEG14 Classic Bold',
+          type: '14-Segment',
+          family: "'DSEG14-Classic', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'bold',
+          tracking: '0.04em',
+          lineHeight: 1.08,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'dseg14-classic-Normal',
+          name: 'DSEG14 Classic Normal',
+          type: '14-Segment',
+          family: "'DSEG14-Classic', 'Digital-7 Mono', monospace",
+          scale: 0.75,
+          weightFonts: 'normal',
+          tracking: '0.04em',
+          lineHeight: 1.08,
+          elevSlotWidth: '0.78em',
+          elevScale: 1.05,
+          elevGap: '0.06em',
+          heightElevator: '1.10em'
+        },
+        {
+          id: 'quartz-ms',
+          name: 'Quartz MS',
+          type: '14-Segment Retro',
+          family: "'Quartz MS', 'Digital-7 Mono', monospace",
+          scale: 0.90,
+          weightFonts: 'normal',
+          tracking: '0.03em',
+          lineHeight: 1.08,
+          elevSlotWidth: '0.54em',
+          elevScale: 1.20,
+          elevGap: '0.00em',
+          heightElevator: '0.90em'
+        }
+      ];
+
+      // =========================================================================
+      // 0.5 AFTER-MEAL FOOD TYPES CATALOG (8 Types: Easy -> Hardest to Digest)
       // =========================================================================
       const AFTERMEAL_FOOD_TYPES = [
         {
           id: 'liquid',
           name: 'น้ำ / เครื่องดื่มใส',
           shortName: 'น้ำ/เครื่องดื่มใส',
-          tag: 'ผ่านเร็วมาก',
+          tag: 'ย่อยเร็วมาก',
           desc: 'น้ำซุปใส น้ำผลไม้คั้น เครื่องดื่มไม่มีกาก',
-          dialMax: 12,
+          dialMax: 10,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.25,
-          thresholds: [0.5, 1.0, 2.0, 4.0, 8.0]
+          thresholds: [0.25, 0.5, 1.0, 1.5, 3.0]
         },
         {
           id: 'fruit_veg',
           name: 'ผลไม้ / ผักต้ม',
           shortName: 'ผลไม้/ผักต้ม',
-          tag: 'ผ่านง่าย',
+          tag: 'ย่อยง่าย',
           desc: 'ผลไม้สด สลัดเบาๆ ผักนึ่ง หรือโยเกิร์ต',
-          dialMax: 24,
-          dialMajorStep: 2,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [1.0, 2.5, 5.0, 12.0, 18.0]
+          dialMax: 16,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [0.5, 1.0, 1.5, 2.5, 4.5]
         },
         {
           id: 'soft',
           name: 'ข้าวต้ม / โจ๊ก / อาหารอ่อน',
           shortName: 'ข้าวต้ม/อาหารอ่อน',
-          tag: 'ผ่านง่าย-ปานกลาง',
+          tag: 'ย่อยง่าย-ปานกลาง',
           desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
-          dialMax: 24,
-          dialMajorStep: 2,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [1.5, 3.0, 6.0, 14.0, 20.0]
+          dialMax: 16,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [0.75, 1.5, 2.0, 3.0, 5.5]
         },
         {
           id: 'lean_protein',
@@ -1179,11 +1341,11 @@
           shortName: 'ปลา/ไข่/อกไก่',
           tag: 'โปรตีนย่อยง่าย',
           desc: 'เนื้อปลา ไข่ต้ม อกไก่ย่าง/ต้ม ไขมันต่ำ',
-          dialMax: 36,
-          dialMajorStep: 3,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [2.0, 4.0, 8.0, 18.0, 26.0]
+          dialMax: 18,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [1.0, 2.0, 3.0, 4.0, 6.5]
         },
         {
           id: 'normal',
@@ -1191,47 +1353,47 @@
           shortName: 'มื้อปกติ (สมดุล)',
           tag: 'สมดุล',
           desc: 'ข้าว + เนื้อสัตว์ + ผัก ปริมาณพอเหมาะ',
-          dialMax: 36,
-          dialMajorStep: 3,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [2.0, 4.0, 8.0, 20.0, 28.0]
+          dialMax: 20,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [1.0, 2.0, 3.0, 4.0, 8.0]
         },
         {
           id: 'red_meat',
           name: 'เนื้อแดง / หมู / บุฟเฟต์',
           shortName: 'เนื้อแดง/บุฟเฟต์',
-          tag: 'ผ่านช้า',
+          tag: 'ย่อยยาก',
           desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
-          dialMax: 48,
-          dialMajorStep: 4,
-          dialMediumStep: 2,
-          dialMinorStep: 1,
-          thresholds: [3.0, 6.0, 12.0, 28.0, 40.0]
+          dialMax: 20,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [1.5, 3.0, 4.5, 6.0, 10.0]
         },
         {
           id: 'fried',
           name: 'ของทอด / อาหารมันจัด',
           shortName: 'ของทอด/มันจัด',
-          tag: 'ผ่านช้ามาก',
+          tag: 'ย่อยยากมาก',
           desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
-          dialMax: 54,
-          dialMajorStep: 3,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [3.5, 7.0, 14.0, 32.0, 44.0]
+          dialMax: 22,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.25,
+          thresholds: [2.0, 4.0, 5.5, 7.0, 12.0]
         },
         {
           id: 'processed',
           name: 'อาหารแปรรูป / ขนมหวานจัด',
           shortName: 'อาหารแปรรูป',
-          tag: 'ผ่านช้าที่สุด',
+          tag: 'ย่อยยากที่สุด',
           desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ เบเกอรี่ไขมันทรานส์',
-          dialMax: 80,
-          dialMajorStep: 5,
+          dialMax: 24,
+          dialMajorStep: 2,
           dialMediumStep: 1,
-          dialMinorStep: 1,
-          thresholds: [4.0, 8.0, 16.0, 36.0, 48.0]
+          dialMinorStep: 0.5,
+          thresholds: [2.5, 4.5, 6.5, 8.5, 14.0]
         }
       ];
 
@@ -1242,81 +1404,69 @@
         const whole = Math.floor(hr);
         const remMins = Math.round((hr - whole) * 60);
         if (remMins === 0) return `${whole} ชม.`;
-        if (remMins === 30) return `${whole}.5 ชม.`;
-        if (remMins === 15) return `${whole}.25 ชม.`;
-        if (remMins === 45) return `${whole}.75 ชม.`;
-        return `${whole}:${pad2(remMins)} ชม.`;
+        return `${whole}.${remMins === 30 ? '5' : remMins} ชม.`;
       }
 
       function getAftermealFoodById(foodId) {
         return AFTERMEAL_FOOD_TYPES.find(f => f.id === foodId) || AFTERMEAL_FOOD_TYPES[4];
       }
 
-      /**
-       * Generates 6 anatomical GI tract stages from esophagus/stomach all the way to rectum/anus.
-       * 1. Red    : หลอดอาหารและกระเพาะอาหารเริ่มต้น (Esophagus & Early Stomach)
-       * 2. Orange : กระเพาะอาหารย่อยหลัก (Main Stomach Digestion)
-       * 3. Yellow : เคลื่อนสู่ลำไส้เล็กส่วนต้น–กลาง (Small Intestine Transit)
-       * 4. Green  : ลำไส้เล็กดูดซึมและเข้าลำไส้ใหญ่ (Absorption & Entering Large Intestine)
-       * 5. Cyan   : เคลื่อนผ่านลำไส้ใหญ่ (Large Intestine / Colon Transit)
-       * 6. Violet : ถึงลำไส้ตรง / ทวารหนัก พร้อมขับถ่าย (Rectum / Anus & Ready for Elimination)
-       */
       function getAftermealStagesForFood(food) {
         const [t1, t2, t3, t4, t5] = food.thresholds;
         return [
           {
             from: 0, to: t1, color: '#EF4444', dotClass: 'bg-red-400',
-            borderClass: 'border-red-500/35', textClass: 'text-red-400',
+            borderClass: 'border-red-500/30', textClass: 'text-red-400',
             rangeLabel: `0–${formatHrLabel(t1)}`,
-            title: `หลอดอาหารและกระเพาะอาหารเริ่มต้น (${formatHrLabel(0)}–${formatHrLabel(t1)})`,
-            desc: `(${food.shortName}) อาหารผ่านหลอดอาหารลงสู่กระเพาะ กรดและเอนไซม์เริ่มทำงาน ห้ามนอนราบ ป้องกันกรดไหลย้อน`,
-            pill: 'หลอดอาหาร/กระเพาะเริ่ม',
-            shortDesc: 'ห้ามนอนราบ นั่งตัวตรง'
+            title: `${formatHrLabel(0)}–${formatHrLabel(t1)}หลังทาน: ห้ามนอนราบ ป้องกันกรดไหลย้อน`,
+            desc: `(${food.shortName}) นั่งตัวตรงหรือเดินช้าๆ เบาๆ ช่วยย่อย ห้ามนอนราบ ห้ามอาบน้ำ และห้ามออกกำลังกายหนัก`,
+            pill: 'ห้ามนอนราบ',
+            shortDesc: 'ห้ามนอนราบ เดินเบาๆ'
           },
           {
             from: t1, to: t2, color: '#FF9500', dotClass: 'bg-orange-400',
-            borderClass: 'border-orange-500/35', textClass: 'text-orange-400',
+            borderClass: 'border-orange-500/30', textClass: 'text-orange-400',
             rangeLabel: `${formatHrLabel(t1)}–${formatHrLabel(t2)}`,
-            title: `กระเพาะอาหารย่อยหลัก (${formatHrLabel(t1)}–${formatHrLabel(t2)})`,
-            desc: `(${food.shortName}) กระเพาะบีบตัวคลุกเคล้าและย่อยอาหารอย่างเข้มข้น หลีกเลี่ยงการออกกำลังกายหนัก`,
-            pill: 'กระเพาะย่อยหลัก',
-            shortDesc: 'ย่อยเข้มข้น เลี่ยงหนัก'
+            title: `${formatHrLabel(t1)}–${formatHrLabel(t2)}: กระเพาะกำลังย่อยอาหาร`,
+            desc: `(${food.shortName}) หลีกเลี่ยงการออกกำลังกายหนัก เลือดกำลังไปเลี้ยงระบบย่อย`,
+            pill: 'กำลังย่อย',
+            shortDesc: 'กำลังย่อยอาหาร'
           },
           {
-            from: t2, to: t3, color: '#F6FF00', dotClass: 'bg-yellow-400',
-            borderClass: 'border-yellow-500/35', textClass: 'text-yellow-300',
+            from: t2, to: t3, color: '#F6FF00', dotClass: 'bg-yellow-500',
+            borderClass: 'border-yellow-500/30', textClass: 'text-yellow-400',
             rangeLabel: `${formatHrLabel(t2)}–${formatHrLabel(t3)}`,
-            title: `เคลื่อนสู่ลำไส้เล็กส่วนต้น–กลาง (${formatHrLabel(t2)}–${formatHrLabel(t3)})`,
-            desc: `(${food.shortName}) อาหารทยอยออกจากกระเพาะเข้าสู่ลำไส้เล็กส่วนต้น–กลาง ทำกิจกรรมเบาๆ ได้`,
-            pill: 'ลำไส้เล็กต้น–กลาง',
-            shortDesc: 'เริ่มย่อย/ส่งต่อลำไส้เล็ก'
+            title: `${formatHrLabel(t2)}–${formatHrLabel(t3)}: อาหารย่อยไปแล้ว 60–80%`,
+            desc: `(${food.shortName}) ย่อยใกล้เสร็จ สามารถออกกำลังกายเบาๆ หรือพักผ่อนได้`,
+            pill: 'ย่อยใกล้เสร็จ',
+            shortDesc: 'ย่อยใกล้เสร็จ'
           },
           {
-            from: t3, to: t4, color: '#00E05A', dotClass: 'bg-emerald-400',
+            from: t3, to: t4, color: '#00E05A', dotClass: 'bg-emerald-500',
             borderClass: 'border-emerald-500/40', textClass: 'text-emerald-400',
             rangeLabel: `${formatHrLabel(t3)}–${formatHrLabel(t4)}`,
-            title: `ลำไส้เล็กดูดซึมและเข้าลำไส้ใหญ่ (${formatHrLabel(t3)}–${formatHrLabel(t4)})`,
-            desc: `(${food.shortName}) ลำไส้เล็กดูดซึมสารอาหารเต็มที่ และกากอาหารเริ่มเคลื่อนเข้าสู่ลำไส้ใหญ่ส่วนต้น`,
-            pill: 'ดูดซึม/เข้าลำไส้ใหญ่',
-            shortDesc: 'ดูดซึมสารอาหาร ออกกำลังกายได้'
+            title: `${formatHrLabel(t3)}–${formatHrLabel(t4)}: อาหารย่อยใกล้สมบูรณ์แล้ว`,
+            desc: `(${food.shortName}) สามารถออกกำลังกายหรือนอนหลับได้อย่างสบายท้อง`,
+            pill: 'ย่อยเสร็จแล้ว',
+            shortDesc: 'ออกกำลังกาย/นอนได้'
           },
           {
-            from: t4, to: t5, color: '#02E8DD', dotClass: 'bg-cyan-400',
-            borderClass: 'border-cyan-500/35', textClass: 'text-cyan-300',
+            from: t4, to: t5, color: '#02E8DD', dotClass: 'bg-sky-500',
+            borderClass: 'border-sky-500/30', textClass: 'text-sky-400',
             rangeLabel: `${formatHrLabel(t4)}–${formatHrLabel(t5)}`,
-            title: `เคลื่อนผ่านลำไส้ใหญ่ (${formatHrLabel(t4)}–${formatHrLabel(t5)})`,
-            desc: `(${food.shortName}) ลำไส้ใหญ่ดูดน้ำและเกลือแร่ แปรสภาพกากอาหารเป็นอุจจาระ เคลื่อนสู่ลำไส้ใหญ่ส่วนปลาย`,
-            pill: 'เคลื่อนผ่านลำไส้ใหญ่',
-            shortDesc: 'ดูดน้ำ สร้างกากอาหาร'
+            title: `${formatHrLabel(t4)}–${formatHrLabel(t5)}: อาหารย่อยสมบูรณ์แล้ว`,
+            desc: `(${food.shortName}) ดีที่สุดสำหรับการนอนหลับหรือออกกำลังกาย หรือพร้อมสำหรับมื้อถัดไป`,
+            pill: 'พร้อมมื้อถัดไป',
+            shortDesc: 'ดีที่สุดสำหรับนอน'
           },
           {
-            from: t5, to: Math.max(food.dialMax, t5 + 12), color: '#A78BFA', dotClass: 'bg-violet-400',
-            borderClass: 'border-violet-500/35', textClass: 'text-violet-400',
+            from: t5, to: Math.max(food.dialMax, t5 + 4), color: '#A78BFA', dotClass: 'bg-violet-400',
+            borderClass: 'border-violet-500/30', textClass: 'text-violet-400',
             rangeLabel: `${formatHrLabel(t5)}+`,
-            title: `ถึงลำไส้ตรง / ทวารหนัก พร้อมขับถ่าย (${formatHrLabel(t5)}+)`,
-            desc: `(${food.shortName}) กากอาหารเดินทางถึงลำไส้ตรงและทวารหนักแล้ว ร่างกายพร้อมขับถ่ายตามธรรมชาติ`,
-            pill: 'ลำไส้ตรง/ทวารหนัก',
-            shortDesc: 'ถึงปลายทาง พร้อมขับถ่าย'
+            title: `${formatHrLabel(t5)}+: กระเพาะว่าง เข้าสู่ช่วงพักระบบย่อย`,
+            desc: `(${food.shortName}) ช่วงพักท้อง และพร้อมสำหรับมื้อถัดไปหากอยู่ในช่วงเวลาที่เหมาะสม`,
+            pill: 'ช่วงพักท้อง',
+            shortDesc: 'ช่วงพักท้อง'
           }
         ];
       }
@@ -1341,163 +1491,6 @@
           laps: []
         }));
       }
-
-      const DIGITAL_FONTS = [
-        {
-          id: 'alarm-clock',
-          name: 'Alarm Clock',
-          type: '7-Segment',
-          family: "'alarm clock', 'Digital-7 Mono', 'JetBrains Mono', monospace",
-          scale: 1,
-          tracking: '0.03em',
-          lineHeight: 0.78,
-          weightFonts: '400',
-          elevSlotWidth: '0.57em',
-          heightElevator: '0.68em',
-          elevScale: 1.40,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'digital-7-mono',
-          name: 'Digital-7 Mono',
-          type: '7-Segment',
-          family: "'Digital-7 Mono', 'JetBrains Mono', monospace",
-          scale: 1.05,
-          tracking: '0.04em',
-          lineHeight: 0.78,
-          weightFonts: '400',
-          elevSlotWidth: '0.52em',
-          heightElevator: '0.68em',
-          elevScale: 1.5,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'digital-7',
-          name: 'Digital-7',
-          type: '7-Segment',
-          family: "'Digital-7', 'JetBrains Mono', monospace",
-          scale: 1.05,
-          tracking: '0.04em',
-          lineHeight: 0.78,
-          weightFonts: '400',
-          elevSlotWidth: '0.52em',
-          heightElevator: '0.68em',
-          elevScale: 1.50,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'seven-segment',
-          name: 'Seven Segment',
-          type: '7-Segment',
-          family: "'Seven Segment', 'JetBrains Mono', monospace",
-          scale: 1,
-          tracking: '0.04em',
-          lineHeight: 0.85,
-          weightFonts: '400',
-          elevSlotWidth: '0.55em',
-          heightElevator: '0.9em',
-          elevScale: 1.3,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'ds-digital',
-          name: 'DS-Digital',
-          type: '7-Segment',
-          family: "'DS-Digital', 'JetBrains Mono', monospace",
-          scale: 1.05,
-          tracking: '0.04em',
-          lineHeight: 0.78,
-          weightFonts: '400',
-          elevSlotWidth: '0.54em',
-          heightElevator: '0.68em',
-          elevScale: 1.5,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'led-digital-7',
-          name: 'LED Digital-7',
-          type: 'LED Dot/Seg',
-          family: "'LED Digital-7', 'JetBrains Mono', monospace",
-          scale: 0.78,
-          tracking: '0.04em',
-          lineHeight: 0.8,
-          weightFonts: '400',
-          elevSlotWidth: '0.58em',
-          heightElevator: '0.78em',
-          elevScale: 1.27,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'quartz-ms',
-          name: 'Quartz MS',
-          type: '14-Segment',
-          family: "'Quartz MS', 'JetBrains Mono', monospace",
-          scale: 0.9,
-          tracking: '0.03em',
-          lineHeight: 0.85,
-          weightFonts: '400',
-          elevSlotWidth: '0.62em',
-          heightElevator: '0.9em',
-          elevScale: 1.1,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'digit',
-          name: 'Digit',
-          type: '7-Segment',
-          family: "'Digit', 'JetBrains Mono', monospace",
-          scale: 0.95,
-          tracking: '0.03em',
-          lineHeight: 0.82,
-          weightFonts: '400',
-          elevSlotWidth: '0.58em',
-          heightElevator: '0.88em',
-          elevScale: 1.15,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'dseg',
-          name: 'DSEG7 Classic',
-          type: '7-Segment',
-          family: "'DSEG7-Classic', 'JetBrains Mono', monospace",
-          scale: 0.82,
-          tracking: '0.04em',
-          lineHeight: 0.95,
-          weightFonts: '400',
-          elevSlotWidth: '0.72em',
-          heightElevator: '0.98em',
-          elevScale: 1.06,
-          elevGap: '0.05em'
-        },
-        {
-          id: 'digital-numbers',
-          name: 'Digital Numbers',
-          type: '7-Segment',
-          family: "'Digital Numbers', 'JetBrains Mono', monospace",
-          scale: 0.68,
-          tracking: '0.03em',
-          lineHeight: 0.9,
-          weightFonts: '400',
-          elevSlotWidth: '0.76em',
-          heightElevator: '0.95em',
-          elevScale: 0.98,
-          elevGap: '0.04em'
-        },
-        {
-          id: 'dint',
-          name: 'DIN[T]',
-          type: 'Geometric',
-          family: "'DIN[T]', 'D-DIN', 'Saira', 'JetBrains Mono', monospace",
-          scale: 0.95,
-          tracking: '0.02em',
-          lineHeight: 0.85,
-          weightFonts: '500',
-          elevSlotWidth: '0.56em',
-          heightElevator: '0.78em',
-          elevScale: 1.40,
-          elevGap: '0.03em'
-        }
-      ];
 
       function getFontById(fontId) {
         return DIGITAL_FONTS.find(f => f.id === fontId) || DIGITAL_FONTS[0];
@@ -2108,21 +2101,33 @@
             ]
           };
         }
-        // Use the food's calibrated dialMax & 6 digestion zones for BOTH aftermeal (3.3) and submeals (3.4)
-        if (type === 'aftermeal' || type === 'submeals') {
-          const foodId = type === 'submeals'
-            ? (getSelectedSubMeal().foodType || 'normal')
-            : (state.mode3.aftermealFoodType || 'normal');
-          const food = getAftermealFoodById(foodId);
+        if (type === 'submeals') {
+          const food = getAftermealFoodById(getSelectedSubMeal().foodType);
+          const stages = getAftermealStagesForFood(food);
+          const maxHours = 90;
+          return {
+            max: maxHours,
+            majorStep: 10,
+            mediumStep: 5,
+            minorStep: 1,
+            segments: stages.map((s, idx) => ({
+              from: s.from,
+              to: idx === stages.length - 1 ? maxHours : Math.min(s.to, maxHours),
+              color: s.color
+            })).filter(s => s.from < maxHours)
+          };
+        }
+        if (type === 'aftermeal') {
+          const food = getAftermealFoodById(state.mode3.aftermealFoodType);
           const stages = getAftermealStagesForFood(food);
           return {
             max: food.dialMax,
             majorStep: food.dialMajorStep,
             mediumStep: food.dialMediumStep,
             minorStep: food.dialMinorStep,
-            segments: stages.map((s, idx) => ({
+            segments: stages.map(s => ({
               from: s.from,
-              to: idx === stages.length - 1 ? food.dialMax : Math.min(s.to, food.dialMax),
+              to: Math.min(s.to, food.dialMax),
               color: s.color
             })).filter(s => s.from < food.dialMax)
           };
@@ -2162,9 +2167,8 @@
         const majorLen = 50;
         const mediumLen = 20;
         const minorLen = 11;
-        const isAfterStyle = (type === 'aftermeal' || type === 'submeals');
-        const majorCount = Math.round(cfg.max / cfg.majorStep);
-        const numR = isAfterStyle ? 370 : (type === 'eating' ? 355 : 350);
+        const isAfterStyle = (type === 'aftermeal');
+        const numR = type === 'submeals' ? 355 : (isAfterStyle ? 370 : (type === 'eating' ? 355 : 350));
 
         const arcsGroup = document.getElementById('analog-dial-arcs');
         const ticksGroup = document.getElementById('analog-dial-ticks');
@@ -2192,7 +2196,8 @@
         ticksGroup.innerHTML = ticksHtml;
 
         let numsHtml = '';
-        const fontSize = isAfterStyle ? (majorCount >= 11 ? 60 : 72) : (type === 'eating' ? 75 : 80);
+        const majorCount = Math.round(cfg.max / cfg.majorStep);
+        const fontSize = type === 'submeals' ? 70 : (isAfterStyle ? 65 : (type === 'eating' ? 75 : 80));
         for (let i = 0; i <= majorCount; i++) {
           const val = Math.round(i * cfg.majorStep);
           const frac = val / cfg.max;
@@ -2250,7 +2255,9 @@
             : state.mode3.timers.aftermeal;
           const food = getAftermealFoodById(activeAnalogDial === 'submeals' ? t.foodType : state.mode3.aftermealFoodType);
           const hrs = getStopwatchElapsedMs(activeAnalogDial, nowMs) / 3600000;
-          frac = Math.min(1, Math.max(0, hrs / food.dialMax));
+          frac = activeAnalogDial === 'submeals'
+            ? Math.min(1, Math.max(0, hrs / 90))
+            : Math.min(1, Math.max(0, hrs / food.dialMax));
           toggleBtn.classList.remove('hidden');
           if (t.running) {
             toggleBtn.textContent = 'หยุดเวลา';
@@ -2603,7 +2610,7 @@
               }">
               <div class="flex items-center justify-between gap-1.5">
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="w-2 h-2 rounded-full shrink-0 ${locked ? stage.dotClass : 'bg-zinc-700'}" data-submeal-dot="${idx}"></span>
+                  <span class="w-2 h-2 rounded-full shrink-0 ${locked ? stage.dotClass : 'bg-zinc-700'}"></span>
                   <span class="text-xs font-semibold ${isSelected ? 'text-amber-300' : 'text-zinc-200'}">มื้อที่ ${meal.mealNumber}</span>
                 </div>
                 ${locked
@@ -2614,7 +2621,7 @@
                 ${locked ? (meal.foodName || food.shortName) : 'ว่าง — บันทึกจาก 3.3 หรือเพิ่มเอง'}
               </div>
               <div class="flex items-center justify-between gap-1 text-[10px]">
-                <span class="truncate ${locked ? 'text-zinc-400' : 'text-zinc-700'}" data-submeal-pill="${idx}">${locked ? `${food.shortName} • ${stage.pill}` : 'ยังไม่เริ่ม'}</span>
+                <span class="truncate ${locked ? 'text-zinc-400' : 'text-zinc-700'}">${locked ? food.shortName : 'ยังไม่เริ่ม'}</span>
                 ${locked ? `<span class="shrink-0 ${meal.running ? 'text-emerald-400' : 'text-amber-400'}">${meal.running ? 'กำลังจับเวลา' : 'หยุดชั่วคราว'}</span>` : ''}
               </div>
             </button>
@@ -2636,10 +2643,6 @@
             renderAftermealLegend();
             renderMode3Laps();
             updateMode3(Date.now());
-            if (activeAnalogDial === 'submeals') {
-              buildAnalogDialFace('submeals');
-              updateAnalogDial(Date.now());
-            }
             playBeep('click');
           });
         });
@@ -2654,12 +2657,6 @@
           const stage = getStageForHours(food, elapsed / 3600000);
           el.textContent = formatHMS(elapsed);
           el.style.color = stage.color;
-
-          const dotEl = document.querySelector(`[data-submeal-dot="${idx}"]`);
-          if (dotEl) dotEl.className = `w-2 h-2 rounded-full shrink-0 ${stage.dotClass}`;
-
-          const pillEl = document.querySelector(`[data-submeal-pill="${idx}"]`);
-          if (pillEl) pillEl.textContent = `${food.shortName} • ${stage.pill}`;
         });
       }
 
@@ -2783,12 +2780,8 @@
         const stages = getAftermealStagesForFood(food);
         legendEl.innerHTML = stages.map(s => `
           <div class="p-2 rounded-xl bg-zinc-950 border ${s.borderClass} ${s.textClass}">
-            <div class="font-semibold flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full ${s.dotClass} shrink-0"></span>
-              <span>${s.rangeLabel}</span>
-            </div>
-            <div class="font-medium mt-0.5 text-[11px]">${s.pill}</div>
-            <div class="opacity-80 text-[10px] mt-0.5">${s.shortDesc}</div>
+            <div class="font-medium">${s.rangeLabel}</div>
+            <div class="opacity-90">${s.shortDesc}</div>
           </div>
         `).join('');
       }
@@ -4242,32 +4235,50 @@
           renderCalcHistory();
           showToast('ล้างประวัติการคำนวณแล้ว', 'bg-zinc-400');
         });
+
+        // Keyboard Support for Calculator (only when Mode 8 is active)
+        document.addEventListener('keydown', (e) => {
+          if (state.activeMode !== 8) return;
+          if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+          if (/^[0-9]$/.test(e.key)) {
+            calcInputDigit(e.key);
+          } else if (e.key === '.') {
+            calcInputDecimal();
+          } else if (['+', '-', '*', '/'].includes(e.key)) {
+            e.preventDefault();
+            calcHandleOperator(e.key);
+          } else if (e.key === 'Enter' || e.key === '=') {
+            e.preventDefault();
+            calcEvaluate();
+          } else if (e.key === 'Backspace') {
+            calcBackspace();
+          } else if (e.key === 'Escape') {
+            calcClear();
+          } else if (e.key === '%') {
+            calcPercent();
+          }
+        });
       }
 
       // =========================================================================
-      // 15. MAIN TICK LOOP & INITIALIZATION
+      // 15. HIGH-PRECISION TICK LOOP (Efficient 33ms / ~30fps update)
       // =========================================================================
       function tickAll() {
         const now = new Date();
         const nowMs = now.getTime();
 
-        if (state.activeMode === 1) updateMode1(now);
-        else if (state.activeMode === 2) updateMode2(now);
-        else if (state.activeMode === 3) updateMode3(nowMs);
-        else if (state.activeMode === 4) updateMode4(nowMs);
-        else if (state.activeMode === 5) updateMode5(nowMs);
-        else if (state.activeMode === 6) updateMode6(now);
+        if (state.mode4.running && state.mode4.endTs && nowMs >= state.mode4.endTs) {
+          updateMode4(nowMs);
+        }
 
-        if (state.activeMode !== 4 && state.mode4.running && state.mode4.endTs) {
-          if (nowMs >= state.mode4.endTs && !state.mode4.alarmFired) {
-            state.mode4.running = false;
-            state.mode4.remainingMs = 0;
-            state.mode4.endTs = null;
-            state.mode4.alarmFired = true;
-            saveState();
-            triggerElevatorAlert();
-            showToast('หมดเวลานับถอยหลัง (โหมด 4) แล้ว!', 'bg-emerald-400');
-          }
+        switch (state.activeMode) {
+          case 1: updateMode1(now); break;
+          case 2: updateMode2(now); break;
+          case 3: updateMode3(nowMs); break;
+          case 4: updateMode4(nowMs); break;
+          case 5: updateMode5(nowMs); break;
+          case 6: updateMode6(now); break;
         }
 
         if (activeAnalogDial) {
@@ -4275,30 +4286,22 @@
         }
       }
 
-      function init() {
-        applyDigitalFont(state.selectedFont || 'alarm-clock', false);
-        bindEvents();
+      // Initialize Font, UI & sync milestones on Load
+      applyDigitalFont(state.selectedFont || 'alarm-clock', false);
+      bindEvents();
+      syncMilestonesForSub('eating', getStopwatchElapsedMs('eating', Date.now()));
+      syncMilestonesForSub('aftermeal', getStopwatchElapsedMs('aftermeal', Date.now()));
+      switchMode2Sub(state.mode2.subMode);
+      switchMode3Sub(state.mode3.subMode);
+      renderMode5Tabs();
+      syncMode5ConfigInputs();
+      syncMode7CounterUI();
+      updateCalcDisplay();
+      renderCalcHistory();
+      switchMainMode(state.activeMode);
 
-        const initNow = Date.now();
-        syncMilestonesForSub('eating', getStopwatchElapsedMs('eating', initNow));
-        syncMilestonesForSub('aftermeal', getStopwatchElapsedMs('aftermeal', initNow));
-
-        switchMode2Sub(state.mode2.subMode);
-        switchMode3Sub(state.mode3.subMode);
-        renderAftermealFoodSelector(true);
-        renderAftermealLegend();
-        renderSubMealsGrid(initNow);
-        renderMode5Tabs();
-        syncMode5ConfigInputs();
-        syncMode7CounterUI();
-        updateCalcDisplay();
-        renderCalcHistory();
-        switchMainMode(state.activeMode);
-
-        setInterval(tickAll, 50);
-      }
-
-      init();
+      // Run smooth 33ms (~30fps) timer loop
+      setInterval(tickAll, 33);
     })();
   </script>
 </body>
