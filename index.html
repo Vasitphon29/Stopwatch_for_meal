@@ -1305,10 +1305,10 @@
           shortName: 'น้ำ/เครื่องดื่มใส',
           tag: 'ย่อยเร็วมาก',
           desc: 'น้ำซุปใส น้ำผลไม้คั้น เครื่องดื่มไม่มีกาก',
-          dialMax: 10,
+          dialMax: 16,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
-          dialMinorStep: 0.25,
+          dialMinorStep: 0.1,
           thresholds: [0.25, 0.5, 1.0, 1.5, 3.0]
         },
         {
@@ -1329,7 +1329,7 @@
           shortName: 'ข้าวต้ม/อาหารอ่อน',
           tag: 'ย่อยง่าย-ปานกลาง',
           desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
-          dialMax: 16,
+          dialMax: 18,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.25,
@@ -1353,7 +1353,7 @@
           shortName: 'มื้อปกติ (สมดุล)',
           tag: 'สมดุล',
           desc: 'ข้าว + เนื้อสัตว์ + ผัก ปริมาณพอเหมาะ',
-          dialMax: 20,
+          dialMax: 18,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.25,
@@ -1365,11 +1365,11 @@
           shortName: 'เนื้อแดง/บุฟเฟต์',
           tag: 'ย่อยยาก',
           desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
-          dialMax: 20,
+          dialMax: 18,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.25,
-          thresholds: [1.5, 3.0, 4.5, 6.0, 10.0]
+          thresholds: [1.5, 3.0, 4.0, 5.0, 10.0]
         },
         {
           id: 'fried',
@@ -1377,11 +1377,11 @@
           shortName: 'ของทอด/มันจัด',
           tag: 'ย่อยยากมาก',
           desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
-          dialMax: 22,
+          dialMax: 20,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.25,
-          thresholds: [2.0, 4.0, 5.5, 7.0, 12.0]
+          thresholds: [2.0, 4.0, 5.0, 6.0, 12.0]
         },
         {
           id: 'processed',
@@ -1389,11 +1389,11 @@
           shortName: 'อาหารแปรรูป',
           tag: 'ย่อยยากที่สุด',
           desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ เบเกอรี่ไขมันทรานส์',
-          dialMax: 24,
-          dialMajorStep: 2,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [2.5, 4.5, 6.5, 8.5, 14.0]
+          dialMax: 21,
+          dialMajorStep: 1,
+          dialMediumStep: 0.5,
+          dialMinorStep: 0.1,
+          thresholds: [2.0, 4.0, 6.0, 7.0, 14.0]
         }
       ];
 
