@@ -1187,12 +1187,31 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.1,
     stomachThresholds: [0.5, 0.75, 1.0, 1.5, 3.0],
-    // ตลอดทางเดินอาหาร: 45นาที, 1.5ชม., 4ชม., 6ชม., 24ชม.
+    // ตลอดทางเดินอาหาร: 45นาที, 1.5ชม., 3ชม., 6ชม., 24ชม.
     dialMax: 36,
     dialMajorStep: 4,
     dialMediumStep: 2,
     dialMinorStep: 0.5,
-    thresholds: [0.75, 1.5, 4.0, 6.0, 24.0]
+    thresholds: [0.75, 1.5, 3.0, 6.0, 24.0]
+  },{
+    id: 'dessert',
+    name: 'ขนมหวาน',
+    shortName: 'ขนมหวาน',
+    tag: 'น้ำตาล/แป้งขัดขาว',
+    desc: 'น้ำหวาน เค้ก เบเกอรี่ (ไขมันอาจมีปานกลาง-สูง)',
+    // หมายเหตุ: หากเป็นเบเกอรี่ไขมันทรานส์จะออกจากกระเพาะช้ากว่าน้ำหวานล้วน
+    // ปรับค่าให้สอดคล้องกับตาราง 6 สี (กระเพาะ: 30นาที, 1ชม., 1.5ชม., 2ชม., 4ชม.)
+    stomachDialMax: 18,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [0.5, 1.0, 1.5, 2.0, 4.0],
+    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 3ชม., 5ชม., 35ชม.
+    dialMax: 48,
+    dialMajorStep: 4,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [1.0, 2.0, 3.0, 5.0, 35.0]
   },
   {
     id: 'lean_protein',
@@ -1213,26 +1232,7 @@
     dialMinorStep: 0.5,
     thresholds: [1.0, 2.0, 4.0, 7.0, 30.0]
   },
-  {
-    id: 'dessert',
-    name: 'ขนมหวานจัด',
-    shortName: 'ขนมหวาน',
-    tag: 'น้ำตาล/แป้งขัดขาว',
-    desc: 'น้ำหวาน เค้ก เบเกอรี่ (ไขมันปานกลาง-สูง)',
-    // หมายเหตุ: หากเป็นเบเกอรี่ไขมันทรานส์จะออกจากกระเพาะช้ากว่าน้ำหวานล้วน
-    // ปรับค่าให้สอดคล้องกับตาราง 6 สี (กระเพาะ: 30นาที, 1ชม., 2ชม., 3ชม., 5ชม.)
-    stomachDialMax: 18,
-    stomachDialMajorStep: 1,
-    stomachDialMediumStep: 0.5,
-    stomachDialMinorStep: 0.1,
-    stomachThresholds: [0.5, 1.0, 2.0, 3.0, 5.0],
-    // ตลอดทางเดินอาหาร: 30นาที, 1ชม., 3ชม., 5ชม., 35ชม.
-    dialMax: 48,
-    dialMajorStep: 4,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [0.5, 1.0, 3.0, 5.0, 35.0]
-  },
+  
   {
     id: 'normal',
     name: 'อาหารจานเดียว / มื้อปกติ',
@@ -1252,17 +1252,18 @@
     dialMinorStep: 0.5,
     thresholds: [1.5, 3.0, 6.0, 10.0, 36.0]
   },{
-    id: 'processed',
-    name: 'อาหารแปรรูป',
-    shortName: 'อาหารแปรรูป',
+    id: 'red_meat',
+    name: 'เนื้อแดง / หมู / บุฟเฟต์',
+    shortName: 'เนื้อแดง/บุฟเฟต์',
     tag: 'ผ่านช้า',
-    desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ ไขมันทรานส์',
-    // กระเพาะ: 1ชม., 2ชม., 4ชม., 5ชม., 7.0ชม.
+    desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
+    
+    // กระเพาะ: 1.5ชม., 3ชม., 4ชม., 5ชม., 7.0ชม.
     stomachDialMax: 20,
     stomachDialMajorStep: 1,
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.25,
-    stomachThresholds: [1.0, 2.0, 4.0, 5.0, 7.0],
+    stomachThresholds: [1.5, 3.0, 4.0, 5.0, 7.0],
     // ตลอดทางเดินอาหาร: 2ชม., 4ชม., 8ชม., 11ชม., 42ชม.
     dialMax: 72,
     dialMajorStep: 6,
@@ -1271,23 +1272,23 @@
     thresholds: [2.0, 4.0, 8.0, 11.0, 42.0]
   },
   {
-    id: 'red_meat',
-    name: 'เนื้อแดง / หมู / บุฟเฟต์',
-    shortName: 'เนื้อแดง/บุฟเฟต์',
+    id: 'processed',
+    name: 'อาหารแปรรูป',
+    shortName: 'อาหารแปรรูป',
     tag: 'ผ่านช้ามาก',
-    desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
+    desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ ไขมันทรานส์',
     // กระเพาะ: 2ชม., 4ชม., 5ชม., 6ชม., 8ชม.
     stomachDialMax: 20,
     stomachDialMajorStep: 1,
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.25,
     stomachThresholds: [2.0, 4.0, 5.0, 6.0, 8.0],
-    // ตลอดทางเดินอาหาร: 3ชม., 6ชม., 10ชม., 12ชม., 48ชม.
+    // ตลอดทางเดินอาหาร: 3ชม., 5ชม., 10ชม., 12ชม., 48ชม.
     dialMax: 66,
     dialMajorStep: 6,
     dialMediumStep: 2,
     dialMinorStep: 0.5,
-    thresholds: [3.0, 6.0, 10.0, 12.0, 48.0]
+    thresholds: [3.0, 5.0, 10.0, 12.0, 48.0]
   },
   
   {
@@ -1302,12 +1303,12 @@
     stomachDialMediumStep: 1,
     stomachDialMinorStep: 0.25,
     stomachThresholds: [2.0, 4.0, 6.0, 8.0, 10.0],
-    // ตลอดทางเดินอาหาร: 4ชม., 8ชม., 12ชม., 16ชม., 54ชม.
+    // ตลอดทางเดินอาหาร: 3ชม., 6ชม., 12ชม., 18ชม., 54ชม.
     dialMax: 72,
     dialMajorStep: 6,
     dialMediumStep: 2,
     dialMinorStep: 0.5,
-    thresholds: [4.0, 8.0, 12.0, 16.0, 54.0]
+    thresholds: [3.0, 6.0, 12.0, 18.0, 54.0]
   }
 ];
 
