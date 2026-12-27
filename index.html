@@ -1137,165 +1137,179 @@
       // Covers esophagus/stomach -> small intestine -> colon -> rectum/anus
       // =========================================================================
       const AFTERMEAL_FOOD_TYPES = [
-        {
-          id: 'liquid',
-          name: 'น้ำ / เครื่องดื่มใส',
-          shortName: 'น้ำ/เครื่องดื่มใส',
-          tag: 'ผ่านเร็วมาก',
-          desc: 'น้ำซุปใส น้ำผลไม้คั้น เครื่องดื่มไม่มีกาก',
-          // 3.3: Stomach only (max 24h)
-          stomachDialMax: 8,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [1/6, 0.25, 2/6, 1.0, 2.0],
-          // 3.4: Full GI tract (max 90h)
-          dialMax: 12,
-          dialMajorStep: 1,
-          dialMediumStep: 0.5,
-          dialMinorStep: 0.1,
-          thresholds: [1/6, 2/6, 1.5, 3.0, 6.0]
-        },
-        {
-          id: 'fruit_veg',
-          name: 'ผลไม้ / ผักต้ม',
-          shortName: 'ผลไม้/ผักต้ม',
-          tag: 'ผ่านง่าย',
-          desc: 'ผลไม้สด สลัดเบาๆ ผักนึ่ง หรือโยเกิร์ต',
-          stomachDialMax: 12,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.5, 1.0, 1.5, 2.0, 4.0],
-          dialMax: 30,
-          dialMajorStep: 2,
-          dialMediumStep: 1,
-          dialMinorStep: 0.2,
-          thresholds: [1.0, 1.5, 2.0, 5.0, 20.0]
-        },
-        {
-          id: 'soft',
-          name: 'ข้าวต้ม / โจ๊ก / อาหารอ่อน',
-          shortName: 'ข้าวต้ม/อาหารอ่อน',
-          tag: 'ผ่านง่าย-ปานกลาง',
-          desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
-          stomachDialMax: 16,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.5, 1.0, 2.0, 3.0, 4.0],
-          dialMax: 54,
-          dialMajorStep: 3,
-          dialMediumStep: 1,
-          dialMinorStep: 0.2,
-          thresholds: [1.0, 2.0, 4.0, 6.0, 24.0]
-        },
-        {
-          id: 'lean_protein',
-          name: 'ปลา / ไข่ / อกไก่',
-          shortName: 'ปลา/ไข่/อกไก่',
-          tag: 'โปรตีนย่อยง่าย',
-          desc: 'เนื้อปลา ไข่ต้ม อกไก่ย่าง/ต้ม ไขมันต่ำ',
-          stomachDialMax: 16,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.75, 1.5, 2.0, 3.0, 4.0],
-          dialMax: 60,
-          dialMajorStep: 4,
-          dialMediumStep: 1,
-          dialMinorStep: 0.25,
-          thresholds: [1.0, 2.0, 4.0, 8.0, 16.0]
-        },
-        {
-          id: 'normal',
-          name: 'อาหารจานเดียว / มื้อปกติ',
-          shortName: 'มื้อปกติ (สมดุล)',
-          tag: 'สมดุล',
-          desc: 'ข้าว + เนื้อสัตว์ + ผัก ปริมาณพอเหมาะ',
-          stomachDialMax: 18,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [1.0, 2.0, 3.0, 4.0, 6.0],
-          dialMax: 72,
-          dialMajorStep: 4,
-          dialMediumStep: 1,
-          dialMinorStep: 0.2,
-          thresholds: [1.0, 3.0, 6.0, 12.0, 36.0]
-        },
-        
-        {
-          id: 'dessert',
-          name: 'ขนมหวานจัด',
-          shortName: 'ขนมหวาน',
-          tag: 'ผ่านค่อนข้างช้า',
-          desc: 'เบเกอรี่ไขมันทรานส์',
-          stomachDialMax: 20,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [1.0, 2.0, 4.0, 5.0, 8.0],
-          dialMax: 72,
-          dialMajorStep: 4,
-          dialMediumStep: 2,
-          dialMinorStep: 0.5,
-          thresholds: [2.0, 4.0, 8.0, 12.0, 36.0]
-        },
-        {
-          id: 'red_meat',
-          name: 'เนื้อแดง / หมู / บุฟเฟต์',
-          shortName: 'เนื้อแดง/บุฟเฟต์',
-          tag: 'ผ่านช้า',
-          desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
-          stomachDialMax: 20,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [1.0, 3.0, 4.0, 5.0, 10.0],
-          dialMax: 72,
-          dialMajorStep: 4,
-          dialMediumStep: 1,
-          dialMinorStep: 0.5,
-          thresholds: [2.0, 4.0, 9.0, 18.0, 42.0]
-        },
-        {
-          id: 'processed',
-          name: 'อาหารแปรรูป',
-          shortName: 'อาหารแปรรูป',
-          tag: 'ผ่านช้ามาก',
-          desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ ไขมันทรานส์',
-          stomachDialMax: 20,
-          stomachDialMajorStep: 1,
-          stomachDialMediumStep: 0.5,
-          stomachDialMinorStep: 0.1,
-          stomachThresholds: [2.0, 3.0, 5.0, 6.0, 12.0],
-          dialMax: 72,
-          dialMajorStep: 6,
-          dialMediumStep: 2,
-          dialMinorStep: 0.5,
-          thresholds: [2.5, 5.0, 8.0, 12.0, 48.0]
-        }
-        ,{
-          id: 'fried',
-          name: 'ของทอด / อาหารมันจัด',
-          shortName: 'ของทอด/มันจัด',
-          tag: 'ผ่านช้าที่สุด',
-          desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
-          stomachDialMax: 24,
-          stomachDialMajorStep: 2,
-          stomachDialMediumStep: 1,
-          stomachDialMinorStep: 0.2,
-          stomachThresholds: [2.0, 4.0, 5.0, 6.0, 12.0],
-          dialMax: 84,
-          dialMajorStep: 6,
-          dialMediumStep: 2,
-          dialMinorStep: 0.5,
-          thresholds: [3.0, 6.0, 10.0, 18.0, 72.0]
-        }
-        
-        
-      ];
+  {
+    id: 'liquid',
+    name: 'น้ำ / เครื่องดื่มใส',
+    shortName: 'น้ำ/เครื่องดื่มใส',
+    tag: 'ผ่านเร็วมาก',
+    desc: 'น้ำซุปใส น้ำผลไม้คั้น เครื่องดื่มไม่มีกาก',
+    // 3.3: Stomach only (10นาที, 15นาที, 20นาที, 30นาที, 1ชม.)
+    stomachDialMax: 6,
+    stomachDialMajorStep: 0.5,
+    stomachDialMediumStep: 0.25,
+    stomachDialMinorStep: 0.05,
+    stomachThresholds: [1/6, 0.25, 1/3, 0.5, 1.0],
+    // 3.4: Full GI tract (10นาที, 20นาที, 1ชม., 2ชม., 12ชม.)
+    dialMax: 16,
+    dialMajorStep: 2,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [1/6, 1/3, 1.0, 2.0, 12.0]
+  },
+  {
+    id: 'fruit_veg',
+    name: 'ผลไม้ / ผักต้ม',
+    shortName: 'ผลไม้/ผักต้ม',
+    tag: 'ผ่านง่าย',
+    desc: 'ผลไม้สด สลัดเบาๆ ผักนึ่ง หรือโยเกิร์ต',
+    // กระเพาะ: 20นาที, 30นาที, 45นาที, 1ชม., 2ชม.
+    stomachDialMax: 12,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [1/3, 0.5, 0.75, 1.0, 2.0],
+    // ตลอดทางเดินอาหาร: 30นาที, 1ชม., 3ชม., 5ชม., 22ชม.
+    dialMax: 30,
+    dialMajorStep: 3,
+    dialMediumStep: 1,
+    dialMinorStep: 0.5,
+    thresholds: [0.5, 1.0, 3.0, 5.0, 22.0]
+  },
+  {
+    id: 'soft',
+    name: 'ข้าวต้ม / โจ๊ก / อาหารอ่อน',
+    shortName: 'ข้าวต้ม/อาหารอ่อน',
+    tag: 'ผ่านง่าย-ปานกลาง',
+    desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
+    // กระเพาะ: 30นาที, 45นาที, 1ชม., 1.5ชม., 3ชม.
+    stomachDialMax: 16,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [0.5, 0.75, 1.0, 1.5, 3.0],
+    // ตลอดทางเดินอาหาร: 45นาที, 1.5ชม., 3.5ชม., 5.5ชม., 24ชม.
+    dialMax: 36,
+    dialMajorStep: 4,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [0.75, 1.5, 3.5, 5.5, 24.0]
+  },
+  {
+    id: 'lean_protein',
+    name: 'ปลา / ไข่ / อกไก่',
+    shortName: 'ปลา/ไข่/อกไก่',
+    tag: 'โปรตีนย่อยง่าย',
+    desc: 'เนื้อปลา ไข่ต้ม อกไก่ย่าง/ต้ม ไขมันต่ำ',
+    // กระเพาะ: 30นาที, 1ชม., 1.5ชม., 2ชม., 3.5ชม.
+    stomachDialMax: 16,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [0.5, 1.0, 1.5, 2.0, 3.5],
+    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 4.5ชม., 7ชม., 30ชม.
+    dialMax: 48,
+    dialMajorStep: 4,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [1.0, 2.0, 4.5, 7.0, 30.0]
+  },
+  {
+    id: 'dessert',
+    name: 'ขนมหวานจัด',
+    shortName: 'ขนมหวาน',
+    tag: 'น้ำตาล/แป้งขัดขาว',
+    desc: 'น้ำหวาน เค้ก เบเกอรี่ (ไขมันปานกลาง-สูง)',
+    // หมายเหตุ: หากเป็นเบเกอรี่ไขมันทรานส์จะออกจากกระเพาะช้ากว่าน้ำหวานล้วน
+    // ปรับค่าให้สอดคล้องกับตาราง 6 สี (กระเพาะ: 30นาที, 1ชม., 2ชม., 3ชม., 5ชม.)
+    stomachDialMax: 18,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [0.5, 1.0, 2.0, 3.0, 5.0],
+    // ตลอดทางเดินอาหาร: 30นาที, 1ชม., 3ชม., 5ชม., 35ชม.
+    dialMax: 48,
+    dialMajorStep: 4,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [0.5, 1.0, 3.0, 5.0, 35.0]
+  },
+  {
+    id: 'normal',
+    name: 'อาหารจานเดียว / มื้อปกติ',
+    shortName: 'มื้อปกติ (สมดุล)',
+    tag: 'สมดุล',
+    desc: 'ข้าว + เนื้อสัตว์ + ผัก ปริมาณพอเหมาะ',
+    // กระเพาะ: 1ชม., 2ชม., 3ชม., 4ชม., 6ชม.
+    stomachDialMax: 18,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.1,
+    stomachThresholds: [1.0, 2.0, 3.0, 4.0, 6.0],
+    // ตลอดทางเดินอาหาร: 2ชม., 4ชม., 7ชม., 10ชม., 36ชม.
+    dialMax: 54,
+    dialMajorStep: 6,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [2.0, 4.0, 7.0, 10.0, 36.0]
+  },{
+    id: 'processed',
+    name: 'อาหารแปรรูป',
+    shortName: 'อาหารแปรรูป',
+    tag: 'ผ่านช้า',
+    desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ ไขมันทรานส์',
+    // กระเพาะ: 1ชม., 2ชม., 3ชม., 4ชม., 6.5ชม.
+    stomachDialMax: 20,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.25,
+    stomachThresholds: [1.0, 2.0, 3.0, 4.0, 6.5],
+    // ตลอดทางเดินอาหาร: 2ชม., 4ชม., 7.5ชม., 11ชม., 42ชม.
+    dialMax: 72,
+    dialMajorStep: 6,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [2.0, 4.0, 7.5, 11.0, 42.0]
+  },
+  {
+    id: 'red_meat',
+    name: 'เนื้อแดง / หมู / บุฟเฟต์',
+    shortName: 'เนื้อแดง/บุฟเฟต์',
+    tag: 'ผ่านช้ามาก',
+    desc: 'เนื้อวัว หมูสามชั้น ปิ้งย่าง หรือมื้อใหญ่',
+    // กระเพาะ: 1.5ชม., 3ชม., 4.5ชม., 6ชม., 8ชม.
+    stomachDialMax: 20,
+    stomachDialMajorStep: 1,
+    stomachDialMediumStep: 0.5,
+    stomachDialMinorStep: 0.25,
+    stomachThresholds: [1.5, 3.0, 4.5, 6.0, 8.0],
+    // ตลอดทางเดินอาหาร: 3ชม., 6ชม., 9.5ชม., 12ชม., 48ชม.
+    dialMax: 66,
+    dialMajorStep: 6,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [3.0, 6.0, 9.5, 12.0, 48.0]
+  },
+  
+  {
+    id: 'fried',
+    name: 'ของทอด / อาหารมันจัด',
+    shortName: 'ของทอด/มันจัด',
+    tag: 'ผ่านช้าที่สุด',
+    desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
+    // กระเพาะ: 2ชม., 4ชม., 6ชม., 8ชม., 10ชม.
+    stomachDialMax: 24,
+    stomachDialMajorStep: 2,
+    stomachDialMediumStep: 1,
+    stomachDialMinorStep: 0.25,
+    stomachThresholds: [2.0, 4.0, 6.0, 8.0, 10.0],
+    // ตลอดทางเดินอาหาร: 4ชม., 8ชม., 12ชม., 16ชม., 54ชม.
+    dialMax: 72,
+    dialMajorStep: 6,
+    dialMediumStep: 2,
+    dialMinorStep: 0.5,
+    thresholds: [4.0, 8.0, 12.0, 16.0, 54.0]
+  }
+];
 
       function formatHrLabel(hr) {
         if (hr === 0) return '0';
