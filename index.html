@@ -1148,13 +1148,13 @@
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.25, 0.5, 0.75, 1.0, 1.5],
+          stomachThresholds: [1/6, 0.25, 2/6, 1.0, 2.0],
           // 3.4: Full GI tract (max 90h)
-          dialMax: 18,
+          dialMax: 12,
           dialMajorStep: 1,
           dialMediumStep: 0.5,
           dialMinorStep: 0.1,
-          thresholds: [0.5, 1.0, 2.0, 6.0, 12.0]
+          thresholds: [1/6, 2/6, 1.5, 3.0, 6.0]
         },
         {
           id: 'fruit_veg',
@@ -1162,16 +1162,16 @@
           shortName: 'ผลไม้/ผักต้ม',
           tag: 'ผ่านง่าย',
           desc: 'ผลไม้สด สลัดเบาๆ ผักนึ่ง หรือโยเกิร์ต',
-          stomachDialMax: 10,
+          stomachDialMax: 12,
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.5, 1.0, 1.5, 2.0, 3.0],
+          stomachThresholds: [0.5, 1.0, 1.5, 2.0, 4.0],
           dialMax: 30,
           dialMajorStep: 2,
           dialMediumStep: 1,
           dialMinorStep: 0.2,
-          thresholds: [1.0, 2.5, 6.0, 16.0, 24.0]
+          thresholds: [1.0, 1.5, 2.0, 5.0, 20.0]
         },
         {
           id: 'soft',
@@ -1179,16 +1179,16 @@
           shortName: 'ข้าวต้ม/อาหารอ่อน',
           tag: 'ผ่านง่าย-ปานกลาง',
           desc: 'โจ๊ก ข้าวต้ม เต้าหู้ ซุปใส แกงจืด',
-          stomachDialMax: 15,
+          stomachDialMax: 16,
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
           stomachThresholds: [0.5, 1.0, 2.0, 3.0, 4.0],
-          dialMax: 36,
+          dialMax: 54,
           dialMajorStep: 3,
           dialMediumStep: 1,
           dialMinorStep: 0.2,
-          thresholds: [1.5, 3.0, 8.0, 20.0, 28.0]
+          thresholds: [1.0, 2.0, 4.0, 6.0, 24.0]
         },
         {
           id: 'lean_protein',
@@ -1196,16 +1196,16 @@
           shortName: 'ปลา/ไข่/อกไก่',
           tag: 'โปรตีนย่อยง่าย',
           desc: 'เนื้อปลา ไข่ต้ม อกไก่ย่าง/ต้ม ไขมันต่ำ',
-          stomachDialMax: 15,
+          stomachDialMax: 16,
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
-          stomachThresholds: [0.75, 1.5, 2.5, 3.5, 5.0],
-          dialMax: 48,
+          stomachThresholds: [0.75, 1.5, 2.0, 3.0, 4.0],
+          dialMax: 60,
           dialMajorStep: 4,
           dialMediumStep: 1,
           dialMinorStep: 0.25,
-          thresholds: [2.0, 4.0, 10.0, 24.0, 36.0]
+          thresholds: [1.0, 2.0, 4.0, 8.0, 16.0]
         },
         {
           id: 'normal',
@@ -1218,11 +1218,29 @@
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
           stomachThresholds: [1.0, 2.0, 3.0, 4.0, 6.0],
-          dialMax: 60,
+          dialMax: 72,
           dialMajorStep: 4,
           dialMediumStep: 1,
           dialMinorStep: 0.2,
-          thresholds: [2.0, 4.0, 10.0, 28.0, 42.0]
+          thresholds: [1.0, 3.0, 6.0, 12.0, 36.0]
+        },
+        
+        {
+          id: 'dessert',
+          name: 'ขนมหวานจัด',
+          shortName: 'ขนมหวาน',
+          tag: 'ผ่านค่อนข้างช้า',
+          desc: 'เบเกอรี่ไขมันทรานส์',
+          stomachDialMax: 20,
+          stomachDialMajorStep: 1,
+          stomachDialMediumStep: 0.5,
+          stomachDialMinorStep: 0.1,
+          stomachThresholds: [1.0, 2.0, 4.0, 5.0, 8.0],
+          dialMax: 72,
+          dialMajorStep: 4,
+          dialMediumStep: 2,
+          dialMinorStep: 0.5,
+          thresholds: [2.0, 4.0, 8.0, 12.0, 36.0]
         },
         {
           id: 'red_meat',
@@ -1234,47 +1252,49 @@
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
-          stomachThresholds: [1.5, 3.0, 4.0, 6.0, 8.0],
+          stomachThresholds: [1.0, 3.0, 4.0, 5.0, 10.0],
           dialMax: 72,
           dialMajorStep: 4,
           dialMediumStep: 1,
           dialMinorStep: 0.5,
-          thresholds: [3.0, 6.0, 14.0, 36.0, 56.0]
+          thresholds: [2.0, 4.0, 9.0, 18.0, 42.0]
         },
         {
-          id: 'fried',
-          name: 'ของทอด / อาหารมันจัด',
-          shortName: 'ของทอด/มันจัด',
+          id: 'processed',
+          name: 'อาหารแปรรูป',
+          shortName: 'อาหารแปรรูป',
           tag: 'ผ่านช้ามาก',
-          desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
+          desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ ไขมันทรานส์',
           stomachDialMax: 20,
           stomachDialMajorStep: 1,
           stomachDialMediumStep: 0.5,
           stomachDialMinorStep: 0.1,
-          stomachThresholds: [2.0, 4.0, 6.0, 8.0, 12.0],
-          dialMax: 84,
-          dialMajorStep: 7,
-          dialMediumStep: 3.5,
-          dialMinorStep: 0.7,
-          thresholds: [3.5, 7.0, 16.0, 44.0, 68.0]
-        },
-        {
-          id: 'processed',
-          name: 'อาหารแปรรูป / ขนมหวานจัด',
-          shortName: 'อาหารแปรรูป',
+          stomachThresholds: [2.0, 3.0, 5.0, 6.0, 12.0],
+          dialMax: 72,
+          dialMajorStep: 6,
+          dialMediumStep: 2,
+          dialMinorStep: 0.5,
+          thresholds: [2.5, 5.0, 8.0, 12.0, 48.0]
+        }
+        ,{
+          id: 'fried',
+          name: 'ของทอด / อาหารมันจัด',
+          shortName: 'ของทอด/มันจัด',
           tag: 'ผ่านช้าที่สุด',
-          desc: 'ไส้กรอก เบคอน บะหมี่กึ่งฯ เบเกอรี่ไขมันทรานส์',
+          desc: 'ของทอดน้ำมันท่วม อาหารฟาสต์ฟู้ด แกงกะทิข้น',
           stomachDialMax: 24,
           stomachDialMajorStep: 2,
           stomachDialMediumStep: 1,
           stomachDialMinorStep: 0.2,
-          stomachThresholds: [2.0, 4.0, 6.0, 9.0, 14.0],
-          dialMax: 90,
-          dialMajorStep: 10,
-          dialMediumStep: 5,
-          dialMinorStep: 1,
-          thresholds: [4.0, 8.0, 18.0, 48.0, 72.0]
+          stomachThresholds: [2.0, 4.0, 5.0, 6.0, 12.0],
+          dialMax: 84,
+          dialMajorStep: 6,
+          dialMediumStep: 2,
+          dialMinorStep: 0.5,
+          thresholds: [3.0, 6.0, 10.0, 18.0, 72.0]
         }
+        
+        
       ];
 
       function formatHrLabel(hr) {
@@ -1377,7 +1397,7 @@
             title: `เคลื่อนสู่ลำไส้เล็กส่วนต้น–กลาง (${formatHrLabel(t2)}–${formatHrLabel(t3)})`,
             desc: `(${food.shortName}) อาหารทยอยออกจากกระเพาะเข้าสู่ลำไส้เล็กส่วนต้น–กลาง ทำกิจกรรมเบาๆ ได้`,
             pill: 'ลำไส้เล็กต้น–กลาง',
-            shortDesc: 'เริ่มย่อย/ส่งต่อลำไส้เล็ก'
+            shortDesc: 'เริ่มย่อย/ส่งต่อลำไส้เล็ก ออกกำลังกายได้'
           },
           {
             from: t3, to: t4, color: '#00E05A', dotClass: 'bg-emerald-400',
@@ -1386,7 +1406,7 @@
             title: `ลำไส้เล็กดูดซึมและเข้าลำไส้ใหญ่ (${formatHrLabel(t3)}–${formatHrLabel(t4)})`,
             desc: `(${food.shortName}) ลำไส้เล็กดูดซึมสารอาหารเต็มที่ และกากอาหารเริ่มเคลื่อนเข้าสู่ลำไส้ใหญ่ส่วนต้น`,
             pill: 'ดูดซึม/เข้าลำไส้ใหญ่',
-            shortDesc: 'ดูดซึมสารอาหาร ออกกำลังกายได้'
+            shortDesc: 'ดูดซึมสารอาหาร'
           },
           {
             from: t4, to: t5, color: '#02E8DD', dotClass: 'bg-cyan-400',
