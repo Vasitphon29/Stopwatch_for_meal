@@ -1151,9 +1151,9 @@
     stomachThresholds: [1/6, 0.25, 1/3, 0.5, 1.0],
     // 3.4: Full GI tract (10นาที, 20นาที, 1ชม., 2ชม., 12ชม.)
     dialMax: 16,
-    dialMajorStep: 2,
-    dialMediumStep: 1,
-    dialMinorStep: 0.25,
+    dialMajorStep: 1,
+    dialMediumStep: 0.5,
+    dialMinorStep: 0.1,
     thresholds: [1/6, 1/3, 1.0, 2.0, 12.0]
   },
   {
@@ -1170,9 +1170,9 @@
     stomachThresholds: [1/3, 0.5, 0.75, 1.0, 2.0],
     // ตลอดทางเดินอาหาร: 30นาที, 1ชม., 3ชม., 5ชม., 22ชม.
     dialMax: 30,
-    dialMajorStep: 3,
+    dialMajorStep: 2,
     dialMediumStep: 1,
-    dialMinorStep: 0.5,
+    dialMinorStep: 0.2,
     thresholds: [0.5, 1.0, 3.0, 5.0, 22.0]
   },
   {
@@ -1187,12 +1187,12 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.1,
     stomachThresholds: [0.5, 0.75, 1.0, 1.5, 3.0],
-    // ตลอดทางเดินอาหาร: 45นาที, 1.5ชม., 3ชม., 6ชม., 24ชม.
+    // ตลอดทางเดินอาหาร: 45นาที, 1.5ชม., 3ชม., 5ชม., 24ชม.
     dialMax: 36,
-    dialMajorStep: 4,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [0.75, 1.5, 3.0, 6.0, 24.0]
+    dialMajorStep: 2,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [0.75, 1.5, 3.0, 5.0, 24.0]
   },{
     id: 'dessert',
     name: 'ขนมหวาน',
@@ -1206,12 +1206,12 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.1,
     stomachThresholds: [0.5, 1.0, 1.5, 2.0, 4.0],
-    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 3ชม., 5ชม., 35ชม.
+    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 3ชม., 6ชม., 35ชม.
     dialMax: 48,
-    dialMajorStep: 4,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [1.0, 2.0, 3.0, 5.0, 35.0]
+    dialMajorStep: 3,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [1.0, 2.0, 3.0, 6.0, 35.0]
   },
   {
     id: 'lean_protein',
@@ -1225,12 +1225,12 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.1,
     stomachThresholds: [0.5, 1.0, 1.5, 2.0, 4.0],
-    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 4ชม., 7ชม., 30ชม.
+    // ตลอดทางเดินอาหาร: 1ชม., 2ชม., 4ชม., 8ชม., 32ชม.
     dialMax: 48,
-    dialMajorStep: 4,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [1.0, 2.0, 4.0, 7.0, 30.0]
+    dialMajorStep: 3,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [1.0, 2.0, 4.0, 8.0, 32.0]
   },
   
   {
@@ -1247,9 +1247,9 @@
     stomachThresholds: [1.0, 2.0, 3.0, 4.0, 6.0],
     // ตลอดทางเดินอาหาร: 1.5ชม., 3ชม., 6ชม., 10ชม., 36ชม.
     dialMax: 54,
-    dialMajorStep: 6,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
+    dialMajorStep: 3,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
     thresholds: [1.5, 3.0, 6.0, 10.0, 36.0]
   },{
     id: 'red_meat',
@@ -1264,12 +1264,12 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.25,
     stomachThresholds: [1.5, 3.0, 4.0, 5.0, 7.0],
-    // ตลอดทางเดินอาหาร: 2ชม., 4ชม., 8ชม., 11ชม., 42ชม.
+    // ตลอดทางเดินอาหาร: 2ชม., 4ชม., 8ชม., 12ชม., 42ชม.
     dialMax: 72,
-    dialMajorStep: 6,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [2.0, 4.0, 8.0, 11.0, 42.0]
+    dialMajorStep: 4,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [2.0, 4.0, 8.0, 12.0, 42.0]
   },
   {
     id: 'processed',
@@ -1283,12 +1283,12 @@
     stomachDialMediumStep: 0.5,
     stomachDialMinorStep: 0.25,
     stomachThresholds: [2.0, 4.0, 5.0, 6.0, 8.0],
-    // ตลอดทางเดินอาหาร: 3ชม., 5ชม., 10ชม., 12ชม., 48ชม.
-    dialMax: 66,
-    dialMajorStep: 6,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
-    thresholds: [3.0, 5.0, 10.0, 12.0, 48.0]
+    // ตลอดทางเดินอาหาร: 3ชม., 5ชม., 10ชม., 14ชม., 48ชม.
+    dialMax: 72,
+    dialMajorStep: 4,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
+    thresholds: [3.0, 5.0, 10.0, 14.0, 48.0]
   },
   
   {
@@ -1305,9 +1305,9 @@
     stomachThresholds: [2.0, 4.0, 6.0, 8.0, 10.0],
     // ตลอดทางเดินอาหาร: 3ชม., 6ชม., 12ชม., 18ชม., 54ชม.
     dialMax: 72,
-    dialMajorStep: 6,
-    dialMediumStep: 2,
-    dialMinorStep: 0.5,
+    dialMajorStep: 4,
+    dialMediumStep: 1,
+    dialMinorStep: 0.25,
     thresholds: [3.0, 6.0, 12.0, 18.0, 54.0]
   }
 ];
