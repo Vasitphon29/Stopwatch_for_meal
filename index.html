@@ -1646,8 +1646,8 @@
           lineHeight: 0.85,
           weightFonts: '500',
           elevSlotWidth: '0.56em',
-          heightElevator: '0.78em',
-          elevScale: 1.51,
+          heightElevator: '0.76em',
+          elevScale: 1.50,
           elevGap: '0.03em'
         },
         
@@ -1976,8 +1976,8 @@
 
           if (type === 'elevator') {
             const notes = [
-              { freq: 880, start: 0, dur: 0.55 },
-              { freq: 659.25, start: 0.28, dur: 0.75 }
+              { freq: 659.25, start: 0, dur: 0.55 },
+              { freq: 523.25, start: 0.45, dur: 0.95 }
             ];
             notes.forEach(({ freq, start, dur }) => {
               const osc = ctx.createOscillator();
@@ -1996,7 +1996,7 @@
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.setValueAtTime(659.25, now);
             gain.gain.setValueAtTime(0.001, now);
             gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
